@@ -6,7 +6,7 @@ const A = (id, nome, nota = '') => ({ id, nome, nota })
 // Exercícios em que a carga anotada costuma ser de cada lado (cada halter, ou um braço/perna por vez).
 const POR_LADO = new Set([
   'supino-inc-halter', 'supino-reto-halter', 'squeeze-press', 'elev-lateral', 'encolh-halter', 'stiff', 'step-up', 'rosca-martelo',
-  'rosca-halter', 'crucifixo-halter', 'crucifixo-inc', 'desenv-halter', 'afundo', 'remada-unilateral', 'elev-lateral-cabo',
+  'rosca-halter', 'rosca-inclinada', 'crucifixo-halter', 'crucifixo-inc', 'desenv-halter', 'afundo', 'remada-unilateral', 'elev-lateral-cabo',
   'aducao-cabo', 'abducao-cabo', 'leg-unilateral', 'rosca-punho-halter',
 ])
 
@@ -64,6 +64,9 @@ export const ALTERNATIVAS = {
   'squeeze-press': [A('supino-reto-halter', 'Supino reto com halteres'), A('supino-maq', 'Supino na máquina', 'Feche bem as mãos no fim, como se quisesse juntá-las.')],
   'crossover-alto': [A('crossover', 'Crossover na polia'), A('peck-deck', 'Crucifixo na máquina')],
   'crucifixo-halter': [A('crossover', 'Crossover na polia', 'Polias na altura do ombro, alongando bem na abertura.'), A('peck-deck', 'Crucifixo na máquina')],
+  'rosca-inclinada': [A('rosca-halter', 'Rosca alternada com halteres'), A('rosca-polia', 'Rosca na polia', 'De costas para a polia baixa, braços um pouco atrás do corpo.')],
+  'rosca-scott': [A('rosca-polia', 'Rosca na polia'), A('rosca-concentrada', 'Rosca concentrada', 'Sentado, cotovelo apoiado na parte de dentro da coxa.')],
+  'puxada-supinada': [A('puxada-neutra', 'Puxada com pegada neutra'), A('puxada-frontal', 'Puxada frontal aberta')],
   'crucifixo-inc': [A('crossover', 'Crossover na polia', 'Polias na altura do ombro, mãos se encontram na frente do queixo.'), A('peck-deck', 'Crucifixo na máquina', 'Banco na posição mais baixa, para as mãos passarem na altura do peito superior.')],
   'adutora': [A('aducao-cabo', 'Adução na polia', 'Tornozeleira na polia baixa, puxe a perna para dentro.'), A('sumo', 'Agachamento sumô com halter', 'Pés bem abertos, halter entre as pernas.')],
 }

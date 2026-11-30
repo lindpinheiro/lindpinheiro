@@ -112,17 +112,19 @@ export const PLAN_ANTIGO = {
 // Cada grupo tem pelo menos 72 h entre um treino e outro: perna ter/sáb, peito qua/dom, costas seg/qui.
 export const PLAN = {
   1: {
-    titulo: 'Costas e bíceps',
+    titulo: 'Bíceps e costas',
     grupo: 'costas',
-    cardio: { tipo: 'esteira', min: 12 },
+    cardio: { tipo: 'esteira', min: 10 },
     patins: true,
+    // Bíceps primeiro, com o braço descansado: 13 séries diretas, cada exercício num ângulo diferente.
+    // Costas depois, com puxada supinada (que também puxa pelo bíceps). A quinta segue como o dia forte de costas.
     ex: [
-      E('puxada-frontal', 'Puxada frontal aberta', 4, '8–12', 90, 'Puxe com os cotovelos, peito para cima.'),
-      E('remada-apoiada', 'Remada com peito apoiado', 4, '8–12', 90, 'Cavalinho ou máquina. Não força a lombar.'),
+      E('rosca-w', 'Rosca direta com barra W', 4, '8–12', 75, 'O exercício mais pesado do dia. Cotovelos parados ao lado do corpo, sem jogar o tronco. Desça em 2 s.'),
+      E('rosca-inclinada', 'Rosca no banco inclinado', 3, '10–12', 60, 'Banco a 45°, braços pendurados atrás do corpo. Alonga o bíceps no começo do movimento: é o que mais faz o braço crescer em volume.'),
+      E('rosca-scott', 'Rosca Scott', 3, '10–12', 60, 'No banco Scott ou na máquina. Desça até quase esticar o braço e suba sem tirar o cotovelo do apoio. Trabalha o pico do bíceps.'),
+      E('rosca-martelo', 'Rosca martelo', 3, '10–12', 60, 'Pegada neutra. Engrossa o braço por fora (braquial) e o antebraço.'),
+      E('puxada-supinada', 'Puxada com pegada supinada', 4, '8–12', 90, 'Palmas viradas para você, mãos na largura dos ombros. Puxa costas e bíceps juntos.'),
       E('remada-baixa', 'Remada baixa com triângulo', 3, '10–12', 75, 'Segure 1 s com as escápulas juntas.'),
-      E('face-pull', 'Face pull na polia', 3, '12–15', 45, 'Saúde do ombro e parte de trás do ombro.'),
-      E('rosca-w', 'Rosca direta com barra W', 3, '8–12', 60, 'Sem jogar o corpo.'),
-      E('rosca-martelo', 'Rosca martelo', 3, '10–12', 60, 'Engrossa o braço e o antebraço.'),
     ],
   },
   2: {

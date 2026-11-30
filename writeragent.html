@@ -732,6 +732,15 @@
   .rd-tabs { margin: 8px 0 16px; }
   .rd-ch { width: 100%; text-align: left; justify-content: flex-start; margin: 6px 0; padding: 12px 14px; }
   .rd-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; }
+  .rd-map { border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+  .rd-map svg { width: 100%; height: auto; max-height: 70vh; display: block; }
+  .rd-map .cmap-node, .rd-map .cmap-link { cursor: default; }
+  .rd-rel { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; }
+  .rd-rel .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  .rd-tabs { flex-wrap: wrap; display: flex; } .rd-tabs button { flex: 1 1 auto; }
+  body.reading > :not(#readerPage):not(svg):not(script) { display: none !important; }
+  .rd-tech { border-top: 1px solid var(--border); padding: 10px 0; } .rd-tech summary { cursor: pointer; padding: 4px 0; }
+  .rd-qa { margin: 8px 0 12px; } .rd-qa p { margin: 0; white-space: pre-wrap; } .rd-qa .q { color: var(--muted); font-size: .9rem; font-weight: 600; } .rd-qa .a { margin-top: 2px; }
   .rd-entry { padding: 10px 0; border-top: 1px solid var(--border); } .rd-entry h4 { margin: 0 0 4px; }
   .welcome-list { display: grid; gap: 10px; padding-left: 20px; margin: 8px 0 0; } .welcome-list li { line-height: 1.5; }
   body.no-ai-text .ai-text { display: none !important; }
@@ -3132,12 +3141,60 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       WORLD.forEach(([k, label]) => { if (k === 'pendencias') return; const es = (w.e[k] || []).filter(e => (e.title || '').trim() || (e.text || '').trim()).map(e => ({ t: (e.title || '').trim(), x: (e.text || '').trim() })); if (es.length) folders.push({ t: label, es }); });
       (w.folders || []).forEach(f => { const es = (f.entries || []).filter(e => (e.title || '').trim() || (e.text || '').trim()).map(e => ({ t: (e.title || '').trim(), x: (e.text || '').trim() })); if (es.length) folders.push({ t: (f.title || '').trim() || 'Pasta', es }); });
     }
-    try { const rel = mapRelations(p); if (rel) folders.push({ t: 'Mapa de relações', es: [{ t: '', x: rel }] }); } catch {}
+    // mapa de personagens: posições, ligações e um retrato pequeno de cada um
+    let map = null;
+    if (w && w.map && (w.map.links || []).length) {
+      const m = mapOf(p), chars = w.e.personagens.filter(e => (e.title || '').trim() && m.pos[e.id]);
+      const nodes = [];
+      for (const e of chars) nodes.push({ id: e.id, t: charKey(e.title) || e.title.trim(), full: e.title.trim(), x: m.pos[e.id].x, y: m.pos[e.id].y, img: await shrinkImg(charPortrait(p, e), 96) });
+      const ids = new Set(nodes.map(n => n.id));
+      const links = m.links.filter(l => ids.has(l.a) && ids.has(l.b)).map(l => ({ a: l.a, b: l.b, type: l.type, label: (l.label || '').trim() }));
+      if (links.length) map = { nodes, links };
+    }
+    // respostas das técnicas (entrevista, arco, casal, lugar, regras): só as perguntas respondidas
+    const tech = [];
+    if (w) Object.values(TECH).forEach(t => {
+      const qa = (ans) => { let qi = 0; return t.q.map(([c, qs]) => ({ c, qa: qs.map(q => { const v = ((ans || {})[qi++] || '').trim(); return v ? [q, v] : null; }).filter(Boolean) })).filter(x => x.qa.length); };
+      const subjects = [];
+      if (t.who === 'mundo') { const secs = qa(p.worldTech && p.worldTech.rules); if (secs.length) subjects.push({ t: 'O mundo', secs }); }
+      else if (t.who === 'casal') (w.e.relacoes || []).filter(e => e.couple && e.couple.ans).forEach(e => { const secs = qa(e.couple.ans); if (secs.length) subjects.push({ t: (e.title || '').trim() || 'O casal', secs }); });
+      else (w.e[t.who] || []).forEach(e => { const secs = qa(e[t.set]); if (secs.length) subjects.push({ t: (e.title || '').trim() || 'Sem nome', secs }); });
+      if (subjects.length) tech.push({ n: t.n, subjects });
+    });
     try { const tl = timelineText(p); if (tl) folders.push({ t: 'Linha do tempo', es: [{ t: '', x: tl }] }); } catch {}
     return { app: 'writer-agent-leitura', v: 1, at: Date.now(), title: (p.title || '').trim() || 'Sem título', author: (p.author || '').trim(), cover: cover ? cover.data : '',
       blurb: (p.blurb || '').trim(), info: { category: (p.category || '').trim(), fandom: (p.fandom || '').trim(), premise: (p.premise || '').trim(), characters: (p.characters || '').trim(),
         heat: HEAT_LABEL[p.heat] || '', pov: p.pov || '', povChars: (p.povChars || '').trim(), tone: (p.tone || '').trim(), lang: p.lang || '' },
-      chapters: p.chapters.filter(c => (c.text || '').trim()).map((c, i) => ({ t: chTitle(p, c), x: c.text })), folders };
+      chapters: p.chapters.filter(c => (c.text || '').trim()).map((c, i) => ({ t: chTitle(p, c), x: c.text })), folders, map, tech };
+  }
+  // imagem menor (para o link de leitura não ficar pesado)
+  function shrinkImg(src, size) {
+    if (!src) return Promise.resolve('');
+    return new Promise(res => { const im = new Image(); im.onload = () => { try { const k = Math.min(1, size / Math.min(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k) || size; c.height = Math.round(im.naturalHeight * k) || size; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .82)); } catch { res(''); } };
+      im.onerror = () => res(''); im.src = src; });
+  }
+  // o mapa de personagens desenhado, só para ver
+  function readerMap(m) {
+    const xs = m.nodes.map(n => n.x), ys = m.nodes.map(n => n.y), pad = 70;
+    const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, W = Math.max(...xs) - x0 + pad, H = Math.max(...ys) - y0 + pad + 20;
+    const pos = Object.fromEntries(m.nodes.map(n => [n.id, n])), pairN = {}, uidp = 'rdm' + Math.random().toString(36).slice(2, 7);
+    const links = m.links.map(l => {
+      const A = pos[l.a], B = pos[l.b], key = [l.a, l.b].sort().join('|'), idx = pairN[key] = (pairN[key] || 0) + 1, [, label, color] = relType(l.type);
+      const off = (idx - 1) * 18 * (idx % 2 ? 1 : -1), dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len * off, ny = dx / len * off;
+      const ax = A.x + nx, ay = A.y + ny, bx = B.x + nx, by = B.y + ny;
+      return sv('g', { class: 'cmap-link' }, sv('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: color, 'stroke-dasharray': l.type === 'outro' ? '6 5' : null, 'stroke-linecap': 'round' }),
+        sv('text', { x: (ax + bx) / 2, y: (ay + by) / 2, fill: color }, l.label || label));
+    });
+    const nodes = m.nodes.map(n => sv('g', { class: 'cmap-node', transform: `translate(${n.x},${n.y})` }, sv('title', {}, n.full), sv('circle', { class: 'ring', r: 30 }),
+      n.img ? sv('image', { href: n.img, x: -26, y: -26, width: 52, height: 52, 'clip-path': `url(#${uidp}-${n.id})`, preserveAspectRatio: 'xMidYMid slice' }) : sv('text', { class: 'ini', y: 0 }, n.t.slice(0, 2).toUpperCase()),
+      sv('text', { y: 48 }, n.t.length > 18 ? n.t.slice(0, 17) + '…' : n.t)));
+    const svgEl = sv('svg', { viewBox: `${x0} ${y0} ${W} ${H}`, role: 'img', 'aria-label': 'Mapa de personagens' },
+      sv('defs', {}, m.nodes.map(n => sv('clipPath', { id: `${uidp}-${n.id}` }, sv('circle', { r: 26 })))), sv('g', {}, links), sv('g', {}, nodes));
+    const name = (id) => (pos[id] || {}).full || '';
+    return el('div', { class: 'card' }, el('h3', { text: 'Mapa de personagens' }), el('div', { class: 'rd-map' }, svgEl),
+      el('ul', { class: 'rd-rel' }, m.links.map(l => { const [, label, color] = relType(l.type);
+        return el('li', {}, el('span', { class: 'dot', style: `background:${color}` }), `${name(l.a)} — ${label.toLowerCase()} — ${name(l.b)}${l.label ? ` (${l.label})` : ''}`); })));
   }
   async function sharePublish(p, fresh) {
     if (fresh || !p.share) {
@@ -3170,7 +3227,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       const go = el('button', { class: 'primary', icon: 'share-2', text: 'Criar link de leitura' });
       go.onclick = busy(go, async () => { await sharePublish(p); openShare(p, { t: 'Link criado ✓ Copie e mande para quem você quiser.' }); if (currentId === p.id) renderTab(); });
       body.replaceChildren(
-        el('p', { class: 'lead', text: `Quem abrir o link vê "${(p.title || '').trim() || 'este projeto'}" inteiro: as Infos da obra, os capítulos e o Mundo (personagens, lugares, regras), só para ler.` }),
+        el('p', { class: 'lead', text: `Quem abrir o link vê "${(p.title || '').trim() || 'este projeto'}" inteiro: as Infos da obra, os capítulos, o Mundo (personagens, lugares, regras), o mapa de personagens e as respostas das entrevistas, só para ler.` }),
         el('ul', { class: 'share-steps' },
           el('li', { text: 'A pessoa não edita nada e não precisa de conta.' }),
           el('li', { text: 'Só este projeto sai daqui. As suas outras histórias continuam só com você.' }),
@@ -3211,7 +3268,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     document.title = `${d.title} · Writer Agent`;
     let tab = 'infos', chi = -1;
     const render = () => {
-      const tabs = el('div', { class: 'seg rd-tabs', role: 'group', 'aria-label': 'Ver' }, [['infos', 'info', 'Infos da obra'], ['caps', 'book-open', `Capítulos (${d.chapters.length})`], ['mundo', 'globe', 'Mundo']]
+      const tabs = el('div', { class: 'seg rd-tabs', role: 'group', 'aria-label': 'Ver' }, [['infos', 'info', 'Infos'], ['caps', 'book-open', `Capítulos (${d.chapters.length})`], ['mundo', 'globe', 'Mundo'], ...((d.tech || []).length ? [['tech', 'lightbulb', 'Entrevistas']] : [])]
         .map(([k2, ic, t]) => el('button', { type: 'button', icon: ic, text: t, 'aria-pressed': String(tab === k2), onclick: () => { tab = k2; chi = -1; render(); page.scrollTop = 0; } })));
       const head = el('div', { class: 'rd-head' }, d.cover ? el('img', { src: d.cover, alt: `Capa de ${d.title}` }) : '',
         el('div', {}, el('h1', { text: d.title }), d.author ? el('p', { class: 'muted', style: 'margin:0', text: `de ${d.author}` }) : '', el('p', { class: 'hint', text: `Atualizado em ${fmtDate(d.at)}` })));
@@ -3230,9 +3287,15 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
               el('button', { text: 'Lista', onclick: () => { chi = -1; render(); } }),
               el('button', { iconEnd: 'arrow-right', text: 'Próximo', disabled: chi >= d.chapters.length - 1, onclick: () => { chi++; render(); page.scrollTop = 0; } })));
         }
+      } else if (tab === 'mundo') {
+        if (d.map) parts.push(readerMap(d.map));
+        const fs = d.folders.filter(fd => !(d.map && fd.t === 'Mapa de relações'));
+        parts.push(fs.length ? el('div', {}, fs.map(fd => el('div', { class: 'card' }, el('h3', { text: fd.t }),
+          fd.es.map(e => el('div', { class: 'rd-entry' }, e.t ? el('h4', { text: e.t }) : '', e.x ? renderMd(e.x) : ''))))) : d.map ? '' : el('p', { class: 'muted', text: 'O Mundo ainda está vazio.' }));
       } else {
-        parts.push(d.folders.length ? el('div', {}, d.folders.map(fd => el('div', { class: 'card' }, el('h3', { text: fd.t }),
-          fd.es.map(e => el('div', { class: 'rd-entry' }, e.t ? el('h4', { text: e.t }) : '', e.x ? renderMd(e.x) : ''))))) : el('p', { class: 'muted', text: 'O Mundo ainda está vazio.' }));
+        parts.push(el('div', {}, (d.tech || []).map(t => el('div', { class: 'card' }, el('h3', { text: t.n }),
+          t.subjects.map(sj => el('details', { class: 'rd-tech' }, el('summary', {}, el('b', { text: sj.t }), el('span', { class: 'muted', text: ((n) => ` · ${n} ${n === 1 ? 'resposta' : 'respostas'}`)(sj.secs.reduce((n, x) => n + x.qa.length, 0)) })),
+            sj.secs.map(sc => el('div', { class: 'rd-entry' }, el('h4', { text: sc.c }), sc.qa.map(([q, a]) => el('div', { class: 'rd-qa' }, el('p', { class: 'q', text: q }), el('p', { class: 'a', text: a })))))))))));
       }
       wrap.replaceChildren(...parts);
     };

@@ -739,6 +739,10 @@
   .rd-rel .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
   .rd-tabs { flex-wrap: wrap; display: flex; } .rd-tabs button { flex: 1 1 auto; }
   body.reading > :not(#readerPage):not(svg):not(script) { display: none !important; }
+  .rd-sub { margin-top: 0; } .rd-sub button[aria-pressed=true] { background: var(--surface-2); }
+  .rd-entry.has-img { display: flex; gap: 14px; align-items: flex-start; } .rd-entry.has-img > div { flex: 1; min-width: 0; }
+  .rd-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--border); }
+  .rd-wrap .tl-ev h3, .rd-wrap .tl-ev .when { padding-right: 0; }
   .rd-tech { border-top: 1px solid var(--border); padding: 10px 0; } .rd-tech summary { cursor: pointer; padding: 4px 0; }
   .rd-qa { margin: 8px 0 12px; } .rd-qa p { margin: 0; white-space: pre-wrap; } .rd-qa .q { color: var(--muted); font-size: .9rem; font-weight: 600; } .rd-qa .a { margin-top: 2px; }
   .rd-entry { padding: 10px 0; border-top: 1px solid var(--border); } .rd-entry h4 { margin: 0 0 4px; }
@@ -3137,8 +3141,15 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   async function shareSnapshot(p) {
     const w = p.world ? worldOf(p) : null, cover = p.coverRefId && ((refsCache[p.id] || []).find(r => r.id === p.coverRefId) || await db.tx('refs', 'readonly', st => st.get(p.coverRefId)));
     const folders = [];
+    if (!refsCache[p.id]) { try { await loadRefs(p.id); } catch {} }
+    const shared = p.chapters.filter(c => (c.text || '').trim());
     if (w) {
-      WORLD.forEach(([k, label]) => { if (k === 'pendencias') return; const es = (w.e[k] || []).filter(e => (e.title || '').trim() || (e.text || '').trim()).map(e => ({ t: (e.title || '').trim(), x: (e.text || '').trim() })); if (es.length) folders.push({ t: label, es }); });
+      for (const [k, label] of WORLD) {
+        const es = [];
+        for (const e of (w.e[k] || []).filter(e => (e.title || '').trim() || (e.text || '').trim()))
+          es.push({ t: (e.title || '').trim(), x: (e.text || '').trim(), img: k === 'personagens' ? await shrinkImg(charPortrait(p, e), 160) : '' });
+        if (es.length) folders.push({ t: label, es });
+      }
       (w.folders || []).forEach(f => { const es = (f.entries || []).filter(e => (e.title || '').trim() || (e.text || '').trim()).map(e => ({ t: (e.title || '').trim(), x: (e.text || '').trim() })); if (es.length) folders.push({ t: (f.title || '').trim() || 'Pasta', es }); });
     }
     // mapa de personagens: posições, ligações e um retrato pequeno de cada um
@@ -3161,11 +3172,13 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       else (w.e[t.who] || []).forEach(e => { const secs = qa(e[t.set]); if (secs.length) subjects.push({ t: (e.title || '').trim() || 'Sem nome', secs }); });
       if (subjects.length) tech.push({ n: t.n, subjects });
     });
-    try { const tl = timelineText(p); if (tl) folders.push({ t: 'Linha do tempo', es: [{ t: '', x: tl }] }); } catch {}
+    // linha do tempo: cada acontecimento, com quem participa e o capítulo ligado
+    const tl = w ? (w.timeline || []).filter(ev => (ev.title || '').trim() || (ev.text || '').trim()).map(ev => ({ when: (ev.when || '').trim(), t: (ev.title || '').trim(), x: (ev.text || '').trim(), color: ev.color || '',
+      ch: ev.chId ? shared.findIndex(c => c.id === ev.chId) : -1, who: (ev.chars || []).map(id => ((w.e.personagens || []).find(e => e.id === id) || {}).title).filter(Boolean).map(t => t.trim()) })) : [];
     return { app: 'writer-agent-leitura', v: 1, at: Date.now(), title: (p.title || '').trim() || 'Sem título', author: (p.author || '').trim(), cover: cover ? cover.data : '',
       blurb: (p.blurb || '').trim(), info: { category: (p.category || '').trim(), fandom: (p.fandom || '').trim(), premise: (p.premise || '').trim(), characters: (p.characters || '').trim(),
         heat: HEAT_LABEL[p.heat] || '', pov: p.pov || '', povChars: (p.povChars || '').trim(), tone: (p.tone || '').trim(), lang: p.lang || '' },
-      chapters: p.chapters.filter(c => (c.text || '').trim()).map((c, i) => ({ t: chTitle(p, c), x: c.text })), folders, map, tech };
+      chapters: shared.map(c => ({ t: chTitle(p, c), x: c.text })), folders, map, tech, tl };
   }
   // imagem menor (para o link de leitura não ficar pesado)
   function shrinkImg(src, size) {
@@ -3227,7 +3240,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       const go = el('button', { class: 'primary', icon: 'share-2', text: 'Criar link de leitura' });
       go.onclick = busy(go, async () => { await sharePublish(p); openShare(p, { t: 'Link criado ✓ Copie e mande para quem você quiser.' }); if (currentId === p.id) renderTab(); });
       body.replaceChildren(
-        el('p', { class: 'lead', text: `Quem abrir o link vê "${(p.title || '').trim() || 'este projeto'}" inteiro: as Infos da obra, os capítulos, o Mundo (personagens, lugares, regras), o mapa de personagens e as respostas das entrevistas, só para ler.` }),
+        el('p', { class: 'lead', text: `Quem abrir o link vê "${(p.title || '').trim() || 'este projeto'}" inteiro: as Infos da obra, os capítulos, o Mundo (personagens, lugares, regras), o mapa de personagens, a linha do tempo e as respostas das técnicas, só para ler.` }),
         el('ul', { class: 'share-steps' },
           el('li', { text: 'A pessoa não edita nada e não precisa de conta.' }),
           el('li', { text: 'Só este projeto sai daqui. As suas outras histórias continuam só com você.' }),
@@ -3266,9 +3279,9 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       d = await openJSON(await r.text(), key).catch(() => { throw new Error('Não deu para abrir: o link parece incompleto ou foi trocado.'); });
     } catch (e) { wrap.replaceChildren(el('div', { class: 'card empty' }, el('h2', { text: 'Não deu para abrir' }), el('p', { text: e.message }))); return; }
     document.title = `${d.title} · Writer Agent`;
-    let tab = 'infos', chi = -1;
+    let tab = 'infos', chi = -1, wv = '';
     const render = () => {
-      const tabs = el('div', { class: 'seg rd-tabs', role: 'group', 'aria-label': 'Ver' }, [['infos', 'info', 'Infos'], ['caps', 'book-open', `Capítulos (${d.chapters.length})`], ['mundo', 'globe', 'Mundo'], ...((d.tech || []).length ? [['tech', 'lightbulb', 'Entrevistas']] : [])]
+      const tabs = el('div', { class: 'seg rd-tabs', role: 'group', 'aria-label': 'Ver' }, [['infos', 'info', 'Infos'], ['caps', 'book-open', `Capítulos (${d.chapters.length})`], ['mundo', 'globe', 'Mundo']]
         .map(([k2, ic, t]) => el('button', { type: 'button', icon: ic, text: t, 'aria-pressed': String(tab === k2), onclick: () => { tab = k2; chi = -1; render(); page.scrollTop = 0; } })));
       const head = el('div', { class: 'rd-head' }, d.cover ? el('img', { src: d.cover, alt: `Capa de ${d.title}` }) : '',
         el('div', {}, el('h1', { text: d.title }), d.author ? el('p', { class: 'muted', style: 'margin:0', text: `de ${d.author}` }) : '', el('p', { class: 'hint', text: `Atualizado em ${fmtDate(d.at)}` })));
@@ -3287,15 +3300,27 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
               el('button', { text: 'Lista', onclick: () => { chi = -1; render(); } }),
               el('button', { iconEnd: 'arrow-right', text: 'Próximo', disabled: chi >= d.chapters.length - 1, onclick: () => { chi++; render(); page.scrollTop = 0; } })));
         }
-      } else if (tab === 'mundo') {
-        if (d.map) parts.push(readerMap(d.map));
-        const fs = d.folders.filter(fd => !(d.map && fd.t === 'Mapa de relações'));
-        parts.push(fs.length ? el('div', {}, fs.map(fd => el('div', { class: 'card' }, el('h3', { text: fd.t }),
-          fd.es.map(e => el('div', { class: 'rd-entry' }, e.t ? el('h4', { text: e.t }) : '', e.x ? renderMd(e.x) : ''))))) : d.map ? '' : el('p', { class: 'muted', text: 'O Mundo ainda está vazio.' }));
       } else {
-        parts.push(el('div', {}, (d.tech || []).map(t => el('div', { class: 'card' }, el('h3', { text: t.n }),
-          t.subjects.map(sj => el('details', { class: 'rd-tech' }, el('summary', {}, el('b', { text: sj.t }), el('span', { class: 'muted', text: ((n) => ` · ${n} ${n === 1 ? 'resposta' : 'respostas'}`)(sj.secs.reduce((n, x) => n + x.qa.length, 0)) })),
-            sj.secs.map(sc => el('div', { class: 'rd-entry' }, el('h4', { text: sc.c }), sc.qa.map(([q, a]) => el('div', { class: 'rd-qa' }, el('p', { class: 'q', text: q }), el('p', { class: 'a', text: a })))))))))));
+        const tl = d.tl || [], tech = d.tech || [];
+        const fs = d.folders.filter(fd => !(fd.t === 'Mapa de relações' && d.map) && !(fd.t === 'Linha do tempo' && tl.length));
+        const views = [['pastas', 'folder-open', 'Pastas', fs.length], ['mapa', 'share-2', 'Mapa', d.map ? 1 : 0], ['tempo', 'milestone', 'Linha do tempo', tl.length], ['tec', 'lightbulb', 'Técnicas', tech.length]].filter(v => v[3]);
+        if (!views.length) parts.push(el('p', { class: 'muted', text: 'O Mundo ainda está vazio.' }));
+        else {
+          if (!views.some(v => v[0] === wv)) wv = views[0][0];
+          if (views.length > 1) parts.push(el('div', { class: 'seg rd-tabs rd-sub', role: 'group', 'aria-label': 'Ver o mundo como' },
+            views.map(([k2, ic, t]) => el('button', { type: 'button', icon: ic, text: t, 'aria-pressed': String(wv === k2), onclick: () => { wv = k2; render(); } }))));
+          if (wv === 'pastas') parts.push(el('div', {}, fs.map(fd => el('div', { class: 'card' }, el('h3', { text: fd.t }),
+            fd.es.map(e => el('div', { class: 'rd-entry' + (e.img ? ' has-img' : '') }, e.img ? el('img', { class: 'rd-face', src: e.img, alt: '' }) : '',
+              el('div', {}, e.t ? el('h4', { text: e.t }) : '', e.x ? renderMd(e.x) : '')))))));
+          else if (wv === 'mapa') parts.push(readerMap(d.map));
+          else if (wv === 'tempo') parts.push(el('div', { class: 'card' }, el('h3', { text: 'Linha do tempo' }), el('div', { class: 'tl' }, tl.map(ev => el('div', { class: 'tl-ev', style: ev.color ? `--tc:${ev.color}` : null },
+            ev.when ? el('div', { class: 'when', text: ev.when }) : '', el('h3', { text: ev.t || 'Sem título' }), ev.x ? el('p', { class: 'txt', text: ev.x }) : '',
+            (ev.who.length || ev.ch >= 0) ? el('div', { class: 'chips' }, ev.ch >= 0 && d.chapters[ev.ch] ? el('button', { type: 'button', class: 'tc', icon: 'book-open', text: `Capítulo ${ev.ch + 1}`, onclick: () => { tab = 'caps'; chi = ev.ch; render(); page.scrollTop = 0; } }) : '',
+              ev.who.map(n => el('span', { class: 'tc', text: n }))) : '')))));
+          else parts.push(el('div', {}, tech.map(t => el('div', { class: 'card' }, el('h3', { text: t.n }),
+            t.subjects.map(sj => el('details', { class: 'rd-tech' }, el('summary', {}, el('b', { text: sj.t }), el('span', { class: 'muted', text: ((n) => ` · ${n} ${n === 1 ? 'resposta' : 'respostas'}`)(sj.secs.reduce((n, x) => n + x.qa.length, 0)) })),
+              sj.secs.map(sc => el('div', { class: 'rd-entry' }, el('h4', { text: sc.c }), sc.qa.map(([q, a]) => el('div', { class: 'rd-qa' }, el('p', { class: 'q', text: q }), el('p', { class: 'a', text: a })))))))))));
+        }
       }
       wrap.replaceChildren(...parts);
     };

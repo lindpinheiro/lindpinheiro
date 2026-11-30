@@ -423,6 +423,17 @@
   .gc-vis .gv-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
   .gc-vis .gv-row b { grid-column: 1 / -1; font-size: .85rem; }
   .gc-vis input { min-width: 0; }
+  .tech-card .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
+  .tech-card .tech-grid button { flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; min-height: 92px; padding: 12px 14px; white-space: normal; }
+  .tech-card .tech-grid button b { font-size: 1rem; } .tech-card .tech-grid button small { color: var(--muted); font-weight: 400; font-size: .85rem; }
+  .tech-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+  .tech-prog { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; } .tech-prog .bar2 { flex: 1; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .tech-prog .bar2 i { display: block; height: 100%; background: var(--accent); }
+  .tech-cat { margin: 18px 0 6px; font-size: 1.05rem; }
+  .tq { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; margin: 8px 0; }
+  .tq.done { border-left: 4px solid var(--ok); } .tq.flash { outline: 3px solid var(--accent); }
+  .tq label { margin: 0 0 6px; font-weight: 600; } .tq textarea { width: 100%; min-height: 54px; resize: vertical; }
+  .tech-foot { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0; border-top: 1px solid var(--border); margin-top: 16px; }
   .gen-people .chip { display: inline-flex; align-items: center; gap: 6px; }
   .gen-people .chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; margin-left: -6px; }
   .gen-stylerefs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
@@ -703,6 +714,7 @@
     max-height: calc(100vh - 24px); padding: 20px;
   }
   dialog::backdrop { background: rgba(0,0,0,.55); }
+  body.no-ai-text .ai-text { display: none !important; }
   /* janelas grandes, com muitas opções: ocupam a tela toda, como uma página */
   html dialog.fullpage { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 0 max(16px, calc((100vw - 1040px) / 2)) 28px; background: var(--bg); }
   html dialog.fullpage > .dlg-head { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 14px 0 12px; margin: 0 0 12px; border-bottom: 1px solid var(--border); }
@@ -1889,6 +1901,11 @@
   <div id="structBody"></div>
 </dialog>
 
+<dialog id="techDlg" class="fullpage" aria-labelledby="techTitle">
+  <div class="dlg-head"><h2 id="techTitle"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Técnicas</span></h2><button class="close" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div id="techBody"></div>
+</dialog>
+
 <section id="b3Page" class="b3-page" hidden aria-labelledby="b3PageTitle">
   <header class="b3-head">
     <button type="button" id="b3Back"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Voltar</button>
@@ -2023,7 +2040,7 @@
   <textarea id="entryText" placeholder="Escreva aqui tudo sobre este item."></textarea>
   <div class="entry-ai">
     <input type="text" id="entryAsk" aria-label="Pedido para a IA" placeholder="Pedido para a IA (opcional). Ex.: complete com o que aparece nos capítulos">
-    <button type="button" class="ai-btn" id="entryAi"></button>
+    <button type="button" class="ai-btn ai-text" id="entryAi"></button>
     <button type="button" id="entryUndo" hidden><svg class="icon" aria-hidden="true"><use href="#i-undo-2"/></svg>Voltar ao texto anterior</button>
   </div>
   <div class="status" id="entryStatus" role="status"></div>
@@ -2213,7 +2230,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     if (props.icon) e.append(svgIcon(props.icon));
     for (const [k, v] of Object.entries(props)) {
       if (k === 'class') e.className = v;
-      else if (k === 'icon' || k === 'iconEnd' || k === 'ai') continue;
+      else if (k === 'icon' || k === 'iconEnd' || k === 'ai' || k === 'aiImg') continue;
       else if (k === 'text') e.append(String(v));
       else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
       else if (v === true) e.setAttribute(k, '');
@@ -2221,7 +2238,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     }
     for (const c of children.flat()) if (c != null && c !== false) e.append(c);
     if (props.iconEnd) e.append(svgIcon(props.iconEnd));
-    if (props.ai) { e.classList.add('ai-btn'); e.append(el('span', { class: 'ai-ico', 'aria-hidden': 'true' }, svgIcon('sparkles'))); }
+    if (props.ai) { if (!props.aiImg) e.classList.add('ai-text'); e.classList.add('ai-btn'); e.append(el('span', { class: 'ai-ico', 'aria-hidden': 'true' }, svgIcon('sparkles'))); }
     return e;
   }
 
@@ -2295,6 +2312,9 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // =====================================================================
   // Aviso fixo (erros e avisos com ação)
   // =====================================================================
+  // a IA de escrita (capítulos, mundo, infos, revisões) fica escondida até a pessoa ligar
+  function aiText() { return settings.aiText === true; }
+  function applyAiMode() { document.body.classList.toggle('no-ai-text', !aiText()); }
   function showAlert({ msg, kind = 'info', actions = [] }) {
     document.querySelectorAll('.toast').forEach(t => t.remove());
     const zone = $('alertZone');
@@ -2353,6 +2373,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // Configurações da IA
   // =====================================================================
   let settings = Object.assign({}, DEFAULT_SETTINGS, local.get('fanfic.settings', {}));
+  document.body.classList.toggle('no-ai-text', settings.aiText !== true);
   let syncStarted = false;
   // versões anteriores salvavam as instruções padrão; volta a usar as novas
   if ((settings.system || '').startsWith('Você é um escritor de fanfics e ficção romântica, especialista')) settings.system = '';
@@ -2367,6 +2388,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   function saveSettings(changed = true) {
     if (changed) { settings.updatedAt = Date.now(); if (typeof markDirty === 'function' && syncStarted) markDirty('projects'); }
     local.set('fanfic.settings', settings);
+    document.body.classList.toggle('no-ai-text', settings.aiText !== true);
     renderAiDot();
     scheduleBalance(800);
   }
@@ -2793,7 +2815,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   let cryptoKey = null, syncing = false, syncAgain = false, syncTimer = null;
 
   // configuração da IA que viaja junto com as histórias (no mesmo arquivo cifrado)
-  const AI_FIELDS = ['endpoint', 'key', 'model', 'modelName', 'temperature', 'maxTokens', 'system', 'cheapModel', 'cheapModelName', 'economy', 'freeFirst', 'freeModel', 'goals', 'challenges', 'lt'];
+  const AI_FIELDS = ['aiText', 'endpoint', 'key', 'model', 'modelName', 'temperature', 'maxTokens', 'system', 'cheapModel', 'cheapModelName', 'economy', 'freeFirst', 'freeModel', 'goals', 'challenges', 'lt'];
   function aiForSync() {
     if (!settings.key) return null;
     const o = { updatedAt: settings.updatedAt || 0 };
@@ -3565,8 +3587,8 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
           el('p', { class: 'muted', style: 'margin:0 0 10px', text: cover ? 'A capa fica guardada nas Referências, junto com as outras imagens.' : 'Envie a sua capa ou crie uma com IA a partir das infos da obra, do mundo e dos personagens.' }),
           el('div', { class: 'row' },
             el('button', { icon: 'upload', text: cover ? 'Trocar por uma imagem' : 'Enviar capa', onclick: () => pickCoverFile(p) }),
-            cover ? el('button', { class: 'primary', icon: 'wand-sparkles', ai: true, text: 'Melhorar capa', title: 'Gerar uma versão nova a partir desta capa', onclick: () => openImageGen(p, { kind: 'capa', baseId: cover.id }) }) : null,
-            el('button', { class: cover ? '' : 'primary', icon: 'image', ai: true, text: cover ? 'Gerar nova capa' : 'Gerar capa com IA', onclick: () => openImageGen(p, { kind: 'capa' }) }),
+            cover ? el('button', { class: 'primary', icon: 'wand-sparkles', ai: true, aiImg: true, text: 'Melhorar capa', title: 'Gerar uma versão nova a partir desta capa', onclick: () => openImageGen(p, { kind: 'capa', baseId: cover.id }) }) : null,
+            el('button', { class: cover ? '' : 'primary', icon: 'image', ai: true, aiImg: true, text: cover ? 'Gerar nova capa' : 'Gerar capa com IA', onclick: () => openImageGen(p, { kind: 'capa' }) }),
             cover ? el('button', { icon: 'download', text: 'Baixar', onclick: () => downloadData(cover.data, `${(p.title || 'capa').replace(/[\\/:*?"<>|]+/g, '')}.jpg`) }) : null,
             el('button', { icon: 'rotate-3d', text: 'Ver em 3D', onclick: () => openBook3d(p) }),
             el('button', { class: 'link plain', icon: 'sparkles', text: 'Outras imagens', onclick: () => openImageGen(p, { kind: 'personagem' }) })))));
@@ -3987,7 +4009,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
         el('span', { class: 'mi-ico' }, svgIcon('layout-grid')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: 'Com um modelo de cena' }), el('span', { class: 'mi-sub', text: 'Primeiro beijo, ciúme, confissão… com um guia passo a passo' }))),
       el('button', { role: 'menuitem', class: 'menu-item', onclick: () => { closeAddMenus(); guardEdit(() => openTemplates(p)); } },
         el('span', { class: 'mi-ico' }, svgIcon('milestone')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: 'Seguir uma estrutura' }), el('span', { class: 'mi-sub', text: 'Cria os capítulos da história com o método escolhido' }))),
-      el('button', { role: 'menuitem', class: 'menu-item', onclick: () => { closeAddMenus(); guardEdit(openWriteDialog); } },
+      el('button', { role: 'menuitem', class: 'menu-item ai-text', onclick: () => { closeAddMenus(); guardEdit(openWriteDialog); } },
         el('span', { class: 'mi-ico' }, svgIcon('sparkles')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: 'Escrever com IA' }), el('span', { class: 'mi-sub', text: 'A IA escreve a partir do que você pedir' }))));
     const btn = el('button', { class: primary ? 'primary' : '', icon: 'plus', iconEnd: 'chevron-down', 'aria-label': `Novo capítulo (capítulo ${n})`, 'aria-haspopup': 'menu', 'aria-expanded': 'false',
       onclick: (ev) => { ev.stopPropagation(); const open = menu.hidden; closeAddMenus(menu); menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) menu.querySelector('button').focus(); } }, 'Novo capítulo');
@@ -4500,8 +4522,8 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       const cancel = () => { marginEdit = null; renderChapters(); };
       ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save(); } if (e.key === 'Escape') cancel(); });
       card = el('div', { class: 'mnote editing', 'data-hl': h.id }, ta,
-        el('label', { class: 'check mnote-mem' }, ask, el('span', { text: 'Pedir feedback da IA' })),
-        el('label', { class: 'check mnote-mem' }, imp, el('span', { text: 'Memória da IA' })),
+        el('label', { class: 'check mnote-mem ai-text' }, ask, el('span', { text: 'Pedir feedback da IA' })),
+        el('label', { class: 'check mnote-mem ai-text' }, imp, el('span', { text: 'Memória da IA' })),
         el('div', { class: 'mnote-actions' },
           el('button', { class: 'primary', text: 'Salvar', onclick: save }),
           el('button', { text: 'Cancelar', onclick: cancel }),
@@ -4612,7 +4634,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   const openSugAdjust = new Set();
   function suggestionsCard(p, ch) {
     const all = ch.suggestions || [], pend = all.filter(x => x.status === 'pending');
-    const card = el('div', { class: 'card sug-list' },
+    const card = el('div', { class: 'card sug-list ai-text' },
       el('div', { class: 'hl-head' },
         el('h3', { icon: 'lightbulb', text: pend.length ? `Sugestões da IA (${pend.length})` : 'Sugestões da IA' }),
         el('button', { class: all.length ? '' : 'primary', icon: 'lightbulb', ai: true, text: all.length ? 'Pedir novas sugestões' : 'Ver sugestões da IA', onclick: () => suggestChapter(p, ch) })));
@@ -5188,7 +5210,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       });
       else toast(`Capítulo ${n} pronto ✓`);
       setDraft('write:' + p.id, '');
-      if (p.chapters.length === 1 && !(p.world && p.world.at)) setTimeout(() => { if (!jobOfKind(p.id, 'world')) generateWorld(true, null, p); }, 600);
+      if (aiText() && p.chapters.length === 1 && !(p.world && p.world.at)) setTimeout(() => { if (!jobOfKind(p.id, 'world')) generateWorld(true, null, p); }, 600);
     } catch (e) {
       b.stop();
       if (!ch.text.trim() || e.code === 'lang-final') { p.chapters = p.chapters.filter(c => c.id !== ch.id); view.chapterId = null; }
@@ -5442,7 +5464,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const menu = el('div', { class: 'menu add-menu', role: 'menu', hidden: true },
       el('button', { role: 'menuitem', class: 'menu-item', onclick: () => { closeAddMenus(); openEntry(p, list, null, folder); } },
         el('span', { class: 'mi-ico' }, svgIcon('file-plus')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: 'Novo item' }), el('span', { class: 'mi-sub', text: 'Você escreve o título e o texto' }))),
-      el('button', { role: 'menuitem', class: 'menu-item', onclick: () => { closeAddMenus(); generateWorld(false, folder); } },
+      el('button', { role: 'menuitem', class: 'menu-item ai-text', onclick: () => { closeAddMenus(); generateWorld(false, folder); } },
         el('span', { class: 'mi-ico' }, svgIcon('sparkles')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: 'Criar com IA' }), el('span', { class: 'mi-sub', text: 'Acrescenta o que falta, sem mexer no que já existe' }))));
     const btn = el('button', { class: 'add-btn', icon: 'plus', 'aria-label': `Adicionar em ${label || 'pasta'}`, title: 'Adicionar', 'aria-haspopup': 'menu', 'aria-expanded': 'false',
       onclick: (ev) => { ev.stopPropagation(); const open = menu.hidden; closeAddMenus(menu); menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) menu.querySelector('button').focus(); } });
@@ -5595,26 +5617,27 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const outdated = w.at && (p.chapters.length !== w.chapters || edited);
     const head = el('div', { class: 'card' },
       el('h2', { icon: 'globe', text: 'Mundo da história' }),
-      el('p', { class: 'lead', text: 'Pastas com tudo o que se sabe do mundo. Toque em + para escrever um item ou criar com IA. A IA usa isto como guia ao escrever.' }),
-      w.at ? el('p', { class: 'muted', text: `Atualizado em ${fmtDate(w.at)}, com ${w.chapters} capítulo(s).` + (outdated ? ' Há capítulos novos ou editados desde então.' : '') })
-        : el('p', { class: 'muted', text: p.chapters.length ? 'Ainda não foi gerado.' : 'É criado sozinho depois do primeiro capítulo. Você também pode preencher à mão agora.' }),
-      el('div', { class: 'row' },
+      el('p', { class: 'lead', text: 'Pastas com tudo o que se sabe do mundo. Toque em + para escrever um item. Use as técnicas abaixo para descobrir mais sobre os personagens, o casal, os lugares e as regras.' }),
+      w.at ? el('p', { class: 'muted ai-text', text: `Atualizado em ${fmtDate(w.at)}, com ${w.chapters} capítulo(s).` + (outdated ? ' Há capítulos novos ou editados desde então.' : '') })
+        : el('p', { class: 'muted ai-text', text: p.chapters.length ? 'Ainda não foi gerado.' : 'É criado sozinho depois do primeiro capítulo. Você também pode preencher à mão agora.' }),
+      el('div', { class: 'row ai-text' },
         el('button', { class: 'primary', icon: 'refresh-cw', ai: true, disabled: !p.chapters.length, text: w.at ? 'Atualizar com os capítulos' : 'Gerar a partir dos capítulos', onclick: () => generateWorld(false) }),
         w.prev ? el('button', { icon: 'undo-2', text: 'Desfazer a última atualização', onclick: () => {
         const pr = w.prev.e ? w.prev : { e: w.prev, folders: w.folders };
         w.prev = { e: w.e, folders: w.folders }; w.e = pr.e; w.folders = pr.folders; saveProject(p, true); renderWorld();
       } }) : null),
-      el('p', { class: 'hint', text: 'Só atualiza quando você toca no botão. A IA só acrescenta o que falta: nunca muda o que já está criado. Para editar um item, toque nele.' }),
+      el('p', { class: 'hint ai-text', text: 'Só atualiza quando você toca no botão. A IA só acrescenta o que falta: nunca muda o que já está criado. Para editar um item, toque nele.' }),
       p.chapters.some(c => (c.text || '').trim()) ? el('button', { class: 'link plain', icon: 'users', text: 'Procurar nomes novos nos capítulos (sem IA)', onclick: () => { if (!openNames(p, p.chapters)) toast('Nenhum nome novo: tudo o que aparece nos capítulos já está no Mundo ✓'); } }) : null);
     const use = el('input', { type: 'checkbox', id: 'useWorld' });
     use.checked = p.useWorld !== false;
     use.addEventListener('change', () => { p.useWorld = use.checked; saveProject(p); });
-    head.append(el('label', { class: 'check', for: 'useWorld' }, use, el('span', { text: 'Usar o mundo como guia da IA ao escrever' })));
+    head.append(el('label', { class: 'check ai-text', for: 'useWorld' }, use, el('span', { text: 'Usar o mundo como guia da IA ao escrever' })));
     const views = [['pastas', 'folder-open', 'Pastas'], ['mapa', 'share-2', 'Mapa'], ['tempo', 'milestone', 'Linha do tempo']];
     if (!views.some(v => v[0] === worldView)) worldView = 'pastas';
     head.append(el('div', { class: 'seg world-views', role: 'group', 'aria-label': 'Ver o mundo como' },
       views.map(([k, ic, t]) => el('button', { type: 'button', icon: ic, text: t, 'aria-pressed': String(worldView === k), onclick: () => { worldView = k; local.set('fanfic.worldView', k); renderWorld(); } }))));
     sec.append(head);
+    if (worldView === 'pastas') sec.append(techCard(p));
     if (worldView === 'mapa') { sec.append(charMap(p)); return; }
     if (worldView === 'tempo') { sec.append(timelineView(p)); return; }
 
@@ -5637,6 +5660,118 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     } }));
   }
 
+
+  // ================= Técnicas de construção de mundo (sem IA) =================
+  const TECH_Q = {"interview": [["O básico", ["Qual é o seu nome completo? Tem apelido? Quem te chama assim?", "Quantos anos você tem e quando faz aniversário? Você liga para isso?", "Onde você nasceu e onde mora hoje? Gosta de lá?", "Com o que você trabalha ou estuda? O que acha disso de verdade?", "Como você se descreveria em uma frase?", "E como as pessoas que te conhecem te descreveriam?", "Como é um dia comum na sua vida, do acordar ao dormir?", "O que você tem nos bolsos ou na mochila agora?"]], ["Aparência e corpo", ["Como é o seu corpo (altura, porte) e como você se sente com ele?", "Qual é a primeira coisa que as pessoas notam em você?", "Você tem cicatrizes, tatuagens ou marcas? Qual é a história de cada uma?", "Como você se veste no dia a dia? E numa ocasião especial?", "Que cheiro você tem? Perfume, sabonete, cigarro, suor, café?", "Que gestos ou manias você tem sem perceber?", "Como você anda e como fica parado? Ocupa espaço ou se encolhe?", "Se pudesse mudar uma coisa no seu corpo, o que seria?"]], ["Voz e jeito de falar", ["Você fala muito ou pouco? Rápido ou devagar? Fala palavrão?", "Que palavra ou expressão você repete o tempo todo?", "Como você xinga quando está com raiva?", "Como você fala quando está nervoso?", "Como muda a sua voz com quem você ama e com quem você odeia?", "Diga uma frase que é a sua cara."]], ["Passado e família", ["Qual é a lembrança mais forte da sua infância?", "Como é (ou era) a sua relação com o seu pai e com a sua mãe?", "Você tem irmãos? Como vocês se dão?", "Quem te criou de verdade?", "Qual foi o momento que mudou tudo na sua vida?", "Do que você mais tem vergonha no seu passado?", "Quem foi o seu primeiro herói?", "Qual foi a maior perda da sua vida?", "O que a sua família espera de você? Você corresponde?", "Existe algum segredo na sua família?"]], ["Personalidade", ["Qual é a sua maior qualidade?", "E o seu maior defeito?", "O que te faz rir de verdade?", "O que te tira do sério?", "Como você reage sob pressão?", "Do que você tem medo?", "Você mente bem? Quando foi a última vez que mentiu?", "O que você faz quando ninguém está vendo?", "Você tem algum vício ou hábito que esconde?", "O que você nunca, jamais faria?"]], ["Desejos e objetivos", ["O que você quer mais do que tudo agora?", "E o que você precisa de verdade, mesmo sem saber?", "O que está no caminho entre você e o que você quer?", "O que você aceitaria sacrificar para conseguir?", "Qual era o seu sonho de criança?", "Onde você se vê daqui a dez anos?", "O que é sucesso para você?", "Do que você se arrepende?"]], ["Amor e desejo", ["Quando você percebeu que gostava de homens? Como foi?", "Você saiu do armário? Para quem, e como foi? Se não, por quê?", "Como foi o seu primeiro amor? E o primeiro beijo?", "O que te atrai num homem, de verdade?", "O que te assusta num relacionamento?", "Como você demonstra carinho?", "Como você gosta de receber amor: palavras, toque, presentes, tempo, cuidado?", "Você é ciumento? De quê?", "O que você nunca perdoaria num parceiro?", "Como você flerta (ou tenta flertar)?", "Como você é na intimidade: tímido, carinhoso, intenso, controlador, brincalhão?", "Qual ex (ou quase-algo) te marcou, e por quê?", "O que você acha que merece no amor?"]], ["Relações", ["Quem é o seu melhor amigo? Por que ele?", "Em quem você mais confia?", "Você tem um inimigo ou rival? O que aconteceu entre vocês?", "Quem você protege, custe o que custar?", "Com quem você tem uma conta pendente?", "Quem sabe os seus segredos?"]], ["Na história", ["O que você pensa do outro protagonista quando o conhece?", "O que você esconde até do leitor?", "O que muda em você do começo ao fim da história?", "Qual cena você mais teria medo de viver?", "Se pudesse falar com o autor, o que você diria?", "Qual música seria a trilha sonora da sua vida?"]]], "arc": [["Ferida, mentira, desejo e necessidade", ["A ferida: o que aconteceu no passado que ainda dói?", "A mentira: o que ele passou a acreditar sobre si mesmo ou sobre o mundo por causa disso?", "Como essa mentira aparece no dia a dia? O que ele faz (ou evita) por causa dela?", "O desejo: o que ele quer, conscientemente, nesta história?", "A necessidade: o que ele precisa aprender ou aceitar de verdade?", "O medo: o que ele mais teme que aconteça?", "O momento da verdade: que cena obriga ele a encarar a mentira?", "No fim: como ele age diferente na última cena, comparado com a primeira?"]]], "couple": [["O casal", ["Como vocês se conheceram? Qual foi a primeira impressão de cada um?", "O que um enxerga no outro que ninguém mais vê?", "O que separa vocês? (o conflito central)", "De onde vem a química? O que atrai fisicamente um no outro?", "Quem dá o primeiro passo, e por quê?", "Qual foi o primeiro toque que marcou?", "O primeiro beijo: onde, como e quem começou?", "O que cada um esconde do outro?", "Qual é a maior briga de vocês, e o motivo de verdade por trás dela?", "Como vocês fazem as pazes?", "Vocês têm apelidos ou piadas internas?", "Como cada um demonstra amor? É do jeito que o outro precisa?", "Do que (ou de quem) cada um sente ciúme?", "O que a família e os amigos acham de vocês dois?", "O que o mundo ao redor acha de dois homens juntos ali? Que perigo isso traz?", "Em que momento cada um percebe que está apaixonado?", "O que um sacrificaria pelo outro?", "Qual é o maior medo de perder o outro?", "Como é um dia comum de vocês juntos?", "O que cada um ensina ao outro?", "Que objeto simboliza vocês dois?", "Qual é a música do casal?", "Qual cena o leitor está louco para ver entre vocês?", "O que poderia separar vocês para sempre?", "Como termina (ou como você quer que termine)?"]]], "place": [["O lugar pelos sentidos", ["O que se vê primeiro ao chegar?", "Quais são as cores e a luz, de dia e de noite?", "Que sons tem o lugar?", "Qual é o cheiro?", "Qual é a temperatura? O que se sente na pele?", "Existe um gosto ligado a esse lugar (comida, bebida, poeira, sal)?", "Quem costuma estar lá?", "O que acontece lá que não acontece em nenhum outro lugar?", "Que detalhe só quem conhece de verdade repara?", "Que lembrança um personagem tem desse lugar?", "Como o lugar muda conforme o clima da cena (tensão, romance, perigo)?", "Qual é o perigo ou o segredo desse lugar?"]]], "rules": [["Como o mundo funciona", ["Em que época e em que lugar a história acontece?", "Quem tem poder, e como conseguiu?", "Como as pessoas ganham dinheiro? Quem é rico e quem é pobre?", "Quais são as regras ou leis mais importantes? Quem as quebra?", "Em que as pessoas acreditam (religião, superstição, ciência)?", "Existe tecnologia ou magia especial? Quais são os limites e o preço?", "Como a sociedade vê dois homens juntos? Isso muda de um lugar ou grupo para outro?", "Que riscos os protagonistas correm só por serem quem são?", "Que gírias e jeitos de falar são típicos desse mundo?", "O que se come, e quais são os costumes do dia a dia?", "Quais são as festas, rituais ou datas importantes?", "Que grupos, classes ou facções existem? Quem está contra quem?", "O que é proibido, e o que acontece com quem faz?", "Quais são os perigos do dia a dia?", "Como as pessoas se divertem?", "Como são o clima e a geografia? Isso afeta a história?", "Existe uma lenda, boato ou história que todo mundo conhece?", "Que instituição pesa na história (prisão, escola, empresa, igreja, exército) e como ela funciona por dentro?", "O que mudou recentemente nesse mundo?", "O que o leitor precisa entender já no capítulo 1, e o que pode descobrir depois?"]]]};
+  const TECH = {
+    entrevista: { n: 'Entreviste seu personagem', d: '75 perguntas para descobrir quem ele é: corpo, voz, passado, medos, amor e desejo.', icon: 'users', who: 'personagens', set: 'interview', q: TECH_Q.interview },
+    arco: { n: 'Ferida, mentira e desejo', d: 'O arco do personagem: o que dói, no que ele acredita, o que quer e o que precisa.', icon: 'heart', who: 'personagens', set: 'arc', q: TECH_Q.arc },
+    casal: { n: 'Entrevista do casal', d: '25 perguntas sobre os dois juntos: química, conflito, primeiro beijo, o que pode separar.', icon: 'heart-handshake', who: 'casal', set: 'couple', q: TECH_Q.couple },
+    lugar: { n: 'Lugar pelos cinco sentidos', d: 'Cheiro, som, luz, temperatura e segredos de cada lugar.', icon: 'map-pin', who: 'lugares', set: 'senses', q: TECH_Q.place },
+    regras: { n: 'Como o mundo funciona', d: 'Poder, dinheiro, crenças, perigos e como a sociedade vê dois homens juntos.', icon: 'scroll-text', who: 'mundo', set: 'rules', q: TECH_Q.rules } };
+  const techTotal = (t) => t.q.reduce((n, [, qs]) => n + qs.length, 0);
+  const techCount = (ans) => Object.values(ans || {}).filter(v => (v || '').trim()).length;
+  function techCard(p) {
+    const w = worldOf(p), chars = (w.e.personagens || []).filter(e => (e.title || '').trim());
+    const done = chars.reduce((n, e) => n + techCount(e.interview), 0);
+    return el('div', { class: 'card tech-card' }, el('h3', { icon: 'lightbulb', text: 'Técnicas para construir o mundo' }),
+      el('p', { class: 'muted', style: 'margin:0', text: 'Perguntas para você responder, no seu ritmo. As respostas ficam guardadas em cada ficha.' + (done ? ` Já são ${done} respostas de entrevista.` : '') }),
+      el('div', { class: 'tech-grid' }, Object.entries(TECH).map(([k, t]) => el('button', { type: 'button', onclick: () => openTech(p, k) },
+        el('b', {}, svgIcon(t.icon), ' ', t.n), el('small', { text: t.d })))));
+  }
+  // onde ficam as respostas de cada técnica
+  function techTarget(p, k, id) {
+    const w = worldOf(p), t = TECH[k];
+    if (t.who === 'mundo') { p.worldTech = p.worldTech || {}; return { title: 'o mundo', ans: (p.worldTech.rules = p.worldTech.rules || {}), entry: null, key: 'regras' }; }
+    if (t.who === 'casal') {
+      const [a, b] = id.split('|'), A = (w.e.personagens || []).find(e => e.id === a), B = (w.e.personagens || []).find(e => e.id === b); if (!A || !B) return null;
+      const title = `${A.title.trim()} e ${B.title.trim()}`;
+      let e = (w.e.relacoes || []).find(x => x.couple && x.couple.ids && x.couple.ids.slice().sort().join('|') === [a, b].sort().join('|'));
+      if (!e) { e = { id: uid(), title, text: '', by: 'user', edited: true, couple: { ids: [a, b], ans: {} } }; w.e.relacoes.push(e); }
+      return { title, ans: e.couple.ans, entry: e, key: 'relacoes' };
+    }
+    const e = (w.e[t.who] || []).find(x => x.id === id); if (!e) return null;
+    return { title: e.title.trim(), ans: (e[t.set] = e[t.set] || {}), entry: e, key: t.who };
+  }
+  let techCtx = null;
+  function openTech(p, k, id) {
+    techCtx = { p, k, id: id || null, only: false, pair: [] };
+    if (TECH[k].who === 'mundo') techCtx.id = 'mundo';
+    renderTech(); $('techDlg').open || $('techDlg').showModal(); $('techDlg').scrollTop = 0;
+  }
+  function renderTech() {
+    const c = techCtx, p = c.p, t = TECH[c.k], w = worldOf(p), body = $('techBody');
+    $('techTitle').querySelector('span').textContent = t.n;
+    // escolher de quem (ou de quais dois) é a técnica
+    if (!c.id) {
+      const list = t.who === 'casal' ? (w.e.personagens || []) : (w.e[t.who] || []);
+      const items = list.filter(e => (e.title || '').trim());
+      if (!items.length) { body.replaceChildren(el('p', { text: t.who === 'lugares' ? 'Crie primeiro um lugar na pasta Lugares do Mundo.' : 'Crie primeiro os personagens na pasta Personagens do Mundo.' }), el('div', { class: 'row end tech-foot' }, el('button', { 'data-close': '', text: 'Fechar' }))); return; }
+      const total = techTotal(t);
+      body.replaceChildren(el('p', { class: 'lead', style: 'margin-top:0', text: t.d }),
+        el('label', { text: t.who === 'casal' ? 'Escolha os dois' : t.who === 'lugares' ? 'Qual lugar?' : 'Qual personagem?' }),
+        el('div', { class: 'tech-pick' }, items.map(e => {
+          const on = c.pair.includes(e.id), n = t.who === 'casal' ? null : techCount(e[t.set]);
+          return el('button', { type: 'button', class: 'chip', 'aria-pressed': String(on), onclick: () => {
+            if (t.who !== 'casal') { c.id = e.id; renderTech(); return; }
+            c.pair = on ? c.pair.filter(x => x !== e.id) : [...c.pair, e.id].slice(-2);
+            if (c.pair.length === 2) { c.id = c.pair.join('|'); saveProject(p); }
+            renderTech(); } }, e.title.trim() + (n != null ? ` · ${n}/${total}` : ''));
+        })),
+        t.who === 'casal' ? el('p', { class: 'hint', text: c.pair.length === 1 ? 'Agora escolha o segundo.' : 'Toque em dois personagens.' }) : '',
+        el('div', { class: 'row end tech-foot' }, el('button', { 'data-close': '', text: 'Fechar' })));
+      return;
+    }
+    const tg = techTarget(p, c.k, c.id); if (!tg) { c.id = null; renderTech(); return; }
+    const total = techTotal(t), done = techCount(tg.ans);
+    $('techTitle').querySelector('span').textContent = `${t.n}: ${tg.title}`;
+    let qi = 0; const blocks = [];
+    t.q.forEach(([cat, qs]) => {
+      const qsEls = qs.map(q => { const i = qi++, v = tg.ans[i] || ''; if (c.only && v.trim()) return null;
+        const ta = el('textarea', { rows: 2, 'aria-label': q }); ta.value = v;
+        const box = el('div', { class: 'tq' + (v.trim() ? ' done' : ''), id: `tq-${i}` }, el('label', { text: `${i + 1}. ${q}` }), ta);
+        ta.addEventListener('input', () => { tg.ans[i] = ta.value; box.classList.toggle('done', !!ta.value.trim()); clearTimeout(renderTech.t); renderTech.t = setTimeout(() => { saveProject(p); techProg(); }, 500); });
+        return box; }).filter(Boolean);
+      if (qsEls.length) blocks.push(el('h3', { class: 'tech-cat', text: cat }), ...qsEls);
+    });
+    const prog = el('div', { class: 'tech-prog', id: 'techProg' });
+    body.replaceChildren(
+      el('p', { class: 'muted', style: 'margin-top:0', text: t.who === 'mundo' ? 'Responda como se você fosse um morador desse mundo explicando para um visitante.' : t.who === 'lugares' ? 'Feche os olhos e entre nesse lugar. Responda com detalhes concretos.' : 'Responda como se fosse ele falando, em primeira pessoa. Não precisa responder tudo: pule o que não vier.' }),
+      prog,
+      el('div', { class: 'row' },
+        el('button', { type: 'button', icon: 'shuffle', text: 'Me faça uma pergunta', onclick: () => {
+          const left = [...Array(total).keys()].filter(i => !(tg.ans[i] || '').trim()); if (!left.length) { toast('Você respondeu tudo ✓'); return; }
+          const i = left[Math.floor(Math.random() * left.length)], box = document.getElementById(`tq-${i}`); if (!box) return;
+          box.scrollIntoView({ block: 'center', behavior: 'smooth' }); box.classList.add('flash'); setTimeout(() => box.classList.remove('flash'), 1500); box.querySelector('textarea').focus({ preventScroll: true }); } }),
+        el('button', { type: 'button', class: 'chip', 'aria-pressed': String(c.only), text: 'Só as que faltam', onclick: () => { c.only = !c.only; renderTech(); } }),
+        t.who !== 'mundo' ? el('button', { type: 'button', class: 'link plain', icon: 'arrow-left', text: t.who === 'casal' ? 'Outro casal' : 'Outro', onclick: () => { c.id = null; c.pair = []; renderTech(); } }) : ''),
+      ...blocks,
+      el('div', { class: 'row end tech-foot' },
+        el('button', { type: 'button', icon: 'copy', text: 'Copiar as respostas', onclick: () => { navigator.clipboard && navigator.clipboard.writeText(techText(t, tg.ans)).then(() => toast('Respostas copiadas ✓')); } }),
+        el('button', { type: 'button', icon: 'file-text', text: tg.entry ? 'Levar para a ficha' : 'Levar para a pasta Regras', title: 'Junta as respostas ao texto da ficha (substitui o que foi levado antes)', onclick: () => techToSheet(p, t, tg) }),
+        el('button', { class: 'primary', 'data-close': '', text: 'Pronto' })));
+    techProg();
+    function techProg() { const n = techCount(tg.ans); prog.replaceChildren(el('div', { class: 'bar2' }, el('i', { style: `width:${Math.round(n / total * 100)}%` })), el('span', { class: 'muted', text: `${n} de ${total} respondidas` })); }
+  }
+  function techText(t, ans) {
+    let qi = 0; const out = [];
+    t.q.forEach(([cat, qs]) => { const lines = qs.map(q => { const v = (ans[qi++] || '').trim(); return v ? `**${q}** ${v}` : ''; }).filter(Boolean); if (lines.length) out.push(`**${cat}**`, ...lines, ''); });
+    return out.join('\n').trim();
+  }
+  function techToSheet(p, t, tg) {
+    const txt = techText(t, tg.ans); if (!txt) { toast('Responda pelo menos uma pergunta.'); return; }
+    const head = `### ${t.n}`, block = `${head}\n${txt}`;
+    if (tg.entry) {
+      const re = new RegExp(`\\n*### ${t.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\s\\S]*?(?=\\n### |$)`);
+      tg.entry.text = re.test(tg.entry.text || '') ? tg.entry.text.replace(re, '\n\n' + block) : ((tg.entry.text || '').trim() + '\n\n' + block).trim();
+      tg.entry.edited = true;
+    } else {
+      const w = worldOf(p); let e = (w.e.regras || []).find(x => x.title === t.n);
+      if (!e) { e = { id: uid(), title: t.n, text: '', by: 'user', edited: true }; w.e.regras.push(e); }
+      e.text = txt;
+    }
+    saveProject(p, true); if (currentId === p.id && view.tab === 'mundo') renderWorld(); toast('Respostas levadas para a ficha ✓');
+  }
   async function generateWorld(auto, target, pp) {
     const p = pp || cur();
     if ((!auto && locked(jobOfKind(p.id, 'world'), 'O Mundo já está sendo atualizado.')) || !ensureReady(p, () => generateWorld(auto, target, p))) return;
@@ -5851,7 +5986,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       el('div', { class: 'row' },
         el('button', { class: 'primary', style: 'flex:1', icon: 'paperclip', text: 'Adicionar texto (PDF, EPUB, TXT)', onclick: () => input.click() }),
         el('button', { style: 'flex:1', icon: 'image', text: 'Adicionar imagem', onclick: () => imgInput.click() }),
-        el('button', { style: 'flex:1', icon: 'sparkles', ai: true, text: 'Gerar imagem com IA', onclick: () => openImageGen(p, { kind: 'personagem' }) })),
+        el('button', { style: 'flex:1', icon: 'sparkles', ai: true, aiImg: true, text: 'Gerar imagem com IA', onclick: () => openImageGen(p, { kind: 'personagem' }) })),
       el('div', { class: 'status', id: 'refStatus', role: 'status' }),
       el('div', { class: 'progress', id: 'refProgress', hidden: true }, el('div')),
       refs.length ? el('details', { style: 'margin-top:14px' },
@@ -6458,7 +6593,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       $('genImg').src = r.url;
       $('genImg').onclick = () => openImage(data, ref.subject || ref.name, ref.subject || ref.name);
       $('genActions').replaceChildren(
-        el('button', { icon: 'wand-sparkles', ai: true, text: 'Melhorar esta', onclick: () => { $('genResult').hidden = true; $('genExtra').value = ''; setGenBase(ref); genStatus(''); $('genExtra').focus(); } }),
+        el('button', { icon: 'wand-sparkles', ai: true, aiImg: true, text: 'Melhorar esta', onclick: () => { $('genResult').hidden = true; $('genExtra').value = ''; setGenBase(ref); genStatus(''); $('genExtra').focus(); } }),
         p.coverRefId === ref.id ? el('span', { class: 'tag', text: 'É a capa' }) : el('button', { icon: 'check', text: 'Usar como capa', onclick: (e) => { p.coverRefId = ref.id; saveProject(p, true); e.currentTarget.replaceWith(el('span', { class: 'tag', text: 'É a capa' })); toast('Capa definida ✓'); if (currentId === p.id) renderTab(); } }),
         el('button', { icon: 'download', text: 'Baixar', onclick: () => downloadData(r.url, `${(ref.subject || 'imagem').replace(/[\\/:*?"<>|]+/g, '')}.png`) }),
         el('button', { class: 'link', text: 'Excluir', onclick: () => { $('genResult').hidden = true; genStatus(''); removeRef(p, ref); } }));
@@ -9796,7 +9931,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   function scheduleRecaps(ms = 2500) { clearTimeout(recapTimer); recapTimer = setTimeout(autoRecaps, ms); }
   async function autoRecaps() {
     const p = cur();
-    if (!p || !p.bible || !p.bible.built || p.bible.auto === false || !isConfigured() || recapRunning) return;
+    if (!p || !aiText() || !p.bible || !p.bible.built || p.bible.auto === false || !isConfigured() || recapRunning) return;
     if (jobs.some(j => j.projectId === p.id && j.kind !== 'genimage' && j.kind !== 'entry')) { scheduleRecaps(5000); return; } // espera os textos pararem de mudar
     const stale = staleRecaps(p);
     if (!stale.length || stale.length > 4) { if (view.tab === 'biblia') renderBible(); return; }
@@ -10161,7 +10296,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
           el('div', { class: 'row', style: 'justify-content:space-between;margin-top:8px' },
             el('label', { class: 'check', for: 'iuse-' + r.id, style: 'margin:0' }, use, el('span', { text: 'Usar ao escrever' })),
             el('div', { class: 'row' }, describe,
-              el('button', { icon: 'wand-sparkles', ai: true, text: 'Melhorar com IA', title: 'Gerar uma versão nova a partir desta imagem', onclick: () => openImageGen(p, { kind: GEN_KIND[r.imgKind] ? r.imgKind : 'capa', baseId: r.id }) }))))));
+              el('button', { icon: 'wand-sparkles', ai: true, aiImg: true, text: 'Melhorar com IA', title: 'Gerar uma versão nova a partir desta imagem', onclick: () => openImageGen(p, { kind: GEN_KIND[r.imgKind] ? r.imgKind : 'capa', baseId: r.id }) }))))));
   }
 
   // reduz a imagem (até 1024 px, JPEG) para caber no aparelho e na sincronização
@@ -11178,6 +11313,12 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
           }
         })),
       status,
+      (() => {
+        const c = el('input', { type: 'checkbox', id: 'set-aitext' }); c.checked = aiText();
+        c.addEventListener('change', () => { settings.aiText = c.checked; saveSettings(); applyAiMode(); if (currentId) renderTab(); });
+        return el('label', { class: 'check', for: 'set-aitext', style: 'margin-top:12px' }, c, el('span', {}, el('b', { text: 'Mostrar a IA para escrever' }),
+          el('small', { class: 'hint', style: 'display:block', text: 'Escrever e continuar capítulos, ajustar e corrigir o texto, sugestões, gerar o Mundo, as Infos e a Bíblia. Desligado, o app mostra só as ferramentas sem IA (e as de imagem).' })));
+      })(),
       el('details', { style: 'margin-top:16px' },
         el('summary', { text: 'Opções avançadas' }),
         (() => {

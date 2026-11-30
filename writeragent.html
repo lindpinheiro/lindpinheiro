@@ -3093,18 +3093,31 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // link público do Dropbox para um arquivo (precisa da permissão sharing.write no app do Dropbox)
   async function dbxShareLink(path) {
     const scopeErr = () => Object.assign(new Error('Falta a permissão de compartilhar no seu app do Dropbox.'), { scope: true });
-    const r = await dbxFetch('https://api.dropboxapi.com/2/sharing/create_shared_link_with_settings', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ path, settings: { requested_visibility: 'public' } }) });
-    const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch {}
+    // o Dropbox responde 400 (texto) quando o app não tem a permissão marcada e 401 missing_scope quando o login é anterior a ela
+    const isScope = (t) => /missing_scope|required scope|sharing\.(write|read)|not permitted to access this endpoint/i.test(t);
+    const create = async (settings) => {
+      const r = await dbxFetch('https://api.dropboxapi.com/2/sharing/create_shared_link_with_settings', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(settings ? { path, settings } : { path }) });
+      const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch {}
+      return { r, txt, j };
+    };
+    let { r, txt, j } = await create({ requested_visibility: 'public' });
     if (r.ok && j.url) return j.url;
-    if (/missing_scope/.test(txt)) throw scopeErr();
+    if (isScope(txt)) throw scopeErr();
+    // algumas contas não aceitam escolher a visibilidade: tenta com o padrão (público)
+    if ((r.status === 400 || r.status === 409) && !/shared_link_already_exists/.test(txt)) {
+      ({ r, txt, j } = await create(null));
+      if (r.ok && j.url) return j.url;
+      if (isScope(txt)) throw scopeErr();
+    }
     if (r.status === 409 && /shared_link_already_exists/.test(txt)) {
       const u = j.error && j.error.shared_link_already_exists && j.error.shared_link_already_exists.metadata && j.error.shared_link_already_exists.metadata.url; if (u) return u;
       const r2 = await dbxFetch('https://api.dropboxapi.com/2/sharing/list_shared_links', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path, direct_only: true }) });
-      const t2 = await r2.text(); if (/missing_scope/.test(t2)) throw scopeErr();
+      const t2 = await r2.text(); if (isScope(t2)) throw scopeErr();
       try { const l = JSON.parse(t2).links; if (l && l[0]) return l[0].url; } catch {}
     }
-    throw new Error('O Dropbox não criou o link (' + r.status + ').');
+    const why = (j.error_summary || txt || '').toString().replace(/\s+/g, ' ').slice(0, 160);
+    throw new Error('O Dropbox não criou o link (' + r.status + ')' + (why ? ': ' + why : '.'));
   }
   // o link do Dropbox vira um link direto para o arquivo (que o navegador consegue baixar)
   const dbxDirect = (u) => { const x = new URL(u); x.hostname = 'dl.dropboxusercontent.com'; x.searchParams.delete('dl'); return x.toString(); };

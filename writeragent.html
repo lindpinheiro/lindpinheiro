@@ -6090,7 +6090,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
         t.who !== 'mundo' ? el('button', { type: 'button', class: 'link plain', icon: 'arrow-left', text: t.who === 'casal' ? 'Outro casal' : 'Outro', onclick: () => { c.id = null; c.pair = []; renderTech(); } }) : ''),
       ...blocks,
       el('div', { class: 'row end tech-foot' },
-        el('button', { type: 'button', icon: 'copy', text: 'Copiar as respostas', onclick: () => { navigator.clipboard && navigator.clipboard.writeText(techText(t, tg.ans)).then(() => toast('Respostas copiadas ✓')); } }),
+        el('button', { type: 'button', icon: 'copy', text: 'Copiar perguntas e respostas', onclick: () => { const txt = techPlain(t, tg); if (!txt) { toast('Responda pelo menos uma pergunta.'); return; } copyText(txt, 'Perguntas e respostas copiadas ✓'); } }),
         el('button', { type: 'button', icon: 'file-text', text: tg.entry ? 'Levar para a ficha' : 'Levar para a pasta Regras', title: 'Junta as respostas ao texto da ficha (substitui o que foi levado antes)', onclick: () => techToSheet(p, t, tg) }),
         el('button', { class: 'primary', 'data-close': '', text: 'Pronto' })));
     techProg();
@@ -6100,6 +6100,15 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     let qi = 0; const out = [];
     t.q.forEach(([cat, qs]) => { const lines = qs.map(q => { const v = (ans[qi++] || '').trim(); return v ? `**${q}** ${v}` : ''; }).filter(Boolean); if (lines.length) out.push(`**${cat}**`, ...lines, ''); });
     return out.join('\n').trim();
+  }
+  // para copiar: texto simples, com o número e a pergunta em cima e a resposta embaixo
+  function techPlain(t, tg) {
+    let qi = 0; const out = [];
+    t.q.forEach(([cat, qs]) => {
+      const block = qs.map(q => { const n = ++qi, v = (tg.ans[n - 1] || '').trim(); return v ? `${n}. ${q}\n${v}` : ''; }).filter(Boolean);
+      if (block.length) out.push(cat.toUpperCase(), '', block.join('\n\n'), '');
+    });
+    return out.length ? `${t.n}: ${tg.title}\n\n${out.join('\n').trim()}` : '';
   }
   function techToSheet(p, t, tg) {
     const txt = techText(t, tg.ans); if (!txt) { toast('Responda pelo menos uma pergunta.'); return; }

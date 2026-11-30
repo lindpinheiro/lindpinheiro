@@ -1470,7 +1470,6 @@
         <button role="tab" data-tab="ideia"><svg class="icon ico" aria-hidden="true"><use href="#i-info"/></svg>Infos da Obra</button>
         <button role="tab" data-tab="capitulos"><svg class="icon ico" aria-hidden="true"><use href="#i-book-open"/></svg>Capítulos <span class="count" id="countCh"></span></button>
         <button role="tab" data-tab="mundo"><svg class="icon ico" aria-hidden="true"><use href="#i-globe"/></svg>Mundo</button>
-        <button role="tab" data-tab="biblia"><svg class="icon ico" aria-hidden="true"><use href="#i-scroll-text"/></svg>Bíblia</button>
         <button role="tab" data-tab="arquivos"><svg class="icon ico" aria-hidden="true"><use href="#i-library"/></svg>Referências <span class="count" id="countRefs"></span></button>
       </nav>
 
@@ -3563,13 +3562,13 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     $('countCh').textContent = p.chapters.length ? `(${p.chapters.length})` : '';
     const nRefs = (refsCache[p.id] || []).length;
     $('countRefs').textContent = nRefs ? `(${nRefs})` : '';
+    if (view.tab === 'biblia') view.tab = 'mundo'; // a Bíblia saiu: o Mundo faz o mesmo papel
     ['ideia', 'capitulos', 'mundo', 'biblia', 'arquivos'].forEach(t => { $('tab-' + t).hidden = t !== view.tab; });
     if (view.tab !== 'capitulos') setFocus(false);
     if (view.tab === 'ideia') { renderInfo(); renderSummary(); }
     if (view.tab === 'capitulos') renderChapters();
     if (view.tab === 'mundo') renderWorld();
     if (view.tab === 'arquivos') renderRefs();
-    if (view.tab === 'biblia') renderBible();
     renderBar();
   }
 

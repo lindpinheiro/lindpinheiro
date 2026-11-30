@@ -1,6 +1,6 @@
 // Guarda a última versão do app (writeragent.html) para abrir sem internet (ler e editar capítulos).
 // Registrado com escopo "./writeragent" (e o antigo "./fanfic"), então não substitui o service worker do treino.
-const CACHE = 'fanfic-v78'
+const CACHE = 'fanfic-v79'
 const PAGINA = /\/(fanfic|writeragent)(\.html)?(\?.*)?$/
 // dicionário e sinônimos: grandes e quase nunca mudam; guardados à parte na primeira vez que são usados
 const DICT = /\/fanfic-dict-[\w-]+\.(aff|dic|txt)$/

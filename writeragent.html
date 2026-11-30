@@ -2118,6 +2118,7 @@
   <div class="dlg-foot">
     <button type="button" class="link" id="entryDelete"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg>Excluir item</button>
     <span class="grow"></span>
+    <button type="button" id="entryCopy" title="Copia o título, os campos e o texto (perguntas e respostas), sem formatação"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar tudo</button>
     <button type="button" id="entryCancel">Cancelar</button>
     <button type="button" class="primary" id="entrySave"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Salvar</button>
   </div>
@@ -5890,6 +5891,25 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   }
   $('entryDlg').addEventListener('cancel', (ev) => { ev.preventDefault(); closeEntry(); });
   $('entryCancel').addEventListener('click', () => closeEntry());
+  // texto com **negrito** vira texto simples: "Campo: valor", pergunta numa linha e resposta na de baixo
+  function mdPlain(md) {
+    const out = [];
+    (md || '').split('\n').forEach(raw => {
+      const l = raw.trim(); let m;
+      if (!l) { out.push(''); return; }
+      if ((m = /^#{1,6}\s+(.*)$/.exec(l))) { out.push('', m[1].replace(/\*\*/g, '').toUpperCase(), ''); return; }
+      if ((m = /^\*\*([^*]+)\*\*$/.exec(l))) { out.push('', m[1].trim().toUpperCase(), ''); return; }
+      if ((m = /^\*\*([^*]+?):\*\*\s*(.*)$/.exec(l))) { out.push(`${m[1].trim()}: ${m[2].replace(/\*\*/g, '')}`); return; }
+      if ((m = /^\*\*([^*]+?)\*\*\s*(.+)$/.exec(l))) { out.push(m[1].trim(), m[2].replace(/\*\*/g, '').trim(), ''); return; }
+      out.push(raw.replace(/\*\*/g, ''));
+    });
+    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  $('entryCopy').addEventListener('click', () => {
+    const title = $('entryTitle').value.trim(), body = mdPlain(entryFullText());
+    if (!title && !body) { toast('Não há nada para copiar.'); return; }
+    copyText([title.toUpperCase(), body].filter(Boolean).join('\n\n'), 'Copiado ✓');
+  });
   $('entryClose').addEventListener('click', () => closeEntry());
   $('entrySave').addEventListener('click', () => {
     const c = entryCtx; if (!c) return;

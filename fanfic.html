@@ -715,6 +715,8 @@
   }
   dialog::backdrop { background: rgba(0,0,0,.55); }
   body.no-ai-text .ai-text { display: none !important; }
+  body.no-ai-text .ai-btn.link { background: none !important; border-color: transparent !important; color: var(--muted) !important; box-shadow: none !important; }
+  body.no-ai-text .ai-btn.link .ai-ico { display: none; }
   /* janelas grandes, com muitas opções: ocupam a tela toda, como uma página */
   html dialog.fullpage { width: 100vw !important; max-width: 100vw !important; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 0 max(16px, calc((100vw - 1040px) / 2)) 28px; background: var(--bg); }
   html dialog.fullpage > .dlg-head { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 14px 0 12px; margin: 0 0 12px; border-bottom: 1px solid var(--border); }
@@ -1470,11 +1472,11 @@
           <div class="grid2">
             <div>
               <label for="f-title" style="margin-top:0">Título</label>
-              <input type="text" id="f-title" data-f="title" placeholder="Ex.: Entre Rivais">
+              <input type="text" id="f-title" data-f="title" placeholder="Título da história">
             </div>
             <div>
               <label for="f-category" style="margin-top:0">Categoria <span class="muted">(opcional)</span></label>
-              <input type="text" id="f-category" data-f="category" list="catList" placeholder="Ex.: Fantasia, Romance, Mitologia…">
+              <input type="text" id="f-category" data-f="category" list="catList" placeholder="Gênero ou tipo de história">
             </div>
           </div>
 
@@ -1497,7 +1499,7 @@
             <div class="grid2">
               <div>
                 <label for="f-fandom">Fandom ou universo</label>
-                <input type="text" id="f-fandom" data-f="fandom" placeholder="Ex.: original, anime, série…">
+                <input type="text" id="f-fandom" data-f="fandom" placeholder="História original ou de qual universo">
               </div>
               <div>
                 <label for="f-lang">Idioma da história</label>
@@ -1528,13 +1530,13 @@
             </div>
             <div id="povWrap" hidden>
               <label for="f-povChars">De quem é o ponto de vista? <span class="muted">(POV)</span></label>
-              <input type="text" id="f-povChars" data-f="povChars" placeholder="Ex.: Jason e Miguel, alternando entre os capítulos">
+              <input type="text" id="f-povChars" data-f="povChars" placeholder="Quem conta a história">
               <p class="hint">O narrador acompanha um personagem por vez e mostra só o que ele vê, sente e pensa. Ao escrever um capítulo, você escolhe de quem é o POV.</p>
             </div>
             <label for="f-tone">Tom e estilo</label>
-            <input type="text" id="f-tone" data-f="tone" placeholder="Ex.: slow burn, enemies to lovers, diálogos afiados…">
+            <input type="text" id="f-tone" data-f="tone" placeholder="Clima, ritmo e jeito da história">
             <label for="f-notes">O que você quer e o que não quer</label>
-            <textarea id="f-notes" data-f="notes" placeholder="Ex.: sem traição; final feliz; ele é ciumento mas respeitoso."></textarea>
+            <textarea id="f-notes" data-f="notes" placeholder="O que você quer e o que não quer na história"></textarea>
           </details>
 
           <label class="check" for="f-adults">
@@ -1546,7 +1548,7 @@
         </div>
 
         <div id="ideaCta"></div>
-        <div id="infoSummary" style="margin-top:16px"></div>
+        <div id="infoSummary" class="ai-text" style="margin-top:16px"></div>
         <hr>
         <div class="row end"><button class="link" id="deleteProjectBtn">Excluir este projeto</button></div>
       </section>
@@ -1781,8 +1783,8 @@
 <dialog id="findDlg" aria-labelledby="findTitle">
   <div class="dlg-head"><h2 id="findTitle"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Buscar e substituir</h2><button class="close" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="find-row">
-    <div><label for="findQ" style="margin-top:0">Buscar</label><input type="text" enterkeyhint="search" id="findQ" placeholder="Ex.: Theo" autocomplete="off"></div>
-    <div><label for="findR" style="margin-top:0">Substituir por <span class="muted">(opcional)</span></label><input type="text" id="findR" placeholder="Ex.: Téo" autocomplete="off"></div>
+    <div><label for="findQ" style="margin-top:0">Buscar</label><input type="text" enterkeyhint="search" id="findQ" placeholder="Palavra ou nome" autocomplete="off"></div>
+    <div><label for="findR" style="margin-top:0">Substituir por <span class="muted">(opcional)</span></label><input type="text" id="findR" placeholder="Troca por" autocomplete="off"></div>
   </div>
   <div class="find-opts">
     <label class="check"><input type="checkbox" id="findWord" checked><span>Só a palavra inteira</span></label>
@@ -1815,11 +1817,11 @@
 <dialog id="tlDlg" class="fullpage" aria-labelledby="tlTitle">
   <div class="dlg-head"><h2 id="tlTitle"><svg class="icon" aria-hidden="true"><use href="#i-milestone"/></svg><span>Acontecimento</span></h2><button class="close" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="lay-grid">
-    <div><label for="tlWhen" style="margin-top:0">Quando</label><input type="text" id="tlWhen" placeholder="Ex.: 10 anos antes, Dia 3, Verão de 2019"></div>
+    <div><label for="tlWhen" style="margin-top:0">Quando</label><input type="text" id="tlWhen" placeholder="Quando acontece"></div>
     <div><label for="tlCh" style="margin-top:0">Capítulo <span class="muted">(opcional)</span></label><select id="tlCh"></select></div>
   </div>
   <label for="tlName">O que acontece</label>
-  <input type="text" id="tlName" placeholder="Ex.: Rex e Tyr se conhecem no vale">
+  <input type="text" id="tlName" placeholder="O que acontece">
   <label for="tlText">Detalhes <span class="muted">(opcional)</span></label>
   <textarea id="tlText" rows="3"></textarea>
   <label>Quem participa</label>
@@ -1844,8 +1846,8 @@
 <dialog id="planDlg" class="fullpage" aria-labelledby="planTitle">
   <div class="dlg-head"><h2 id="planTitle"><svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg><span>Cartão de planejamento</span></h2><button class="close" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <p class="muted" style="margin-top:0">Um capítulo ainda sem texto, só com o plano. Depois é só escrever, você mesmo ou com a IA seguindo o plano.</p>
-  <label for="planName" style="margin-top:0">Título</label><input type="text" id="planName" placeholder="Ex.: O primeiro encontro">
-  <label for="planText">O que acontece</label><textarea id="planText" rows="5" placeholder="Ex.: Rex chega ao vale e encontra Tyr no riacho. Discutem pelo lugar. Termina com os dois sendo obrigados a dividir a caverna."></textarea>
+  <label for="planName" style="margin-top:0">Título</label><input type="text" id="planName" placeholder="Nome do momento">
+  <label for="planText">O que acontece</label><textarea id="planText" rows="5" placeholder="O que acontece nesse momento da história"></textarea>
   <div class="row end" style="margin-top:12px"><button type="button" class="link" id="planDel">Apagar cartão</button><span style="flex:1"></span><button type="button" data-close>Cancelar</button><button type="button" class="primary" id="planSave">Salvar</button></div>
 </dialog>
 
@@ -1887,7 +1889,7 @@
   <p class="muted" style="margin-top:0">Escolha uma categoria que já existe ou escreva uma nova.</p>
   <div class="chips" id="catChoices"></div>
   <label for="catInput">Categoria</label>
-  <input type="text" id="catInput" placeholder="Ex.: Romance, Fantasia Romântica, Dark Romance" autocomplete="off">
+  <input type="text" id="catInput" placeholder="Nome da categoria" autocomplete="off">
   <div class="row end" style="margin-top:12px"><button type="button" class="link" id="catNone">Tirar a categoria</button><span style="flex:1"></span><button type="button" data-close>Cancelar</button><button type="button" class="primary" id="catApply">Aplicar</button></div>
 </dialog>
 
@@ -1970,7 +1972,7 @@
         <h3><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg>Cor do livro</h3>
         <div class="b3-sw" id="b3Colors" role="group" aria-label="Cor da lombada e da contracapa"></div>
         <label for="b3Author">Nome do autor (lombada e contracapa)</label>
-        <input type="text" id="b3Author" placeholder="Ex.: Lin Pinheiro">
+        <input type="text" id="b3Author" placeholder="Seu nome de autor">
       </div>
       <div class="card">
         <h3><svg class="icon" aria-hidden="true"><use href="#i-type"/></svg>Contracapa</h3>
@@ -2067,7 +2069,7 @@
   </div>
   <div data-imp-pane="texto" hidden>
     <label for="impTitle" style="margin-top:0">Título da história</label>
-    <input type="text" id="impTitle" placeholder="Ex.: As luzes da Guerra Estelar">
+    <input type="text" id="impTitle" placeholder="Título">
     <label for="impText">Texto da história</label>
     <textarea id="impText" class="big" style="min-height:35vh" placeholder="Cole aqui. Os capítulos são separados pelos títulos (Capítulo 1, Chapter 2, # Título…)."></textarea>
     <p class="hint" id="impCount"></p>
@@ -2314,6 +2316,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // =====================================================================
   // a IA de escrita (capítulos, mundo, infos, revisões) fica escondida até a pessoa ligar
   function aiText() { return settings.aiText === true; }
+  const AIT = (withAi, noAi) => aiText() ? withAi : noAi;
   function applyAiMode() { document.body.classList.toggle('no-ai-text', !aiText()); }
   function showAlert({ msg, kind = 'info', actions = [] }) {
     document.querySelectorAll('.toast').forEach(t => t.remove());
@@ -2396,7 +2399,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     $('aiDot').className = 'dot ' + (isConfigured() ? 'on' : 'off');
     $('aiLine').textContent = isConfigured() ? (settings.modelName || settings.model) : 'Não conectada · toque para conectar';
     $('settingsBtn').setAttribute('aria-label', isConfigured() ? 'IA conectada. Abrir configurações' : 'IA não conectada. Conectar');
-    $('connectNotice').hidden = isConfigured();
+    $('connectNotice').hidden = isConfigured() || !aiText();
     renderBadge();
   }
 
@@ -3383,7 +3386,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     openProject(p.id);
     $('importDlg').close();
     toast(`História importada: ${p.chapters.length} capítulo(s) ✓`);
-    showAlert({ kind: 'info', msg: 'Confira as Infos da Obra (e confirme que os personagens são adultos). Com a IA conectada, "Atualizar com base na história" preenche as infos a partir dos capítulos.' });
+    showAlert({ kind: 'info', msg: !aiText() ? 'Confira as Infos da Obra e confirme que os personagens são adultos.' : 'Confira as Infos da Obra (e confirme que os personagens são adultos). Com a IA conectada, "Atualizar com base na história" preenche as infos a partir dos capítulos.' });
   }
 
   $('impGo').addEventListener('click', async () => {
@@ -3584,11 +3587,11 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
           : el('button', { type: 'button', class: 'cover-ph', 'aria-label': 'Enviar uma imagem de capa', title: 'Enviar uma imagem de capa', onclick: () => pickCoverFile(p) }, svgIcon('upload')),
         el('div', { class: 'cover-side' },
           el('h3', { text: 'Capa' }),
-          el('p', { class: 'muted', style: 'margin:0 0 10px', text: cover ? 'A capa fica guardada nas Referências, junto com as outras imagens.' : 'Envie a sua capa ou crie uma com IA a partir das infos da obra, do mundo e dos personagens.' }),
+          el('p', { class: 'muted', style: 'margin:0 0 10px', text: cover ? 'A capa fica guardada nas Referências, junto com as outras imagens.' : AIT('Envie a sua capa ou crie uma com IA a partir das infos da obra, do mundo e dos personagens.', 'Envie a imagem da sua capa. Ela fica guardada nas Referências.') }),
           el('div', { class: 'row' },
-            el('button', { icon: 'upload', text: cover ? 'Trocar por uma imagem' : 'Enviar capa', onclick: () => pickCoverFile(p) }),
-            cover ? el('button', { class: 'primary', icon: 'wand-sparkles', ai: true, aiImg: true, text: 'Melhorar capa', title: 'Gerar uma versão nova a partir desta capa', onclick: () => openImageGen(p, { kind: 'capa', baseId: cover.id }) }) : null,
-            el('button', { class: cover ? '' : 'primary', icon: 'image', ai: true, aiImg: true, text: cover ? 'Gerar nova capa' : 'Gerar capa com IA', onclick: () => openImageGen(p, { kind: 'capa' }) }),
+            el('button', { class: !cover && !aiText() ? 'primary' : '', icon: 'upload', text: cover ? 'Trocar por uma imagem' : 'Enviar capa', onclick: () => pickCoverFile(p) }),
+            cover ? el('button', { class: aiText() ? 'primary' : 'link plain', icon: 'wand-sparkles', ai: true, aiImg: true, text: 'Melhorar capa', title: 'Gerar uma versão nova a partir desta capa', onclick: () => openImageGen(p, { kind: 'capa', baseId: cover.id }) }) : null,
+            el('button', { class: aiText() ? (cover ? '' : 'primary') : 'link plain', icon: 'image', ai: true, aiImg: true, text: cover ? 'Gerar nova capa' : AIT('Gerar capa com IA', 'Gerar com IA'), onclick: () => openImageGen(p, { kind: 'capa' }) }),
             cover ? el('button', { icon: 'download', text: 'Baixar', onclick: () => downloadData(cover.data, `${(p.title || 'capa').replace(/[\\/:*?"<>|]+/g, '')}.jpg`) }) : null,
             el('button', { icon: 'rotate-3d', text: 'Ver em 3D', onclick: () => openBook3d(p) }),
             el('button', { class: 'link plain', icon: 'sparkles', text: 'Outras imagens', onclick: () => openImageGen(p, { kind: 'personagem' }) })))));
@@ -3622,10 +3625,10 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     // projeto novo (ou ainda vazio): escrever a ideia num bloco só e a IA preenche os campos
     const emptyInfo = !(p.premise || '').trim() && !(p.characters || '').trim();
     if (editing && (p.draft || (!p.chapters.length && emptyInfo))) {
-      const ta = el('textarea', { id: 'ideaPrompt', rows: 5, placeholder: 'Ex.: Theo, 28, volta para a cidadezinha no interior do Ceará depois de terminar o noivado e reencontra Ariel, o melhor amigo de infância que virou cowboy. Slow burn, muita tensão, humor, final feliz. Não quero traição.' });
+      const ta = el('textarea', { id: 'ideaPrompt', rows: 5, placeholder: 'Conte a história do jeito que vier: quem são, onde se passa, o que acontece, o que você quer e o que não quer' });
       ta.value = drafts['idea:' + p.id] || '';
       ta.addEventListener('input', () => setDraft('idea:' + p.id, ta.value));
-      aiBox.append(el('div', { class: 'card idea-prompt' },
+      aiBox.append(el('div', { class: 'card idea-prompt ai-text' },
         el('h3', { icon: 'sparkles', text: 'Conte a história do seu jeito' }),
         el('p', { class: 'muted', text: 'Escreva um pedido ou um bloco de texto com tudo o que já imaginou. A IA usa isso para preencher título, ideia, personagens, intensidade, tom e o resto. Você revisa e salva.' }),
         ta,
@@ -3634,7 +3637,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     }
     if (editing && story && !p.draft) {
       const empty = !(p.premise || '').trim() && !(p.characters || '').trim();
-      aiBox.append(el('div', { class: 'notice info-ai' },
+      aiBox.append(el('div', { class: 'notice info-ai ai-text' },
         el('p', { text: empty
           ? `Esta obra já tem ${p.chapters.length ? p.chapters.length + ' capítulo(s)' : 'conteúdo'}. A IA pode ler e preencher as infos para você.`
           : 'A IA pode completar as infos com o que os capítulos, o mundo e as referências mostram. O que você escreveu é mantido.' }),
@@ -3647,11 +3650,11 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     $('infoSaveBtn').classList.toggle('primary', !(editing && !p.chapters.length));
     $('infoSaveBtn').lastChild.textContent = p.draft ? 'Salvar projeto' : 'Salvar';
     if (editing && !p.chapters.length) box.append(el('button', { class: 'primary wide', icon: 'pen-line', text: 'Salvar e escrever o primeiro capítulo',
-      onclick: () => { if (!commitDraft(p)) return; flushSaves(); infoEditing = false; renderTab(); openWriteDialog(); } }));
+      onclick: () => { if (!commitDraft(p)) return; flushSaves(); infoEditing = false; renderTab(); aiText() ? openWriteDialog() : blankChapter(p); } }));
     if (p.draft && projects.some(x => !x.draft)) box.append(el('button', { class: 'wide', style: 'margin-top:10px', text: 'Cancelar', onclick: cancelDraft }));
     if (!editing) box.append(p.chapters.length
       ? el('button', { class: 'wide', iconEnd: 'arrow-right', text: `Ver os capítulos (${p.chapters.length})`, onclick: () => { view.tab = 'capitulos'; view.chapterId = null; renderTab(); scrollTo(0, 0); } })
-      : el('button', { class: 'primary wide', icon: 'pen-line', text: 'Escrever o primeiro capítulo', onclick: openWriteDialog }));
+      : el('button', { class: 'primary wide', icon: 'pen-line', text: 'Escrever o primeiro capítulo', onclick: () => aiText() ? openWriteDialog() : blankChapter(p) }));
     renderAiDot();
   }
   $('infoSaveBtn').addEventListener('click', () => {
@@ -3902,10 +3905,12 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     if (!p.chapters.length) {
       sec.append(el('div', { class: 'card empty' },
         el('h2', { text: 'Nenhum capítulo ainda' }),
-        el('p', { text: 'A IA pode escrever o primeiro capítulo a partir da sua ideia, ou você escreve do zero.' }),
+        el('p', { text: AIT('A IA pode escrever o primeiro capítulo a partir da sua ideia, ou você escreve do zero.', 'Comece do zero, com um modelo de cena ou seguindo uma estrutura de história.') }),
         el('div', { class: 'row', style: 'justify-content:center' },
           el('button', { class: 'primary', icon: 'pen-line', ai: true, text: 'Escrever com IA', onclick: openWriteDialog }),
-          el('button', { icon: 'pencil', text: 'Escrever sem IA', onclick: () => blankChapter(p) })),
+          el('button', { class: aiText() ? '' : 'primary', icon: 'pencil', text: AIT('Escrever sem IA', 'Escrever'), onclick: () => blankChapter(p) }),
+          aiText() ? '' : el('button', { icon: 'layout-grid', text: 'Com um modelo de cena', onclick: () => openScenePick(p) }),
+          aiText() ? '' : el('button', { icon: 'milestone', text: 'Seguir uma estrutura', onclick: () => openTemplates(p) })),
         el('button', { class: 'link plain', icon: 'lightbulb', text: 'Sem ideia? Veja dicas e primeiras frases', onclick: () => openOficina(p) })));
       return;
     }
@@ -4004,7 +4009,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const n = p.chapters.length + 1;
     const menu = el('div', { class: 'menu add-menu', role: 'menu', hidden: true },
       el('button', { role: 'menuitem', class: 'menu-item', onclick: () => { closeAddMenus(); guardEdit(() => blankChapter(p)); } },
-        el('span', { class: 'mi-ico' }, svgIcon('pencil')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: 'Em branco (sem IA)' }), el('span', { class: 'mi-sub', text: 'Você escreve o capítulo do zero' }))),
+        el('span', { class: 'mi-ico' }, svgIcon('pencil')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: AIT('Em branco (sem IA)', 'Em branco') }), el('span', { class: 'mi-sub', text: 'Você escreve o capítulo do zero' }))),
       el('button', { role: 'menuitem', class: 'menu-item', onclick: () => { closeAddMenus(); guardEdit(() => openScenePick(p)); } },
         el('span', { class: 'mi-ico' }, svgIcon('layout-grid')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: 'Com um modelo de cena' }), el('span', { class: 'mi-sub', text: 'Primeiro beijo, ciúme, confissão… com um guia passo a passo' }))),
       el('button', { role: 'menuitem', class: 'menu-item', onclick: () => { closeAddMenus(); guardEdit(() => openTemplates(p)); } },
@@ -4050,7 +4055,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
         el('button', { role: 'menuitem', class: 'menu-item', disabled: chBusy, onclick: () => { closeAddMenus(); guardEdit(() => openHistory(p, ch), true); } },
           el('span', { class: 'mi-ico' }, svgIcon('history')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: `Versões anteriores${historyOf(ch).length ? ` (${historyOf(ch).length})` : ''}` }))),
         el('button', { role: 'menuitem', class: 'menu-item', disabled: chBusy || !ch.text.trim(), onclick: () => { closeAddMenus(); if (view.mode === 'editar') { const ta = $('chBody'); if (ta) openReview(p, ch, ta, true); } else { reviewWanted = ch.id; setMode('editar'); } } },
-          el('span', { class: 'mi-ico' }, svgIcon('list-checks')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: 'Revisar sem IA' }), el('span', { class: 'mi-sub', text: 'Repetições, cara de tradução, pontuação' }))),
+          el('span', { class: 'mi-ico' }, svgIcon('list-checks')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: AIT('Revisar sem IA', 'Revisar') }), el('span', { class: 'mi-sub', text: 'Repetições, cara de tradução, pontuação' }))),
         el('button', { role: 'menuitem', class: 'menu-item', disabled: chBusy || !ch.text.trim(), onclick: () => { closeAddMenus(); learnChapter(p, ch); } },
           el('span', { class: 'mi-ico' }, svgIcon('graduation-cap')), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: 'Aula de português com este capítulo' }), el('span', { class: 'mi-sub', text: 'Versão corrigida e o porquê de cada correção (sem IA)' }))),
         el('button', { role: 'menuitem', class: 'menu-item', disabled: !ch.text.trim(), onclick: () => { closeAddMenus(); guardEdit(() => openImageGen(p, { kind: 'cena', chId: ch.id }), true); } },
@@ -4122,7 +4127,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       paintMarks();
       const syncT = setInterval(() => { if (!ta.isConnected) clearInterval(syncT); else if (backdrop._raw !== ta.value) paintMarks(); }, 400);
       card.append(title, editToolbar(ta, p, ch), el('div', { class: 'doc-edit-wrap' }, backdrop, ta), el('div', { class: 'row', style: 'justify-content:space-between;margin-top:6px' }, words, state),
-        el('p', { class: 'hint', text: 'Selecione um trecho para formatar ou pedir ajuste à IA. Atalhos: Ctrl+B negrito, Ctrl+I itálico, Ctrl+Shift+X riscado.' }));
+        el('p', { class: 'hint', text: AIT('Selecione um trecho para formatar ou pedir ajuste à IA.', 'Selecione um trecho para formatar.') + ' Atalhos: Ctrl+B negrito, Ctrl+I itálico, Ctrl+Shift+X riscado.' }));
       refresh();
     } else {
       const body = el('div', { class: 'reader', id: 'chBody' });
@@ -5627,7 +5632,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
         w.prev = { e: w.e, folders: w.folders }; w.e = pr.e; w.folders = pr.folders; saveProject(p, true); renderWorld();
       } }) : null),
       el('p', { class: 'hint ai-text', text: 'Só atualiza quando você toca no botão. A IA só acrescenta o que falta: nunca muda o que já está criado. Para editar um item, toque nele.' }),
-      p.chapters.some(c => (c.text || '').trim()) ? el('button', { class: 'link plain', icon: 'users', text: 'Procurar nomes novos nos capítulos (sem IA)', onclick: () => { if (!openNames(p, p.chapters)) toast('Nenhum nome novo: tudo o que aparece nos capítulos já está no Mundo ✓'); } }) : null);
+      p.chapters.some(c => (c.text || '').trim()) ? el('button', { class: 'link plain', icon: 'users', text: AIT('Procurar nomes novos nos capítulos (sem IA)', 'Procurar nomes novos nos capítulos'), onclick: () => { if (!openNames(p, p.chapters)) toast('Nenhum nome novo: tudo o que aparece nos capítulos já está no Mundo ✓'); } }) : null);
     const use = el('input', { type: 'checkbox', id: 'useWorld' });
     use.checked = p.useWorld !== false;
     use.addEventListener('change', () => { p.useWorld = use.checked; saveProject(p); });
@@ -5644,7 +5649,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const ICON = { personagens: 'users', relacoes: 'heart-handshake', lugares: 'map-pin', regras: 'scroll-text', grupos: 'shield', historia: 'history', glossario: 'book-a', pendencias: 'circle-help' };
     const grid = el('div', { class: 'world-grid' });
     WORLD.forEach(([k, label, hint]) => grid.append(folderCard(p, label, hint, w.e[k], { key: k, icon: ICON[k], pend: k === 'pendencias',
-      footer: k === 'pendencias' ? el('p', { class: 'hint', text: 'Lista de apoio para você; não vai para a IA como regra.' }) : null })));
+      footer: k === 'pendencias' ? el('p', { class: 'hint', text: AIT('Lista de apoio para você; não vai para a IA como regra.', 'Lista de apoio para você.') }) : null })));
     w.folders.forEach(f => {
       const t = el('input', { type: 'text', value: f.title || '', placeholder: 'Nome da pasta', 'aria-label': 'Nome da pasta', class: 'folder-title' });
       t.addEventListener('input', () => { f.title = t.value; saveProject(p); });
@@ -5981,7 +5986,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
 
     sec.append(el('div', { class: 'card' },
       el('h2', { icon: 'library', text: 'Referências' }),
-      el('p', { class: 'lead', text: 'Mande livros, capítulos ou anotações (PDF, EPUB ou TXT) e imagens de personagens, lugares ou do mundo. Diga para que serve cada um; a IA usa isso ao escrever.' }),
+      el('p', { class: 'lead', text: AIT('Mande livros, capítulos ou anotações (PDF, EPUB ou TXT) e imagens de personagens, lugares ou do mundo. Diga para que serve cada um; a IA usa isso ao escrever.', 'Guarde aqui livros, capítulos, anotações (PDF, EPUB ou TXT) e imagens de personagens, lugares e do mundo, para consultar enquanto escreve.') }),
       input, imgInput,
       el('div', { class: 'row' },
         el('button', { class: 'primary', style: 'flex:1', icon: 'paperclip', text: 'Adicionar texto (PDF, EPUB, TXT)', onclick: () => input.click() }),
@@ -5991,7 +5996,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       el('div', { class: 'progress', id: 'refProgress', hidden: true }, el('div')),
       refs.length ? el('details', { style: 'margin-top:14px' },
         el('summary', { text: 'Quanto material mandar em cada pedido' }), budget,
-        el('p', { class: 'hint', text: 'Em cada pedido vão os trechos do material mais ligados ao que está sendo escrito, até esse tanto. Para a IA conhecer um livro inteiro, use "Criar guia do livro" no arquivo. Mais material ajuda a acertar detalhes, mas o pedido fica mais caro e mais lento.' }),
+        el('p', { class: 'hint ai-text', text: 'Em cada pedido vão os trechos do material mais ligados ao que está sendo escrito, até esse tanto. Para a IA conhecer um livro inteiro, use "Criar guia do livro" no arquivo. Mais material ajuda a acertar detalhes, mas o pedido fica mais caro e mais lento.' }),
         budgetCost) : null));
 
     if (!refs.length) {
@@ -6346,7 +6351,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
         chip(inc.refText, 'Descrição das referências', () => { inc.refText = !inc.refText; }, 'Manda também o texto que descreve cada imagem de referência escolhida (útil para modelos que não enxergam imagens)')].filter(Boolean)),
       inc.chars.size ? el('div', { class: 'gc-vis' }, el('p', { class: 'hint', style: 'margin:0', text: 'Traços visuais: a aparência curta que vai no começo do pedido, sempre igual, para o personagem sair parecido em toda imagem. Ficam guardados na ficha do Mundo.' }),
         ...[...inc.chars].map(t => { const e = (w.e.personagens || []).find(x => (x.title || '').trim() === t); if (!e) return '';
-          const inp = el('input', { type: 'text', value: e.visual || '', placeholder: 'Ex.: 24 anos, moreno, cabelo castanho bagunçado, olhos verdes, ombros largos, tatuagem no abdômen', 'aria-label': `Traços visuais de ${t}` });
+          const inp = el('input', { type: 'text', value: e.visual || '', placeholder: 'Idade, corpo, pele, cabelo, olhos, marcas, roupa', 'aria-label': `Traços visuais de ${t}` });
           inp.addEventListener('change', () => { e.visual = inp.value.trim(); saveProject(c.p); genPromptFill(); });
           const pr = textPortrait(c.p, t);
           const btn = el('button', { type: 'button', icon: 'image', text: 'Tirar do retrato', disabled: !pr, title: pr ? 'Lê o retrato deste personagem (criado no app) e escreve os traços' : 'Gere primeiro um retrato deste personagem aqui (tipo "Personagem"); fotos enviadas não servem' });
@@ -7748,7 +7753,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       r.range ? el('div', { class: 'rv-scope' }, 'Revisando só o trecho selecionado. ', el('button', { class: 'link plain', text: 'Revisar o capítulo todo', onclick: () => { r.range = null; runReview(); } })) : null,
       el('div', { class: 'rv-struct' }, el('div', {}, el('b', { text: r.range ? 'Estrutura do trecho' : 'Estrutura' }), el('span', { class: 'muted', text: r.range ? ' Frases longas, vírgulas no lugar de ponto, pontuação, ritmo.' : ' Usa o trecho selecionado no texto (ou o capítulo todo, se nada estiver selecionado).' })),
         el('div', { class: 'row' },
-          el('button', { class: 'primary', icon: 'list-checks', text: 'Reestruturar sem IA', title: 'Monta a versão arrumada com as regras do app (de graça) e explica cada mudança', onclick: () => { const [a, b] = rvStructRange(r), ta = r.ta, orig = ta.value.slice(a, b); openStruct(r.p, orig, (fixed) => rvReplace(ta, orig, a, fixed), 'local'); } }),
+          el('button', { class: 'primary', icon: 'list-checks', text: AIT('Reestruturar sem IA', 'Reestruturar'), title: 'Monta a versão arrumada com as regras do app (de graça) e explica cada mudança', onclick: () => { const [a, b] = rvStructRange(r), ta = r.ta, orig = ta.value.slice(a, b); openStruct(r.p, orig, (fixed) => rvReplace(ta, orig, a, fixed), 'local'); } }),
           el('button', { class: 'ai-btn', icon: 'wand-sparkles', ai: true, text: 'Com IA', title: 'A IA reescreve o trecho inteiro com a estrutura arrumada (ordem das ideias, ritmo) e explica cada mudança', onclick: () => { const [a, b] = rvStructRange(r), ta = r.ta, orig = ta.value.slice(a, b); openStruct(r.p, orig, (fixed) => rvReplace(ta, orig, a, fixed)); } }))),
       el('div', { class: 'rv-scope' }, el('button', { class: 'link plain', icon: 'graduation-cap', text: 'Ver a versão corrigida e aprender', onclick: () => { const ta = r.ta, a = r.range ? r.range.s : 0, b = r.range ? r.range.e : ta.value.length; const orig = ta.value.slice(a, b); openLearn(r.p, orig, (fixed) => rvReplace(ta, orig, a, fixed)); } })),
       isPtBr(r.p) ? el('div', { class: 'rv-scope lt-line' }, el('button', { class: 'chip', 'aria-pressed': String(ltCfg().on), icon: 'spell-check', text: ltCfg().on ? 'LanguageTool ligado' : 'Ligar o LanguageTool', title: 'Revisão gramatical avançada (online, não é IA)', onclick: () => ltToggle(() => { r.lt = null; runReview(); }) }),
@@ -8112,7 +8117,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
           el('div', { class: 'of-starts' }, O.starters.map(([n, d, ex]) => el('button', { type: 'button', class: 'of-start', title: ed ? 'Inserir o exemplo no texto' : 'Copiar o exemplo', onclick: () => ofInsert(ex, '\n\n') },
             el('b', { text: n }), el('span', { text: d }), el('i', { text: ex })))))));
     } else if (ofTab === 'cenas') {
-      out.push(el('p', { class: 'muted', style: 'margin-top:0', text: 'Roteiros de cenas clássicas de romance MM, passo a passo. Use como plano de um capítulo; você escreve (ou a IA escreve seguindo o plano).' }));
+      out.push(el('p', { class: 'muted', style: 'margin-top:0', text: AIT('Roteiros de cenas clássicas de romance MM, passo a passo. Use como plano de um capítulo; você escreve (ou a IA escreve seguindo o plano).', 'Roteiros de cenas clássicas de romance MM, passo a passo. Use como plano de um capítulo e escreva seguindo o guia.') }));
       out.push(el('div', { class: 'of-list' }, O.scenes.map((sc, i) => {
         const open = ofScene === i, plan = sc.b.map((x, k) => `${k + 1}. ${x}`).join('\n') + `\nDica: ${sc.t}`;
         return el('div', { class: 'of-scene' },
@@ -9137,7 +9142,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     });
     if (!t.length) list.append(el('p', { class: 'muted', text: 'Nenhum acontecimento ainda. Crie o primeiro ou traga os capítulos para começar.' }));
     else if (!shown.length) list.append(el('p', { class: 'muted', text: 'Esse personagem ainda não aparece em nenhum acontecimento.' }));
-    card.append(list, el('p', { class: 'hint', text: 'A ordem é a da história (não a dos capítulos): use as setas para ajustar, por exemplo, um flashback. A IA lê esta linha do tempo ao escrever.' }));
+    card.append(list, el('p', { class: 'hint', text: AIT('A ordem é a da história (não a dos capítulos): use as setas para ajustar, por exemplo, um flashback. A IA lê esta linha do tempo ao escrever.', 'A ordem é a da história (não a dos capítulos): use as setas para ajustar, por exemplo, um flashback.') }));
     return card;
   }
   function dragTimeline(e, p, list, item) {
@@ -9862,7 +9867,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   function composeBible(p) {
     const L = [];
     const t = (x) => (x || '').trim();
-    L.push(`# ${t(p.title) || 'Sem título'}`, '', `> Bíblia da obra. Edite à vontade e toque em "Aplicar mudanças" para a IA levar as mudanças para os capítulos, o Mundo e as Infos.`, '');
+    L.push(`# ${t(p.title) || 'Sem título'}`, '', AIT(`> Bíblia da obra. Edite à vontade e toque em "Aplicar mudanças" para a IA levar as mudanças para os capítulos, o Mundo e as Infos.`, '> Bíblia da obra: tudo do livro num lugar só. Edite à vontade.'), '');
     L.push('## Infos da obra', '');
     const meta = [p.category ? `**Categoria:** ${t(p.category)}` : '', p.fandom ? `**Universo:** ${t(p.fandom)}` : '', `**Intensidade:** ${HEAT_LABEL[p.heat] || ''}`, `**Ponto de vista:** ${p.pov || ''}`].filter(Boolean);
     L.push(meta.join(' · '), '');
@@ -10003,7 +10008,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     auto.addEventListener('change', () => { p.bible = Object.assign({}, p.bible, { auto: auto.checked }); saveProject(p, true); });
     sec.append(el('div', { class: 'card' },
       el('h2', { icon: 'scroll-text', text: 'Bíblia da obra' }),
-      el('p', { class: 'lead', text: 'Um documento só com tudo do livro: infos, fatos fixos, mundo, o que acontece em cada capítulo e as anotações. A IA usa isto em todos os pedidos. Edite e toque em "Aplicar mudanças" para a IA levar as mudanças para os capítulos, o Mundo e as Infos.' }),
+      el('p', { class: 'lead', text: AIT('Um documento só com tudo do livro: infos, fatos fixos, mundo, o que acontece em cada capítulo e as anotações. A IA usa isto em todos os pedidos. Edite e toque em "Aplicar mudanças" para a IA levar as mudanças para os capítulos, o Mundo e as Infos.', 'Um documento só com tudo do livro: infos, fatos fixos, mundo, o que acontece em cada capítulo e as anotações. Edite à vontade.') }),
       el('p', { class: 'muted', text: p.chapters.length ? `${done} de ${done + stale} capítulo(s) com resumo` + (p.bible && p.bible.at ? ` · atualizada em ${fmtDate(p.bible.at)}` : '') : 'Ainda não há capítulos; a linha da história aparece quando houver.' }),
       el('div', { class: 'row' },
         stale ? el('button', { class: (p.bible && p.bible.built) ? '' : 'primary', icon: 'refresh-cw', ai: true, text: (p.bible && p.bible.built) ? `Resumir ${stale} capítulo(s) pendente(s)` : 'Montar a bíblia com IA', onclick: () => buildBible(p) }) : null,
@@ -10265,7 +10270,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   function imageCard(p, r) {
     const kind = el('select', { id: 'ikind-' + r.id }, IMG_KINDS.map(([v, t]) => el('option', { value: v, text: t })));
     kind.value = r.imgKind || 'personagem';
-    const subject = el('input', { type: 'text', id: 'isub-' + r.id, placeholder: 'Ex.: Lira / Castelo de Valmora' });
+    const subject = el('input', { type: 'text', id: 'isub-' + r.id, placeholder: 'De quem ou do que é a imagem' });
     subject.value = r.subject || '';
     const note = el('textarea', { id: 'inote-' + r.id, rows: 3, placeholder: 'Descreva o que importa: cabelo, olhos, roupas, clima do lugar, cores…' });
     note.value = r.note || '';
@@ -10292,7 +10297,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
           el('div', { class: 'grid2' },
             el('div', {}, el('label', { for: 'ikind-' + r.id, style: 'margin-top:0', text: 'É referência de' }), kind),
             el('div', {}, el('label', { for: 'isub-' + r.id, style: 'margin-top:0', text: 'De quem ou do quê?' }), subject)),
-          el('label', { for: 'inote-' + r.id, text: 'Descrição para a IA' }), note,
+          el('label', { for: 'inote-' + r.id, text: AIT('Descrição para a IA', 'Descrição') }), note,
           el('div', { class: 'row', style: 'justify-content:space-between;margin-top:8px' },
             el('label', { class: 'check', for: 'iuse-' + r.id, style: 'margin:0' }, use, el('span', { text: 'Usar ao escrever' })),
             el('div', { class: 'row' }, describe,

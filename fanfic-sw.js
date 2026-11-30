@@ -1,7 +1,7 @@
-// Guarda a última versão do fanfic.html para o app abrir sem internet (ler e editar capítulos).
-// Registrado com escopo "./fanfic", então não substitui o service worker do treino.
-const CACHE = 'fanfic-v73'
-const PAGINA = /\/fanfic\.html(\?.*)?$/
+// Guarda a última versão do app (writeragent.html) para abrir sem internet (ler e editar capítulos).
+// Registrado com escopo "./writeragent" (e o antigo "./fanfic"), então não substitui o service worker do treino.
+const CACHE = 'fanfic-v74'
+const PAGINA = /\/(fanfic|writeragent)(\.html)?(\?.*)?$/
 // dicionário e sinônimos: grandes e quase nunca mudam; guardados à parte na primeira vez que são usados
 const DICT = /\/fanfic-dict-[\w-]+\.(aff|dic|txt)$/
 const DICT_CACHE = 'dictpt-v2'
@@ -24,12 +24,13 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' })
       .then((r) => {
-        if (r.ok) {
+        // guarda só o app de verdade (o fanfic.html agora só redireciona para /writeragent)
+        if (r.ok && /\/writeragent(\.html)?(\?.*)?$/.test(e.request.url)) {
           const copia = r.clone()
-          caches.open(CACHE).then((c) => c.put('fanfic.html', copia))
+          caches.open(CACHE).then((c) => c.put('writeragent', copia))
         }
         return r
       })
-      .catch(() => caches.match('fanfic.html')),
+      .catch(() => caches.match('writeragent')),
   )
 })

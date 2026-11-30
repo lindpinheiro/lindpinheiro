@@ -1,17 +1,32 @@
 {
   "name": "Writer Agent",
   "short_name": "Writer Agent",
-  "description": "Escreva e revise suas fanfics com IA",
+  "description": "Escreva e revise suas histórias",
   "lang": "pt-BR",
   "id": "fanfic",
-  "start_url": "fanfic.html",
-  "scope": "./fanfic",
+  "start_url": "writeragent",
+  "scope": "./writeragent",
   "display": "standalone",
   "background_color": "#faf6f4",
   "theme_color": "#9b4d63",
   "icons": [
-    { "src": "fanfic-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "fanfic-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "fanfic-icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "fanfic-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "fanfic-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "fanfic-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

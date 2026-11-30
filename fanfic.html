@@ -514,7 +514,7 @@
   .add-wrap { position: relative; }
   .add-menu { width: min(300px, calc(100vw - 48px)); }
   .add-menu .mi-sub { white-space: normal; }
-  #entryDlg { width: min(820px, calc(100vw - 24px)); }
+  #entryDlg:not(.fullpage) { width: min(820px, calc(100vw - 24px)); }
   #entryText { min-height: 42vh; font-size: 1rem; line-height: 1.6; }
   .entry-sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-top: 4px; }
   .entry-sheet .full { grid-column: 1 / -1; }
@@ -716,7 +716,7 @@
   dialog::backdrop { background: rgba(0,0,0,.55); }
   body.no-ai-text .ai-text { display: none !important; }
   /* janelas grandes, com muitas opções: ocupam a tela toda, como uma página */
-  html dialog.fullpage { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 0 max(16px, calc((100vw - 1040px) / 2)) 28px; background: var(--bg); }
+  html dialog.fullpage { width: 100vw !important; max-width: 100vw !important; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 0 max(16px, calc((100vw - 1040px) / 2)) 28px; background: var(--bg); }
   html dialog.fullpage > .dlg-head { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 14px 0 12px; margin: 0 0 12px; border-bottom: 1px solid var(--border); }
   html dialog.fullpage > .dlg-head h2 { font-size: 1.35rem; }
   html dialog.fullpage .learn-col { max-height: 46vh; }

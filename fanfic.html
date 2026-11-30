@@ -104,6 +104,7 @@
   .dot.off { background: #e59a2f; }
   .dot.err { background: var(--danger); }
   .user { position: relative; margin-left: auto; flex: none; }
+  header .noai-switch ~ .user { margin-left: 0; }
   .credit-chip { margin-left: auto; min-height: 32px; padding: 4px 12px; border-radius: 99px; font-size: .85rem; font-weight: 700;
     background: var(--surface-2); border-color: var(--border); color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .credit-chip .icon { color: var(--accent); width: 1em; height: 1em; }
@@ -715,6 +716,17 @@
   }
   dialog::backdrop { background: rgba(0,0,0,.55); }
   body.no-ai-text .ai-text { display: none !important; }
+  body.no-ai .ai-img, body.no-ai .ai-btn, body.no-ai #creditBtn, body.no-ai #settingsBtn, body.no-ai #spendBtn { display: none !important; }
+  .noai-switch { display: inline-flex; align-items: center; gap: 8px; margin: 0 10px 0 auto; padding: 6px 12px 6px 8px; border: 1px solid var(--border); border-radius: 99px; cursor: pointer; font-weight: 600; font-size: .9rem; user-select: none; white-space: nowrap; }
+  .noai-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .noai-switch .sw-track { position: relative; width: 38px; height: 22px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); transition: background .2s; flex: none; }
+  .noai-switch .sw-thumb { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: transform .2s, background .2s; }
+  .noai-switch input:checked + .sw-track { background: var(--ok); border-color: var(--ok); }
+  .noai-switch input:checked + .sw-track .sw-thumb { transform: translateX(16px); background: #fff; }
+  .noai-switch input:focus-visible + .sw-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .noai-switch:has(input:checked) { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+  @media (max-width: 560px) { .noai-switch { padding: 4px 8px 4px 6px; margin-right: 6px; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   body.no-ai-text .ai-btn.link { background: none !important; border-color: transparent !important; color: var(--muted) !important; box-shadow: none !important; }
   body.no-ai-text .ai-btn.link .ai-ico { display: none; }
   /* janelas grandes, com muitas opções: ocupam a tela toda, como uma página */
@@ -1385,6 +1397,10 @@
   <button id="sideBtn" class="side-btn" aria-label="Ocultar a lista de projetos" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
   <h1><a href="./fanfic.html" id="homeLink" class="home-link" aria-label="Writer Agent: ir para o início"><img src="fanfic-icon-192.png" alt="" class="logo"><span class="app-name">Writer Agent</span></a></h1>
   <div id="currentTitle"></div>
+  <label class="noai-switch" for="noAiSwitch" title="Ligado: nenhuma opção de IA aparece e nenhuma IA é usada nos seus projetos">
+    <input type="checkbox" id="noAiSwitch" role="switch" aria-describedby="noAiHint"><span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span><span class="sw-text">Sem IA</span>
+    <span id="noAiHint" class="sr-only">Quando ligado, nenhuma opção de IA aparece e nenhuma IA é usada.</span>
+  </label>
   <button id="creditBtn" class="credit-chip" hidden><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg><span id="creditVal"></span></button>
   <div class="user">
     <button id="userBtn" class="avatar" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenu" aria-label="Seu menu: IA, sincronização, backup e app">
@@ -2240,7 +2256,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     }
     for (const c of children.flat()) if (c != null && c !== false) e.append(c);
     if (props.iconEnd) e.append(svgIcon(props.iconEnd));
-    if (props.ai) { if (!props.aiImg) e.classList.add('ai-text'); e.classList.add('ai-btn'); e.append(el('span', { class: 'ai-ico', 'aria-hidden': 'true' }, svgIcon('sparkles'))); }
+    if (props.ai) { e.classList.add(props.aiImg ? 'ai-img' : 'ai-text'); e.classList.add('ai-btn'); e.append(el('span', { class: 'ai-ico', 'aria-hidden': 'true' }, svgIcon('sparkles'))); }
     return e;
   }
 
@@ -2315,9 +2331,16 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // Aviso fixo (erros e avisos com ação)
   // =====================================================================
   // a IA de escrita (capítulos, mundo, infos, revisões) fica escondida até a pessoa ligar
-  function aiText() { return settings.aiText === true; }
+  // "Sem IA" (chave no cabeçalho): nenhuma opção de IA aparece e nenhuma IA é chamada
+  function noAI() { return settings.noAI !== undefined ? settings.noAI !== false : settings.aiText !== true; }
+  function aiText() { return !noAI(); }
   const AIT = (withAi, noAi) => aiText() ? withAi : noAi;
-  function applyAiMode() { document.body.classList.toggle('no-ai-text', !aiText()); }
+  function applyNoAI() {
+    const on = settings.noAI !== undefined ? settings.noAI !== false : settings.aiText !== true;
+    document.body.classList.toggle('no-ai-text', on); document.body.classList.toggle('no-ai', on);
+    const sw = document.getElementById('noAiSwitch'); if (sw) sw.checked = on;
+  }
+  function applyAiMode() { applyNoAI(); }
   function showAlert({ msg, kind = 'info', actions = [] }) {
     document.querySelectorAll('.toast').forEach(t => t.remove());
     const zone = $('alertZone');
@@ -2376,7 +2399,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // Configurações da IA
   // =====================================================================
   let settings = Object.assign({}, DEFAULT_SETTINGS, local.get('fanfic.settings', {}));
-  document.body.classList.toggle('no-ai-text', settings.aiText !== true);
+  applyNoAI();
   let syncStarted = false;
   // versões anteriores salvavam as instruções padrão; volta a usar as novas
   if ((settings.system || '').startsWith('Você é um escritor de fanfics e ficção romântica, especialista')) settings.system = '';
@@ -2391,7 +2414,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   function saveSettings(changed = true) {
     if (changed) { settings.updatedAt = Date.now(); if (typeof markDirty === 'function' && syncStarted) markDirty('projects'); }
     local.set('fanfic.settings', settings);
-    document.body.classList.toggle('no-ai-text', settings.aiText !== true);
+    applyNoAI();
     renderAiDot();
     scheduleBalance(800);
   }
@@ -2403,10 +2426,15 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     renderBadge();
   }
 
+  $('noAiSwitch').addEventListener('change', () => {
+    settings.noAI = $('noAiSwitch').checked; settings.aiText = !settings.noAI; saveSettings(); applyNoAI(); renderBadge();
+    if (currentId) renderTab();
+    toast(settings.noAI ? 'Sem IA ligado ✓ Nenhuma opção de IA aparece e nenhuma IA é usada.' : 'Sem IA desligado: as opções de IA voltaram.');
+  });
   // bolinha no avatar: só aparece quando algo precisa de atenção
   function renderBadge() {
     let level = '';
-    if (!isConfigured()) level = 'off';
+    if (!isConfigured() && !noAI()) level = 'off';
     try {
       if (sync.appKey && sync.refresh && (!sync.key || sync.lastError)) level = sync.lastError ? 'err' : (level || 'off');
     } catch {}
@@ -2818,7 +2846,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   let cryptoKey = null, syncing = false, syncAgain = false, syncTimer = null;
 
   // configuração da IA que viaja junto com as histórias (no mesmo arquivo cifrado)
-  const AI_FIELDS = ['aiText', 'endpoint', 'key', 'model', 'modelName', 'temperature', 'maxTokens', 'system', 'cheapModel', 'cheapModelName', 'economy', 'freeFirst', 'freeModel', 'goals', 'challenges', 'lt'];
+  const AI_FIELDS = ['noAI', 'aiText', 'endpoint', 'key', 'model', 'modelName', 'temperature', 'maxTokens', 'system', 'cheapModel', 'cheapModelName', 'economy', 'freeFirst', 'freeModel', 'goals', 'challenges', 'lt'];
   function aiForSync() {
     if (!settings.key) return null;
     const o = { updatedAt: settings.updatedAt || 0 };
@@ -3594,7 +3622,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
             el('button', { class: aiText() ? (cover ? '' : 'primary') : 'link plain', icon: 'image', ai: true, aiImg: true, text: cover ? 'Gerar nova capa' : AIT('Gerar capa com IA', 'Gerar com IA'), onclick: () => openImageGen(p, { kind: 'capa' }) }),
             cover ? el('button', { icon: 'download', text: 'Baixar', onclick: () => downloadData(cover.data, `${(p.title || 'capa').replace(/[\\/:*?"<>|]+/g, '')}.jpg`) }) : null,
             el('button', { icon: 'rotate-3d', text: 'Ver em 3D', onclick: () => openBook3d(p) }),
-            el('button', { class: 'link plain', icon: 'sparkles', text: 'Outras imagens', onclick: () => openImageGen(p, { kind: 'personagem' }) })))));
+            el('button', { class: 'link plain ai-img', icon: 'sparkles', text: 'Outras imagens', onclick: () => openImageGen(p, { kind: 'personagem' }) })))));
       const field = (label, value) => (value || '').trim() ? el('div', { class: 'info-field' }, el('div', { class: 'k', text: label }), el('div', { class: 'v', text: value.trim() })) : null;
       const hasStory = p.chapters.length || worldText(p) || (refsCache[p.id] || []).length;
       v.append(el('div', { class: 'card' },
@@ -6516,6 +6544,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       (useInfos ? `\n\nCONTEXTO DA HISTÓRIA:\n${ctx}` : '') + (more ? `\n\n${more}` : '') + `\n\n${genRules(c)}`;
   }
   async function requestImage(model, content, aspect, signal) {
+    if (noAI()) throw new Error('O modo Sem IA está ligado: nenhuma IA é usada. Para usar, desligue o "Sem IA" no topo da tela.');
     const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + settings.key };
     if (isOpenRouter(settings.endpoint)) { headers['HTTP-Referer'] = location.origin; headers['X-Title'] = 'Writer Agent'; }
     let res;
@@ -10724,6 +10753,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     return t.length > 40 && !looksEnglish(t);
   }
   async function callAIOnce(userPrompt, { onText, onThinking, signal, override, guard, images, force, label, opId, support, free } = {}) {
+    if (noAI()) throw new Error('O modo Sem IA está ligado: nenhuma IA é usada. Para usar, desligue o "Sem IA" no topo da tela.');
     // tarefas de apoio (resumos, planos, sugestões, mundo, infos…) podem usar um modelo mais barato
     const cfg = Object.assign({}, settings, support && settings.cheapModel ? { model: settings.cheapModel } : {}, override || {});
     // para o histórico de gastos: qual ação e qual projeto (tarefas de fundo trazem o próprio rótulo)
@@ -11318,12 +11348,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
           }
         })),
       status,
-      (() => {
-        const c = el('input', { type: 'checkbox', id: 'set-aitext' }); c.checked = aiText();
-        c.addEventListener('change', () => { settings.aiText = c.checked; saveSettings(); applyAiMode(); if (currentId) renderTab(); });
-        return el('label', { class: 'check', for: 'set-aitext', style: 'margin-top:12px' }, c, el('span', {}, el('b', { text: 'Mostrar a IA para escrever' }),
-          el('small', { class: 'hint', style: 'display:block', text: 'Escrever e continuar capítulos, ajustar e corrigir o texto, sugestões, gerar o Mundo, as Infos e a Bíblia. Desligado, o app mostra só as ferramentas sem IA (e as de imagem).' })));
-      })(),
+      el('p', { class: 'hint', style: 'margin-top:12px', text: 'Para esconder todas as opções de IA e garantir que nenhuma IA seja usada, ligue o "Sem IA" no topo da tela.' }),
       el('details', { style: 'margin-top:16px' },
         el('summary', { text: 'Opções avançadas' }),
         (() => {

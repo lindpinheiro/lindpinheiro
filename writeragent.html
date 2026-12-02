@@ -743,6 +743,11 @@
   .rd-entry.has-img { display: flex; gap: 14px; align-items: flex-start; } .rd-entry.has-img > div { flex: 1; min-width: 0; }
   .rd-face { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--border); }
   .rd-wrap .tl-ev h3, .rd-wrap .tl-ev .when { padding-right: 0; }
+  .rd-imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .rd-img { margin: 0; } .rd-img img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; cursor: zoom-in; display: block; }
+  .rd-img.big { grid-column: 1 / -1; } .rd-img.big img { aspect-ratio: auto; object-fit: contain; max-height: 80vh; cursor: zoom-out; }
+  .rd-img figcaption { font-size: .85rem; margin-top: 6px; } .rd-img .note { display: block; color: var(--muted); white-space: pre-wrap; margin-top: 2px; }
+  .rd-reftext { margin-top: 12px; font-size: 1.05rem; }
   .rd-tech { border-top: 1px solid var(--border); padding: 10px 0; } .rd-tech summary { cursor: pointer; padding: 4px 0; }
   .rd-qa { margin: 8px 0 12px; } .rd-qa p { margin: 0; white-space: pre-wrap; } .rd-qa .q { color: var(--muted); font-size: .9rem; font-weight: 600; } .rd-qa .a { margin-top: 2px; }
   .rd-entry { padding: 10px 0; border-top: 1px solid var(--border); } .rd-entry h4 { margin: 0 0 4px; }
@@ -3179,7 +3184,22 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     return { app: 'writer-agent-leitura', v: 1, at: Date.now(), title: (p.title || '').trim() || 'Sem título', author: (p.author || '').trim(), cover: cover ? cover.data : '',
       blurb: (p.blurb || '').trim(), info: { category: (p.category || '').trim(), fandom: (p.fandom || '').trim(), premise: (p.premise || '').trim(), characters: (p.characters || '').trim(),
         heat: HEAT_LABEL[p.heat] || '', pov: p.pov || '', povChars: (p.povChars || '').trim(), tone: (p.tone || '').trim(), lang: p.lang || '' },
-      chapters: shared.map(c => ({ t: chTitle(p, c), x: c.text })), folders, map, tech, tl };
+      chapters: shared.map(c => ({ t: chTitle(p, c), x: c.text })), folders, map, tech, tl, refs: await shareRefs(p) };
+  }
+  const REF_KIND_LABEL = { universo: 'Universo e enredo', personagem: 'Personagens', lugar: 'Lugares', estilo: 'Estilo de escrita', outro: 'Outro' };
+  async function shareRefs(p) {
+    const out = [];
+    for (const r of (refsCache[p.id] || [])) {
+      if (r.id === p.coverRefId) continue;
+      if (r.kind === 'image') {
+        const src = await shrinkImg(r.data, 1000); if (!src) continue;
+        out.push({ k: 'img', src, kind: IMG_LABEL[r.imgKind || 'personagem'] || 'Imagem', subject: (r.subject || '').trim(), note: (r.note || '').trim() });
+      } else if ((r.text || '').trim()) {
+        out.push({ k: 'text', n: r.name || 'Arquivo', type: (r.type || '').toUpperCase(), pages: Math.max(1, Math.round((r.chars || r.text.length) / 2500)),
+          kind: REF_KIND_LABEL[r.refKind || 'universo'] || '', note: (r.note || '').trim(), x: r.text });
+      }
+    }
+    return out;
   }
   // imagem menor (para o link de leitura não ficar pesado)
   function shrinkImg(src, size) {
@@ -3241,7 +3261,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       const go = el('button', { class: 'primary', icon: 'share-2', text: 'Criar link de leitura' });
       go.onclick = busy(go, async () => { await sharePublish(p); openShare(p, { t: 'Link criado ✓ Copie e mande para quem você quiser.' }); if (currentId === p.id) renderTab(); });
       body.replaceChildren(
-        el('p', { class: 'lead', text: `Quem abrir o link vê "${(p.title || '').trim() || 'este projeto'}" inteiro: as Infos da obra, os capítulos, o Mundo (personagens, lugares, regras), o mapa de personagens, a linha do tempo e as respostas das técnicas, só para ler.` }),
+        el('p', { class: 'lead', text: `Quem abrir o link vê "${(p.title || '').trim() || 'este projeto'}" inteiro: as Infos da obra, os capítulos, o Mundo (personagens, lugares, regras), o mapa de personagens, a linha do tempo, as respostas das técnicas e as Referências (textos e imagens), só para ler.` }),
         el('ul', { class: 'share-steps' },
           el('li', { text: 'A pessoa não edita nada e não precisa de conta.' }),
           el('li', { text: 'Só este projeto sai daqui. As suas outras histórias continuam só com você.' }),
@@ -3282,7 +3302,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     document.title = `${d.title} · Writer Agent`;
     let tab = 'infos', chi = -1, wv = '';
     const render = () => {
-      const tabs = el('div', { class: 'seg rd-tabs', role: 'group', 'aria-label': 'Ver' }, [['infos', 'info', 'Infos'], ['caps', 'book-open', `Capítulos (${d.chapters.length})`], ['mundo', 'globe', 'Mundo']]
+      const tabs = el('div', { class: 'seg rd-tabs', role: 'group', 'aria-label': 'Ver' }, [['infos', 'info', 'Infos'], ['caps', 'book-open', `Capítulos (${d.chapters.length})`], ['mundo', 'globe', 'Mundo'], ...((d.refs || []).length ? [['refs', 'library', `Referências (${d.refs.length})`]] : [])]
         .map(([k2, ic, t]) => el('button', { type: 'button', icon: ic, text: t, 'aria-pressed': String(tab === k2), onclick: () => { tab = k2; chi = -1; render(); page.scrollTop = 0; } })));
       const head = el('div', { class: 'rd-head' }, d.cover ? el('img', { src: d.cover, alt: `Capa de ${d.title}` }) : '',
         el('div', {}, el('h1', { text: d.title }), d.author ? el('p', { class: 'muted', style: 'margin:0', text: `de ${d.author}` }) : '', el('p', { class: 'hint', text: `Atualizado em ${fmtDate(d.at)}` })));
@@ -3301,6 +3321,19 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
               el('button', { text: 'Lista', onclick: () => { chi = -1; render(); } }),
               el('button', { iconEnd: 'arrow-right', text: 'Próximo', disabled: chi >= d.chapters.length - 1, onclick: () => { chi++; render(); page.scrollTop = 0; } })));
         }
+      } else if (tab === 'refs') {
+        const imgs = d.refs.filter(r => r.k === 'img'), txts = d.refs.filter(r => r.k === 'text');
+        if (imgs.length) parts.push(el('div', { class: 'card' }, el('h3', { text: 'Imagens' }), el('div', { class: 'rd-imgs' }, imgs.map(r => {
+          const fig = el('figure', { class: 'rd-img' }, el('img', { src: r.src, alt: r.subject || r.kind, loading: 'lazy' }),
+            el('figcaption', {}, el('b', { text: r.subject || r.kind }), r.subject ? el('span', { class: 'muted', text: ` · ${r.kind}` }) : '', r.note ? el('span', { class: 'note', text: r.note }) : ''));
+          fig.querySelector('img').addEventListener('click', () => fig.classList.toggle('big'));
+          return fig; }))));
+        txts.forEach(r => {
+          const body = el('div', { class: 'reader rd-reftext' }), det = el('details', {}, el('summary', { text: 'Ler o texto' }), body);
+          det.addEventListener('toggle', () => { if (det.open && !body.childNodes.length) renderParagraphs(body, r.x, false, []); });
+          parts.push(el('div', { class: 'card' }, el('h3', { text: r.n }), el('p', { class: 'muted', style: 'margin:0 0 6px', text: [r.type, `~${fmtNum(r.pages)} ${r.pages === 1 ? 'página' : 'páginas'}`, r.kind].filter(Boolean).join(' · ') }),
+            r.note ? el('p', { style: 'white-space:pre-wrap', text: r.note }) : '', det));
+        });
       } else {
         const tl = d.tl || [], tech = d.tech || [];
         const fs = d.folders.filter(fd => !(fd.t === 'Mapa de relações' && d.map) && !(fd.t === 'Linha do tempo' && tl.length));

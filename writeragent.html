@@ -6695,6 +6695,14 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
       ed.addEventListener('focus', () => { try { document.execCommand('styleWithCSS', false, false); document.execCommand('defaultParagraphSeparator', false, 'p'); } catch {} });
       // colar: texto com cara de markdown vira formatado; o resto entra como texto simples
       ed.addEventListener('paste', (ev) => {
+        const tm = ev.clipboardData && clipTableMd(ev.clipboardData);
+        if (tm) { ev.preventDefault(); const r = renderMd(tm); lockTags(r);
+          // colar dentro de uma tabela: a nova entra logo depois dela (tabela dentro de tabela não existe no texto)
+          const sl = getSelection(), an = sl.rangeCount && sl.anchorNode, inT = an && ed.contains(an) && (an.nodeType === 1 ? an : an.parentElement).closest('table');
+          if (inT) { let top = inT; while (top.parentNode !== ed) top = top.parentNode; const rg = document.createRange(); rg.setStartAfter(top); rg.collapse(true); sl.removeAllRanges(); sl.addRange(rg); }
+          document.execCommand('insertHTML', false, r.innerHTML + '<p id="wsAfterTb"><br></p>');
+          const nx = document.getElementById('wsAfterTb'); if (nx) { nx.removeAttribute('id'); const rg = document.createRange(); rg.setStart(nx, 0); rg.collapse(true); sl.removeAllRanges(); sl.addRange(rg); }
+          sync(); return; }
         const t = ev.clipboardData && ev.clipboardData.getData('text/plain'); if (t == null) return; ev.preventDefault();
         if (/^(#{1,4}\s|>\s?|[-*•]\s|\d+[.)]\s|\|.*\|\s*$)|\*\*[^*\n]+\*\*|\[(?:cor|tam)=\w+\]|\[(?:marca|sub)\]/m.test(t)) { const r = renderMd(t); lockTags(r); document.execCommand('insertHTML', false, r.innerHTML); }
         else document.execCommand('insertText', false, t);
@@ -6781,6 +6789,9 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
       fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 4, window.innerHeight * .6) + 'px'; };
       ta.addEventListener('input', () => { e.text = ta.value; e.edited = true; wsSave(); fit(); paintWords(); });
       const changed = () => { ta.dispatchEvent(new Event('input')); ta.focus(); };
+      ta.addEventListener('paste', (ev) => { const md = ev.clipboardData && clipTableMd(ev.clipboardData); if (!md) return; ev.preventDefault();
+        const a = ta.selectionStart, before = ta.value.slice(0, a), pre = !before || /\n\n$/.test(before) ? '' : /\n$/.test(before) ? '\n' : '\n\n';
+        ta.setRangeText(pre + md + '\n\n', a, ta.selectionEnd, 'end'); changed(); });
       const wrap = (a, b, ph) => { const s0 = ta.selectionStart, s1 = ta.selectionEnd, mid = ta.value.slice(s0, s1) || ph; ta.setRangeText(a + mid + b, s0, s1, 'end'); ta.setSelectionRange(s0 + a.length, s0 + a.length + mid.length); changed(); };
       const lines = (fn) => { const v = ta.value, s0 = ta.selectionStart, s1 = ta.selectionEnd, ls = v.lastIndexOf('\n', s0 - 1) + 1; let le = v.indexOf('\n', s1); if (le < 0) le = v.length;
         const out = v.slice(ls, le).split('\n').map(fn).join('\n'); ta.setRangeText(out, ls, le, 'select'); changed(); };
@@ -11231,8 +11242,28 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
   }
   // .md simples na tela: títulos, citações, listas, parágrafos, negrito e itálico
   // o editor formatado guarda tudo como markdown (o mesmo texto de sempre)
+  // tabela copiada (Word, Google Docs, Planilhas, Excel ou texto separado por tabulação) vira tabela em markdown
+  function clipTableMd(cd) {
+    const html = cd.getData('text/html') || '';
+    if (/<table[\s>]/i.test(html)) {
+      const body = new DOMParser().parseFromString(html, 'text/html').body;
+      body.querySelectorAll('style, script, meta, link, title, xml, template, colgroup, col').forEach(n => n.remove());
+      const tw = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), ns = []; while (tw.nextNode()) ns.push(tw.currentNode);
+      ns.forEach(n => { if (!n.parentElement.closest('pre')) n.nodeValue = n.nodeValue.replace(/\s+/g, ' '); });
+      const md = mdFromHtml(body); if (/^\|.*\|$/m.test(md)) return md;
+    }
+    const t = (cd.getData('text/plain') || '').replace(/\r\n?/g, '\n').replace(/\n+$/, '');
+    const rows = t.split('\n').filter(l => l.trim());
+    if (rows.length && rows.some(l => l.includes('\t')) && rows.every(l => l.includes('\t'))) {
+      const cells = rows.map(l => l.split('\t').map(c => c.trim().replace(/\|/g, '/')));
+      const n = Math.max(...cells.map(r => r.length));
+      const line = (r) => '| ' + Array.from({ length: n }, (_, i) => r[i] || ' ').join(' | ') + ' |';
+      return [line(cells[0]), '| ' + Array(n).fill('---').join(' | ') + ' |', ...cells.slice(1).map(line)].join('\n');
+    }
+    return null;
+  }
   function mdFromHtml(root) {
-    const BLOCK = /^(P|DIV|H[1-6]|UL|OL|LI|BLOCKQUOTE|TABLE|HR|PRE)$/;
+    const BLOCK = /^(P|DIV|H[1-6]|UL|OL|LI|BLOCKQUOTE|TABLE|HR|PRE|SECTION|ARTICLE|HEADER|FOOTER|MAIN|FIGURE)$/;
     const inl = (nodes) => { let out = ''; nodes.forEach(c => {
       if (c.nodeType === 3) { out += c.nodeValue.replace(/ /g, ' '); return; }
       if (c.nodeType !== 1) return;
@@ -11243,7 +11274,7 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
       const sty = BLOCK.test(t) ? [] : mdStyOf(c);
       if (sty.length) { if (inner.trim()) sty.forEach(st => { inner = mdWrapTag(inner, st.cat, st.open, st.close); }); out += inner; return; }
       if ((t === 'S' || t === 'STRIKE' || t === 'DEL') && inner.trim() && !/\n/.test(inner.trim())) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(inner); out += m[1] + '~~' + m[2].replace(/~~/g, '') + '~~' + m[3]; return; }
-      const fw = (c.style && c.style.fontWeight) || '', bold = t === 'B' || t === 'STRONG' || fw === 'bold' || +fw >= 600;
+      const fw = (c.style && c.style.fontWeight) || '', bold = ((t === 'B' || t === 'STRONG') && fw !== 'normal' && !(+fw && +fw < 600)) || fw === 'bold' || +fw >= 600;
       const ital = t === 'I' || t === 'EM' || (c.style && c.style.fontStyle === 'italic');
       if ((bold || ital) && inner.trim() && !/\n/.test(inner.trim())) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(inner), mk = bold ? '**' : '*'; out += m[1] + mk + m[2].replace(/\*\*/g, '') + mk + m[3]; return; }
       if (BLOCK.test(t)) { out += (out && !out.endsWith('\n') ? '\n' : '') + inner; return; }
@@ -11254,6 +11285,7 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
     const walk = (n) => { let run = [];
       const flush = () => { if (run.length) para(inl(run)); run = []; };
       [...n.childNodes].forEach(c => {
+        if (c.nodeType === 1 && !BLOCK.test(c.tagName) && c.querySelector('p,div,h1,h2,h3,h4,h5,h6,ul,ol,li,blockquote,table,hr,pre')) { flush(); walk(c); return; }
         if (c.nodeType === 3 || (c.nodeType === 1 && !BLOCK.test(c.tagName))) { run.push(c); return; }
         if (c.nodeType !== 1) return;
         flush();
@@ -11264,8 +11296,10 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
         if (t === 'BLOCKQUOTE') { const tx = inl([...c.childNodes]).replace(/^\n+|\s+$/g, ''); if (tx.trim()) blocks.push(tx.split('\n').map(l => '> ' + l).join('\n')); return; }
         if (t === 'HR') { blocks.push('---'); return; }
         const tb = t === 'TABLE' ? c : (t === 'DIV' && c.querySelector(':scope > table')) || null;
-        if (tb) { const rows = [...tb.rows].map(r => '| ' + [...r.cells].map(td => inl([...td.childNodes]).replace(/\s*\n\s*/g, ' ').replace(/\|/g, '/').trim()).join(' | ') + ' |');
-          if (rows.length) { rows.splice(1, 0, '| ' + Array(tb.rows[0].cells.length).fill('---').join(' | ') + ' |'); blocks.push(rows.join('\n')); } return; }
+        if (tb) { const cl = [...tb.rows].map(r => [...r.cells].map(td => inl([...td.childNodes]).replace(/\s*\n\s*/g, ' ').replace(/\|/g, '/').trim())).filter(r => r.some(Boolean));
+          if (cl[0]) cl[0] = cl[0].map(x => x.replace(/^\*\*([^*]+)\*\*$/, '$1'));
+          const n = Math.max(0, ...cl.map(r => r.length)), rows = cl.map(r => '| ' + Array.from({ length: n }, (_, i) => r[i] || ' ').join(' | ') + ' |');
+          if (rows.length) { rows.splice(1, 0, '| ' + Array(n).fill('---').join(' | ') + ' |'); blocks.push(rows.join('\n')); } return; }
         if ((t === 'DIV' || t === 'LI' || t === 'P') && [...c.children].some(x => BLOCK.test(x.tagName))) { walk(c); return; }
         para(inl([...c.childNodes]));
       });

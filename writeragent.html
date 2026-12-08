@@ -406,6 +406,16 @@
   .bible-md p { margin: 0 0 10px; white-space: pre-wrap; }
   .bible-md ul { margin: 0 0 10px; padding-left: 22px; }
   .bible-md blockquote { margin: 0 0 12px; padding: 6px 12px; border-left: 3px solid var(--accent); color: var(--muted); }
+  .bible-md ol { margin: 0 0 10px; padding-left: 24px; }
+  .bible-md hr { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
+  .bible-md .md-table { overflow-x: auto; margin: 0 0 14px; }
+  .bible-md table { border-collapse: collapse; width: 100%; font-size: .95em; }
+  .bible-md th, .bible-md td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
+  .bible-md th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+  .md-tag { display: inline-block; font-size: .72em; font-weight: 700; letter-spacing: .03em; padding: 1px 7px; border-radius: 99px; vertical-align: 1px; }
+  .md-tag.proposta { background: rgba(212,160,23,.18); color: #d4a017; }
+  .md-tag.ok { background: rgba(47,158,85,.16); color: var(--ok); }
+  .md-tag.aberto { background: rgba(224,80,80,.16); color: var(--danger); }
   .bible-md .empty-recap { color: var(--muted); font-style: italic; }
   textarea.bible-edit { width: 100%; min-height: 60vh; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; line-height: 1.6; resize: vertical; }
   .bible-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
@@ -751,6 +761,80 @@
   .rd-tech { border-top: 1px solid var(--border); padding: 10px 0; } .rd-tech summary { cursor: pointer; padding: 4px 0; }
   .rd-qa { margin: 8px 0 12px; } .rd-qa p { margin: 0; white-space: pre-wrap; } .rd-qa .q { color: var(--muted); font-size: .9rem; font-weight: 600; } .rd-qa .a { margin-top: 2px; }
   .rd-entry { padding: 10px 0; border-top: 1px solid var(--border); } .rd-entry h4 { margin: 0 0 4px; }
+  /* ---------- caderno do mundo (tela cheia) ---------- */
+  html dialog.fullpage.ws { padding: 0; overflow: hidden; }
+  .ws-top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border); height: 58px; box-sizing: border-box; }
+  .ws-top h2 { margin: 0; font-size: 1.1rem; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 8px; }
+  .ws-top h2 .icon { color: var(--accent); flex: none; }
+  .ws-top button { min-height: 38px; }
+  .ws-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); height: calc(100dvh - 58px); }
+  .ws-body.with-ch { grid-template-columns: 280px minmax(0, 1fr) minmax(320px, 36%); }
+  .ws-side, .ws-main, .ws-ch { overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
+  .ws-side { border-right: 1px solid var(--border); padding: 12px 10px 60px; background: var(--surface); }
+  .ws-side input[type=search] { width: 100%; margin-bottom: 10px; }
+  .ws-side details { margin: 2px 0; }
+  .ws-side summary { display: flex; align-items: center; gap: 8px; padding: 6px 6px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: .92rem; list-style: none; }
+  .ws-side summary::-webkit-details-marker { display: none; }
+  .ws-side summary .icon { color: var(--accent); width: 16px; height: 16px; flex: none; }
+  .ws-side summary .lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ws-side summary .n { color: var(--muted); font-weight: 600; font-size: .8rem; }
+  .ws-side summary button { min-height: 28px; width: 28px; padding: 0; border: 0; background: transparent; color: var(--muted); }
+  .ws-side summary button:hover { color: var(--accent); }
+  .ws-i { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 4px 8px 4px 30px; border: 0; border-radius: 8px; background: transparent; color: var(--text); text-align: left; justify-content: flex-start; font-weight: 500; font-size: .92rem; }
+  .ws-i span.t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ws-i:hover { background: var(--surface-2); }
+  .ws-i[aria-current=true] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  .ws-i.top { padding-left: 8px; font-weight: 700; }
+  .ws-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: transparent; }
+  .ws-dot.decidido { background: var(--ok); } .ws-dot.proposta { background: #d4a017; } .ws-dot.aberto { background: var(--danger); }
+  .ws-tools { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 10px; display: grid; gap: 4px; }
+  .ws-tools button { justify-content: flex-start; border: 0; background: transparent; min-height: 34px; font-weight: 600; }
+  .ws-tools button:hover { background: var(--surface-2); }
+  .ws-main { padding: 22px clamp(16px, 4vw, 56px) 120px; }
+  .ws-doc { max-width: 860px; margin: 0 auto; }
+  .ws-crumb { color: var(--muted); font-size: .85rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .ws-title { width: 100%; font-family: Georgia, serif; font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 700; border: 0; background: transparent; padding: 6px 0; margin: 2px 0 6px; color: var(--text); box-shadow: none; }
+  input[type=text].ws-title { font-family: Georgia, serif; font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 700; border: 0; border-bottom: 1px dashed var(--border); border-radius: 0; background: transparent; padding: 6px 0; }
+  input[type=text].ws-title:focus { outline: none; border-bottom: 2px solid var(--accent); box-shadow: none; }
+  .ws-side input[type=search] { font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; min-height: 40px; box-sizing: border-box; }
+  .ws-status { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; }
+  .ws-status .chip { min-height: 30px; padding: 2px 12px; font-size: .82rem; }
+  .ws-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 6px 0 16px; }
+  .ws-photos.one { grid-template-columns: minmax(0, 420px); }
+  .ws-ph { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); aspect-ratio: 4 / 5; }
+  .ws-photos.one .ws-ph { aspect-ratio: auto; max-height: 420px; }
+  .ws-ph img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+  .ws-ph .rm { position: absolute; top: 6px; right: 6px; min-height: 30px; width: 30px; padding: 0; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; border: 0; }
+  .ws-ph .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 8px; font-size: .75rem; background: linear-gradient(transparent, rgba(0,0,0,.7)); color: #fff; }
+  .ws-tool { position: sticky; top: -22px; z-index: 3; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 8px 0; margin-bottom: 8px; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .ws-tool button { min-height: 34px; padding: 4px 9px; font-size: .85rem; }
+  .ws-tool .sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
+  .ws-tool .grow { flex: 1; }
+  .ws-text { width: 100%; min-height: 60vh; resize: none; overflow: hidden; font-size: 1.08rem; line-height: 1.75; padding: 14px 16px; border-radius: 12px; }
+  .ws-view { font-size: 1.08rem; line-height: 1.75; min-height: 30vh; }
+  .ws-view .bible-md { font-size: 1.08rem; line-height: 1.75; }
+  .ws-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+  .ws-foot .grow { flex: 1; }
+  .ws-sec { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .ws-sec h3 { margin: 0 0 8px; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+  .ws-hit-row { display: block; width: 100%; text-align: left; padding: 10px 12px; margin: 6px 0; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+  .ws-hit-row:hover { border-color: var(--accent); }
+  .ws-hit-row small { display: block; color: var(--muted); margin-top: 4px; font-weight: 400; }
+  .ws-ch { border-left: 1px solid var(--border); padding: 14px 18px 60px; background: var(--surface); }
+  .ws-ch .reader { font-size: 1.05rem; max-width: none; }
+  .ws-ch h3 { font-family: Georgia, serif; }
+  .ws-ch mark.ws-hit { background: #ffd6e3; color: #231a1c; border-radius: 3px; padding: 0 2px; }
+  .ws-lb { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+  .ws-lb img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+  .ws-only-m { display: none !important; }
+  @media (max-width: 860px) {
+    .ws-only-m { display: inline-flex !important; }
+    .ws-body, .ws-body.with-ch { grid-template-columns: minmax(0, 1fr); }
+    .ws-side { display: none; } .ws.side-open .ws-side { display: block; } .ws.side-open .ws-main { display: none; }
+    .ws-ch { position: fixed; left: 0; right: 0; bottom: 0; top: 58px; z-index: 7; }
+    .ws-top .hide-m { display: none; }
+  }
+  .ws-open { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0 12px; } .ws-open .hint { flex: 1; min-width: 220px; margin: 0; }
   .welcome-list { display: grid; gap: 10px; padding-left: 20px; margin: 8px 0 0; } .welcome-list li { line-height: 1.5; }
   body.no-ai-text .ai-text { display: none !important; }
   body.no-ai .ai-img, body.no-ai .ai-btn, body.no-ai #creditBtn, body.no-ai #settingsBtn, body.no-ai #spendBtn { display: none !important; }
@@ -1403,6 +1487,13 @@
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol>
+<symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></symbol>
+<symbol id="i-heading" viewBox="0 0 24 24"><path d="M6 12h12" /><path d="M6 20V4" /><path d="M18 20V4" /></symbol>
+<symbol id="i-list-ordered" viewBox="0 0 24 24"><path d="M10 12h11" /><path d="M10 18h11" /><path d="M10 6h11" /><path d="M4 10h2" /><path d="M4 6h1v4" /><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" /></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol>
 <symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" /></symbol>
 <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /> <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" /> <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" /> <path d="M17.599 6.5a3 3 0 0 0 .399-1.375" /> <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /> <path d="M3.477 10.896a4 4 0 0 1 .585-.396" /> <path d="M19.938 10.5a4 4 0 0 1 .585.396" /> <path d="M6 18a4 4 0 0 1-1.967-.516" /> <path d="M19.967 17.484A4 4 0 0 1 18 18" /></symbol>
 <symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol>
@@ -1636,6 +1727,8 @@
 </dialog>
 
 <!-- Backup: levar para outro aparelho -->
+<dialog id="worldWs" class="fullpage ws" aria-labelledby="wsTitle"></dialog>
+
 <dialog id="shareDlg" aria-labelledby="shareTitle">
   <div class="dlg-head"><h2 id="shareTitle"><svg class="icon" aria-hidden="true"><use href="#i-share-2"/></svg>Compartilhar para leitura</h2><button class="close" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div id="shareBody"></div>
@@ -3153,10 +3246,16 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       for (const [k, label] of WORLD) {
         const es = [];
         for (const e of (w.e[k] || []).filter(e => (e.title || '').trim() || (e.text || '').trim()))
-          es.push({ t: (e.title || '').trim(), x: (e.text || '').trim(), img: k === 'personagens' ? await shrinkImg(charPortrait(p, e), 160) : '' });
+          es.push({ t: (e.title || '').trim(), x: (e.text || '').trim(), img: k === 'personagens' ? await shrinkImg(charPortrait(p, e), 160) : '', imgs: await entryImgs(e), st: e.status || '' });
         if (es.length) folders.push({ t: label, es });
       }
-      (w.folders || []).forEach(f => { const es = (f.entries || []).filter(e => (e.title || '').trim() || (e.text || '').trim()).map(e => ({ t: (e.title || '').trim(), x: (e.text || '').trim() })); if (es.length) folders.push({ t: (f.title || '').trim() || 'Pasta', es }); });
+      for (const f of (w.folders || [])) {
+        const es = [];
+        for (const e of (f.entries || []).filter(e => (e.title || '').trim() || (e.text || '').trim())) es.push({ t: (e.title || '').trim(), x: (e.text || '').trim(), imgs: await entryImgs(e), st: e.status || '' });
+        if (es.length) folders.push({ t: (f.title || '').trim() || 'Pasta', es });
+      }
+      const ov = w.overview;
+      if (ov && ((ov.text || '').trim() || (ov.imgs || []).length)) folders.unshift({ t: 'Visão geral', es: [{ t: '', x: (ov.text || '').trim(), imgs: await entryImgs(ov), st: '' }] });
     }
     // mapa de personagens: posições, ligações e um retrato pequeno de cada um
     let map = null;
@@ -3187,6 +3286,12 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       chapters: shared.map(c => ({ t: chTitle(p, c), x: c.text })), folders, map, tech, tl, refs: await shareRefs(p) };
   }
   const REF_KIND_LABEL = { universo: 'Universo e enredo', personagem: 'Personagens', lugar: 'Lugares', estilo: 'Estilo de escrita', outro: 'Outro' };
+  // fotos que o autor pôs no item pelo caderno do mundo (reduzidas)
+  async function entryImgs(e) {
+    const out = [], refs = refsCache[(ws && ws.p.id) || currentId] || Object.values(refsCache).flat();
+    for (const id of (e.imgs || []).slice(0, 8)) { const r = refs.find(x => x.id === id); const src = r && await shrinkImg(r.data, 900); if (src) out.push(src); }
+    return out;
+  }
   async function shareRefs(p) {
     const out = [];
     for (const r of (refsCache[p.id] || [])) {
@@ -3345,7 +3450,9 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
             views.map(([k2, ic, t]) => el('button', { type: 'button', icon: ic, text: t, 'aria-pressed': String(wv === k2), onclick: () => { wv = k2; render(); } }))));
           if (wv === 'pastas') parts.push(el('div', {}, fs.map(fd => el('div', { class: 'card' }, el('h3', { text: fd.t }),
             fd.es.map(e => el('div', { class: 'rd-entry' + (e.img ? ' has-img' : '') }, e.img ? el('img', { class: 'rd-face', src: e.img, alt: '' }) : '',
-              el('div', {}, e.t ? el('h4', { text: e.t }) : '', e.x ? renderMd(e.x) : '')))))));
+              el('div', {}, e.t ? el('h4', {}, e.t, e.st ? el('span', { class: 'md-tag ' + (e.st === 'aberto' ? 'aberto' : e.st === 'proposta' ? 'proposta' : 'ok'), style: 'margin-left:8px', text: (WS_STATUS.find(x => x[0] === e.st) || [, ''])[1].toUpperCase() }) : '') : '',
+                (e.imgs || []).length ? el('div', { class: 'rd-imgs', style: 'margin:6px 0 10px' }, e.imgs.map(src => { const fig = el('figure', { class: 'rd-img' }, el('img', { src, alt: '', loading: 'lazy' })); fig.querySelector('img').addEventListener('click', () => fig.classList.toggle('big')); return fig; })) : '',
+                e.x ? renderMd(e.x) : '')))))));
           else if (wv === 'mapa') parts.push(readerMap(d.map));
           else if (wv === 'tempo') parts.push(el('div', { class: 'card' }, el('h3', { text: 'Linha do tempo' }), el('div', { class: 'tl' }, tl.map(ev => el('div', { class: 'tl-ev', style: ev.color ? `--tc:${ev.color}` : null },
             ev.when ? el('div', { class: 'when', text: ev.when }) : '', el('h3', { text: ev.t || 'Sem título' }), ev.x ? el('p', { class: 'txt', text: ev.x }) : '',
@@ -5788,6 +5895,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     ['glossario', 'Termos e glossário', 'Palavras, apelidos e nomes próprios do mundo.'],
     ['pendencias', 'O que falta definir', 'Pontos em aberto que valem uma decisão.']
   ];
+  const WORLD_ICON = { personagens: 'users', relacoes: 'heart-handshake', lugares: 'map-pin', regras: 'scroll-text', grupos: 'shield', historia: 'history', glossario: 'book-a', pendencias: 'circle-help' };
   // cada seção do mundo é uma pasta de itens { id, title, text, by: 'ai'|'user', edited }
   const normTitle = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
   // texto antigo ("- Nome: detalhes" por linha) vira itens
@@ -5816,6 +5924,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       const its = items.filter(e => (e.title || '').trim() || (e.text || '').trim());
       if (its.length) out.push(`## ${label}\n` + its.map(e => `### ${e.title || 'Sem título'}\n${(e.text || '').trim()}`).join('\n'));
     };
+    if (w.overview && (w.overview.text || '').trim()) out.push(`## Visão geral do mundo\n${w.overview.text.trim()}`);
     WORLD.forEach(([k, label]) => { if (k !== 'pendencias') block(label, w.e[k]); });
     w.folders.forEach(f => block(f.title || 'Outras informações', f.entries));
     const rel = mapRelations(p);
@@ -6028,6 +6137,8 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     use.checked = p.useWorld !== false;
     use.addEventListener('change', () => { p.useWorld = use.checked; saveProject(p); });
     head.append(el('label', { class: 'check ai-text', for: 'useWorld' }, use, el('span', { text: 'Usar o mundo como guia da IA ao escrever' })));
+    head.append(el('div', { class: 'ws-open' }, el('button', { class: 'primary', icon: 'maximize-2', text: 'Abrir o caderno do mundo', onclick: () => openWorldWs(p) }),
+      el('span', { class: 'hint', text: 'Tela cheia: uma visão geral para textos longos, páginas com fotos, tabelas e citações, e os capítulos abertos ao lado.' })));
     const views = [['pastas', 'folder-open', 'Pastas'], ['mapa', 'share-2', 'Mapa'], ['tempo', 'milestone', 'Linha do tempo']];
     if (!views.some(v => v[0] === worldView)) worldView = 'pastas';
     head.append(el('div', { class: 'seg world-views', role: 'group', 'aria-label': 'Ver o mundo como' },
@@ -6037,7 +6148,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     if (worldView === 'mapa') { sec.append(charMap(p)); return; }
     if (worldView === 'tempo') { sec.append(timelineView(p)); return; }
 
-    const ICON = { personagens: 'users', relacoes: 'heart-handshake', lugares: 'map-pin', regras: 'scroll-text', grupos: 'shield', historia: 'history', glossario: 'book-a', pendencias: 'circle-help' };
+    const ICON = WORLD_ICON;
     const grid = el('div', { class: 'world-grid' });
     WORLD.forEach(([k, label, hint]) => grid.append(folderCard(p, label, hint, w.e[k], { key: k, icon: ICON[k], pend: k === 'pendencias',
       footer: k === 'pendencias' ? el('p', { class: 'hint', text: AIT('Lista de apoio para você; não vai para a IA como regra.', 'Lista de apoio para você.') }) : null })));
@@ -6056,6 +6167,261 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     } }));
   }
 
+
+  // ================= Caderno do mundo (tela cheia, sem IA) =================
+  // Uma página de visão geral para o texto longo, cada item do Mundo como página (fotos, tabelas, citações)
+  // e os capítulos abertos ao lado. Usa os mesmos dados das pastas do Mundo.
+  let ws = null; // { p, g, id, mode: 'escrever'|'ver', q, ch: { open, id } }
+  const WS_STATUS = [['decidido', 'Decidido'], ['proposta', 'Proposta'], ['aberto', 'Em aberto']];
+  const WS_IMGKIND = { personagens: 'personagem', lugares: 'lugar' };
+  function wsOverview(p) { const w = worldOf(p); return w.overview = w.overview || { id: 'overview', title: 'Visão geral', text: '', imgs: [], status: '' }; }
+  function wsGroups(p) {
+    const w = worldOf(p);
+    return [...WORLD.map(([k, label]) => ({ g: k, label, icon: WORLD_ICON[k], list: w.e[k] })),
+      ...w.folders.map(f => ({ g: 'f:' + f.id, label: (f.title || '').trim() || 'Pasta sem nome', icon: 'folder-open', list: f.entries, folder: f }))];
+  }
+  function wsCurrent() {
+    if (!ws) return null;
+    if (ws.g === 'overview') return { e: wsOverview(ws.p), grp: { g: 'overview', label: 'Visão geral', icon: 'book-open', list: null } };
+    const grp = wsGroups(ws.p).find(x => x.g === ws.g), e = grp && grp.list.find(x => x.id === ws.id);
+    return e ? { e, grp } : null;
+  }
+  const wsEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function wsKey(grp, e) {
+    const t = (e.title || '').trim(); if (!t) return '';
+    const k = grp.g === 'personagens' ? charKey(t) : t.replace(/\(.*?\)/g, '').trim();
+    return k.length >= 3 ? k : '';
+  }
+  const wsRe = (key, flags = 'giu') => new RegExp(`(^|[^\\p{L}])(${wsEsc(key)})(?![\\p{L}])`, flags);
+  function wsPhotos(p, e, grp) {
+    const refs = refsCache[p.id] || [];
+    const own = (e.imgs || []).map(id => refs.find(r => r.id === id)).filter(Boolean);
+    const extra = (grp.g === 'personagens' || grp.g === 'lugares') && (e.title || '').trim()
+      ? refs.filter(r => r.kind === 'image' && !own.includes(r) && r.id !== ws.p.coverRefId && r.subject && normTitle(r.subject) === normTitle(e.title)) : [];
+    return [...own, ...extra];
+  }
+  async function openWorldWs(p, g, id) {
+    if (!refsCache[p.id]) { try { await loadRefs(p.id); } catch {} }
+    const w = worldOf(p);
+    wsGroups(p).forEach(x => x.list.forEach(e => { if (!e.id) e.id = uid(); }));
+    ws = { p, g: g || 'overview', id: id || null, mode: local.get('fanfic.wsMode', 'escrever'), q: '', ch: { open: false, id: null } };
+    if (ws.g === 'overview') wsOverview(p);
+    const d = $('worldWs'); d.classList.remove('side-open');
+    renderWs(); d.open || d.showModal();
+    const t = d.querySelector('.ws-main'); if (t) t.scrollTop = 0;
+  }
+  let wsSaveT = 0;
+  const wsSave = (now) => { clearTimeout(wsSaveT); if (!ws) return; const p = ws.p; if (now) saveProject(p, true); else wsSaveT = setTimeout(() => saveProject(p), 600); };
+  function closeWs() { if (!ws) return; clearTimeout(wsSaveT); saveProject(ws.p, true); const p = ws.p; ws = null; if ($('worldWs').open) $('worldWs').close(); if (currentId === p.id && view.tab === 'mundo') renderWorld(); }
+  $('worldWs').addEventListener('close', () => { if (ws) closeWs(); });
+  function renderWs() {
+    const d = $('worldWs'), p = ws.p;
+    d.replaceChildren(
+      el('div', { class: 'ws-top' },
+        el('button', { class: 'ws-only-m', icon: 'panel-left', 'aria-label': 'Páginas do mundo', onclick: () => d.classList.toggle('side-open') }),
+        el('h2', { id: 'wsTitle' }, svgIcon('globe'), el('span', { text: `Caderno do mundo · ${(p.title || '').trim() || 'Sem título'}` })),
+        el('button', { icon: 'book-open', 'aria-pressed': String(ws.ch.open), onclick: () => { ws.ch.open = !ws.ch.open; renderWs(); } }, el('span', { class: 'hide-m', text: 'Capítulos' })),
+        el('button', { icon: 'x', 'aria-label': 'Fechar o caderno', onclick: () => closeWs() })),
+      el('div', { class: 'ws-body' + (ws.ch.open ? ' with-ch' : '') }, el('nav', { class: 'ws-side', 'aria-label': 'Páginas do mundo' }), el('main', { class: 'ws-main' }), ws.ch.open ? el('aside', { class: 'ws-ch', 'aria-label': 'Capítulos' }) : ''));
+    renderWsSide(); renderWsMain(); if (ws.ch.open) renderWsCh();
+  }
+  function wsSelect(g, id) {
+    ws.g = g; ws.id = id; $('worldWs').classList.remove('side-open');
+    renderWsSide(); renderWsMain(); const m = $('worldWs').querySelector('.ws-main'); if (m) m.scrollTop = 0;
+  }
+  function renderWsSide() {
+    const side = $('worldWs').querySelector('.ws-side'); if (!side) return;
+    const p = ws.p, q = normTitle(ws.q), w = worldOf(p);
+    const match = (e) => !q || normTitle(e.title).includes(q) || normTitle(e.text).includes(q);
+    const search = el('input', { type: 'search', placeholder: 'Procurar no mundo', 'aria-label': 'Procurar no mundo', value: ws.q });
+    search.addEventListener('input', () => { ws.q = search.value; renderWsSide(); const s2 = $('worldWs').querySelector('.ws-side input[type=search]'); s2.focus(); s2.setSelectionRange(s2.value.length, s2.value.length); });
+    const item = (g, e, top) => el('button', { type: 'button', class: 'ws-i' + (top ? ' top' : ''), 'data-id': e.id, 'aria-current': String(ws.g === g && (g === 'overview' || ws.id === e.id)), onclick: () => wsSelect(g, e.id) },
+      top ? svgIcon('book-open') : el('span', { class: 'ws-dot ' + (e.status || '') }), el('span', { class: 't', text: (e.title || '').trim() || 'Sem título' }));
+    const ov = wsOverview(p);
+    const parts = [search, match(ov) ? item('overview', ov, true) : ''];
+    wsGroups(p).forEach(grp => {
+      const items = grp.list.filter(match);
+      if (q && !items.length) return;
+      const add = el('button', { type: 'button', icon: 'plus', 'aria-label': `Novo item em ${grp.label}`, title: 'Novo item', onclick: (ev) => { ev.preventDefault(); ev.stopPropagation();
+        const ne = { id: uid(), title: '', text: '', by: 'user', edited: true }; grp.list.push(ne); wsSave(true); wsSelect(grp.g, ne.id);
+        requestAnimationFrame(() => $('worldWs').querySelector('.ws-title')?.focus()); } });
+      const ren = grp.folder ? el('button', { type: 'button', icon: 'pencil', 'aria-label': 'Renomear a pasta', title: 'Renomear', onclick: (ev) => { ev.preventDefault(); ev.stopPropagation();
+        const n = prompt('Nome da pasta', grp.folder.title || ''); if (n == null) return; grp.folder.title = n.trim(); wsSave(true); renderWsSide(); } }) : '';
+      const det = el('details', { open: true }, el('summary', {}, svgIcon(grp.icon), el('span', { class: 'lbl', text: grp.label }), el('span', { class: 'n', text: String(grp.list.length) }), ren, add),
+        items.map(e => item(grp.g, e)));
+      det.open = !!(q || items.length || ws.g === grp.g);
+      parts.push(det);
+    });
+    parts.push(el('div', { class: 'ws-tools' },
+      el('button', { type: 'button', icon: 'folder-plus', text: 'Nova pasta', onclick: () => { const n = prompt('Nome da nova pasta (ex.: Poderes, Monstros, Naves)'); if (n == null) return;
+        const f = { id: uid(), title: n.trim(), entries: [] }; w.folders.push(f); wsSave(true); renderWsSide(); } }),
+      el('button', { type: 'button', icon: 'share-2', text: 'Mapa de personagens', onclick: () => wsGoWorld('mapa') }),
+      el('button', { type: 'button', icon: 'milestone', text: 'Linha do tempo', onclick: () => wsGoWorld('tempo') }),
+      el('button', { type: 'button', icon: 'lightbulb', text: 'Técnicas (entrevistas)', onclick: () => wsGoWorld('pastas', true) })));
+    side.replaceChildren(...parts);
+  }
+  function wsGoWorld(k, tech) {
+    const p = ws.p; closeWs();
+    worldView = k; local.set('fanfic.worldView', k);
+    if (currentId !== p.id) return;
+    view.tab = 'mundo'; renderTab();
+    requestAnimationFrame(() => { const t = tech && document.querySelector('.tech-card'); if (t) t.scrollIntoView({ block: 'start' }); else scrollTo(0, 0); });
+  }
+  async function wsAddPhotos(files, e, grp) {
+    const p = ws.p; let n = 0;
+    for (const f of files) {
+      try {
+        const data = await shrinkImage(f, 1600);
+        const r = { id: uid(), projectId: p.id, kind: 'image', name: f.name, type: 'img', text: '', data, chars: 0, imgKind: WS_IMGKIND[grp.g] || 'mundo',
+          subject: (e.title || '').trim(), note: '', enabled: true, addedAt: Date.now(), updatedAt: Date.now() };
+        await db.put('refs', r); (refsCache[p.id] = refsCache[p.id] || []).push(r); markDirty('refs');
+        (e.imgs = e.imgs || []).push(r.id); n++;
+      } catch (err) { toast(`Não consegui adicionar "${f.name}": ${err.message}.`); }
+    }
+    if (n) { e.edited = true; wsSave(true); if (ws) renderWsMain(); toast(n === 1 ? 'Foto adicionada ✓' : `${n} fotos adicionadas ✓`); }
+  }
+  function wsLightbox(src) {
+    const lb = el('div', { class: 'ws-lb', role: 'dialog', 'aria-label': 'Foto ampliada', tabindex: -1 }, el('img', { src, alt: '' }));
+    const close = () => { lb.remove(); document.removeEventListener('keydown', key, true); };
+    const key = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); close(); } };
+    lb.addEventListener('click', close); document.addEventListener('keydown', key, true);
+    $('worldWs').append(lb); lb.focus();
+  }
+  function renderWsMain() {
+    const main = $('worldWs').querySelector('.ws-main'); if (!main) return;
+    const cu = wsCurrent();
+    if (!cu) { ws.g = 'overview'; ws.id = null; return renderWsMain(); }
+    const { e, grp } = cu, p = ws.p, isOv = grp.g === 'overview';
+    const doc = el('div', { class: 'ws-doc' });
+    // título
+    const title = el('input', { type: 'text', class: 'ws-title', value: e.title || '', placeholder: isOv ? 'Visão geral' : 'Nome (do personagem, do lugar, da regra…)', 'aria-label': 'Título' });
+    title.addEventListener('input', () => { e.title = title.value; e.edited = true; wsSave();
+      const b = $('worldWs').querySelector(`.ws-i[data-id="${CSS.escape(e.id)}"] .t`); if (b) b.textContent = title.value.trim() || 'Sem título'; });
+    title.addEventListener('change', () => renderWsMentions());
+    // situação (como na bíblia: decidido, proposta, em aberto)
+    const status = el('div', { class: 'ws-status', role: 'group', 'aria-label': 'Situação' }, el('span', { class: 'muted', style: 'font-size:.85rem', text: 'Situação:' }),
+      WS_STATUS.map(([k, t]) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(e.status === k), onclick: () => { e.status = e.status === k ? '' : k; wsSave(true); renderWsSide(); renderWsMain(); } }, el('span', { class: 'ws-dot ' + k }), t)));
+    // fotos
+    const photos = wsPhotos(p, e, grp);
+    const file = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true });
+    file.addEventListener('change', () => { const fs = [...file.files]; file.value = ''; if (fs.length) wsAddPhotos(fs, e, grp); });
+    const gal = photos.length ? el('div', { class: 'ws-photos' + (photos.length === 1 ? ' one' : '') }, photos.map(r => {
+      const im = el('img', { src: r.data, alt: r.subject || '', loading: 'lazy' }); im.addEventListener('click', () => wsLightbox(r.data));
+      const own = (e.imgs || []).includes(r.id);
+      return el('div', { class: 'ws-ph' }, im,
+        el('button', { type: 'button', class: 'rm', icon: 'x', 'aria-label': own ? 'Apagar a foto' : 'Tirar daqui', title: own ? 'Apagar a foto' : 'Esta foto está nas Referências', onclick: async () => {
+          if (own) {
+            if (!confirm('Apagar esta foto?')) return;
+            e.imgs = e.imgs.filter(x => x !== r.id); await db.del('refs', r.id); tombstone('refs', r.id); refsCache[p.id] = (refsCache[p.id] || []).filter(x => x !== r);
+          } else { toast('Esta foto está em Referências (com o nome deste item). Para tirar, mude o nome ou apague por lá.'); return; }
+          wsSave(true); renderWsMain(); } }),
+        !own ? el('span', { class: 'cap', text: 'das Referências' }) : '');
+    })) : '';
+    // ferramentas de texto
+    const ta = el('textarea', { class: 'ws-text', 'aria-label': 'Texto', placeholder: isOv ? 'A visão geral do seu mundo: premissa, gênero, tom, como tudo funciona, o que está decidido e o que falta decidir. Pode ser longo, com títulos, listas, tabelas e citações.' : 'Escreva tudo sobre este item. Pode ser longo.' });
+    ta.value = e.text || '';
+    const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 4, window.innerHeight * .6) + 'px'; };
+    const words = el('span', { class: 'muted', style: 'font-size:.85rem' });
+    const paintWords = () => { words.textContent = `${fmtNum(countWords(ta.value))} palavras`; };
+    ta.addEventListener('input', () => { e.text = ta.value; e.edited = true; wsSave(); fit(); paintWords(); });
+    const changed = () => { ta.dispatchEvent(new Event('input')); ta.focus(); };
+    const wrap = (a, b, ph) => { const s0 = ta.selectionStart, s1 = ta.selectionEnd, mid = ta.value.slice(s0, s1) || ph; ta.setRangeText(a + mid + b, s0, s1, 'end'); ta.setSelectionRange(s0 + a.length, s0 + a.length + mid.length); changed(); };
+    const lines = (fn) => { const v = ta.value, s0 = ta.selectionStart, s1 = ta.selectionEnd, ls = v.lastIndexOf('\n', s0 - 1) + 1; let le = v.indexOf('\n', s1); if (le < 0) le = v.length;
+      const out = v.slice(ls, le).split('\n').map(fn).join('\n'); ta.setRangeText(out, ls, le, 'select'); changed(); };
+    const block = (txt) => { const v = ta.value, at = ta.selectionEnd, before = v.slice(0, at), pre = !before || /\n\n$/.test(before) ? '' : /\n$/.test(before) ? '\n' : '\n\n';
+      ta.setRangeText(pre + txt + '\n\n', at, at, 'end'); changed(); };
+    const tog = (pre) => (l) => l.startsWith(pre) ? l.slice(pre.length) : pre + l.replace(/^(#{1,4}\s+|>\s?|[-*•]\s+|\d+[.)]\s+)/, '');
+    const tb = (icon, label, fn) => el('button', { type: 'button', icon, title: label, 'aria-label': label, onmousedown: (ev) => ev.preventDefault(), onclick: fn });
+    const editing = ws.mode === 'escrever';
+    const tool = el('div', { class: 'ws-tool', role: 'toolbar', 'aria-label': 'Formatação' },
+      editing ? [
+        tb('heading', 'Título de seção', () => lines(tog('## '))), el('button', { type: 'button', title: 'Subtítulo', onmousedown: (ev) => ev.preventDefault(), onclick: () => lines(tog('### ')), text: 'H3' }),
+        tb('bold', 'Negrito', () => wrap('**', '**', 'texto')), tb('italic', 'Itálico', () => wrap('*', '*', 'texto')), el('span', { class: 'sep' }),
+        tb('list', 'Lista', () => lines(tog('- '))), tb('list-ordered', 'Lista numerada', () => { let n = 0; lines(l => /^\d+[.)]\s+/.test(l) ? l.replace(/^\d+[.)]\s+/, '') : `${++n}. ${l}`); }),
+        tb('quote', 'Citação', () => lines(tog('> '))), tb('table', 'Tabela', () => block('| Coluna | Coluna |\n| --- | --- |\n|  |  |\n|  |  |')), tb('minus', 'Separador', () => block('---')),
+        el('span', { class: 'sep' }),
+        el('button', { type: 'button', title: 'Marcar como proposta', onmousedown: (ev) => ev.preventDefault(), onclick: () => wrap('[PROPOSTA] ', '', ''), text: 'Proposta' }),
+        el('button', { type: 'button', title: 'Marcar como em aberto', onmousedown: (ev) => ev.preventDefault(), onclick: () => wrap('[EM ABERTO] ', '', ''), text: 'Em aberto' })] : '',
+      el('span', { class: 'grow' }),
+      el('div', { class: 'seg', role: 'group', 'aria-label': 'Modo' }, [['escrever', 'pen-line', 'Escrever'], ['ver', 'eye', 'Ver']].map(([k, ic, t]) =>
+        el('button', { type: 'button', icon: ic, text: t, 'aria-pressed': String(ws.mode === k), onclick: () => { ws.mode = k; local.set('fanfic.wsMode', k); renderWsMain(); } }))));
+    const bodyEl = editing ? ta : el('div', { class: 'ws-view' }, (e.text || '').trim() ? renderMd(e.text) : el('p', { class: 'muted', text: 'Ainda não há texto. Toque em Escrever.' }));
+    // trazer o texto de um arquivo das Referências (por exemplo, a sua bíblia em PDF)
+    const txtRefs = (refsCache[p.id] || []).filter(r => r.kind !== 'image' && (r.text || '').trim());
+    const importBox = isOv && !(e.text || '').trim() && txtRefs.length ? el('div', { class: 'card', style: 'margin:0 0 12px' },
+      el('p', { style: 'margin:0 0 8px', text: 'Quer começar com o texto de um arquivo das suas Referências?' }),
+      el('div', { class: 'row' }, txtRefs.map(r => el('button', { type: 'button', icon: 'file-text', text: `Trazer "${r.name}"`, onclick: () => { e.text = r.text.trim(); e.edited = true; wsSave(true); renderWsMain(); toast('Texto trazido ✓ Agora é só organizar.'); } })))) : '';
+    // técnicas ligadas a este tipo de item
+    const techs = grp.g === 'personagens' ? ['entrevista', 'arco'] : grp.g === 'lugares' ? ['lugar'] : [];
+    const techRow = techs.length && (e.title || '').trim() ? el('div', { class: 'ws-foot' }, el('span', { class: 'muted', style: 'font-size:.85rem', text: 'Técnicas:' }),
+      techs.map(k => el('button', { type: 'button', icon: TECH[k].icon, text: `${TECH[k].n}${techCount(e[TECH[k].set]) ? ` · ${techCount(e[TECH[k].set])}/${techTotal(TECH[k])}` : ''}`, onclick: () => { wsSave(true); openTech(p, k, e.id); } }))) : '';
+    const foot = el('div', { class: 'ws-foot' },
+      el('button', { type: 'button', icon: 'image-plus', text: 'Adicionar fotos', onclick: () => file.click() }),
+      el('button', { type: 'button', icon: 'copy', text: 'Copiar tudo', onclick: () => { const body = mdPlain(e.text || ''); if (!(e.title || '').trim() && !body) { toast('Não há nada para copiar.'); return; } copyText([(e.title || '').trim().toUpperCase(), body].filter(Boolean).join('\n\n'), 'Copiado ✓'); } }),
+      el('span', { class: 'grow' }), words,
+      !isOv ? el('button', { type: 'button', class: 'link', icon: 'trash-2', text: 'Excluir', onclick: () => {
+        if (!confirm(`Excluir "${(e.title || '').trim() || 'este item'}"?`)) return;
+        const list = grp.list, i = list.indexOf(e); list.splice(i, 1); wsSave(true); wsSelect('overview', null);
+        toast('Item excluído.', { action: 'Desfazer', onAction: () => { list.splice(i, 0, e); saveProject(p, true); if (ws) wsSelect(grp.g, e.id); } }); } }) : '');
+    doc.append(el('div', { class: 'ws-crumb' }, svgIcon(grp.icon || 'book-open'), el('span', { text: isOv ? 'Visão geral do mundo' : grp.label })), title, status, file, gal, importBox, tool, bodyEl, foot, techRow,
+      el('div', { class: 'ws-sec', id: 'wsMentions' }));
+    main.replaceChildren(doc);
+    if (editing) { requestAnimationFrame(fit); paintWords(); } else paintWords();
+    renderWsMentions();
+  }
+  // onde o item aparece nos capítulos
+  function renderWsMentions() {
+    const box = $('wsMentions'), cu = wsCurrent(); if (!box || !cu) return;
+    const { e, grp } = cu, p = ws.p, key = grp.g === 'overview' ? '' : wsKey(grp, e);
+    if (!key) { box.replaceChildren(); box.hidden = true; return; }
+    box.hidden = false;
+    const hits = p.chapters.map((c, i) => {
+      const t = c.text || ''; let n = 0, first = -1;
+      for (const m of t.matchAll(wsRe(key))) { if (first < 0) first = m.index + m[1].length; n++; }
+      if (!n) return null;
+      const a = Math.max(0, first - 80), snip = (a ? '…' : '') + t.slice(a, first + 120).replace(/\*\*?|_/g, '').replace(/\s+/g, ' ').trim() + '…';
+      return { c, i, n, snip };
+    }).filter(Boolean);
+    box.replaceChildren(el('h3', {}, svgIcon('book-open'), `Onde "${key}" aparece nos capítulos`),
+      hits.length ? el('div', {}, hits.map(h => el('button', { type: 'button', class: 'ws-hit-row', onclick: () => { ws.ch = { open: true, id: h.c.id, key }; renderWs(); } },
+        el('b', { text: `Capítulo ${h.i + 1} · ${chTitle(p, h.c)}` }), el('span', { class: 'muted', text: ` · ${h.n}×` }), el('small', { text: h.snip }))))
+        : el('p', { class: 'muted', text: 'Ainda não aparece em nenhum capítulo.' }));
+  }
+  function renderWsCh() {
+    const box = $('worldWs').querySelector('.ws-ch'); if (!box) return;
+    const p = ws.p, c = ws.ch.id && p.chapters.find(x => x.id === ws.ch.id);
+    if (!c) {
+      box.replaceChildren(el('h3', { style: 'margin-top:0', text: 'Capítulos' }), p.chapters.length ? el('div', {}, p.chapters.map((x, i) => el('button', { type: 'button', class: 'ws-hit-row', onclick: () => { ws.ch.id = x.id; ws.ch.key = ''; renderWsCh(); } },
+        el('b', { text: `${i + 1}. ${chTitle(p, x)}` }), el('small', { text: `${fmtNum(countWords(x.text))} palavras` })))) : el('p', { class: 'muted', text: 'Ainda não há capítulos.' }));
+      box.scrollTop = 0; return;
+    }
+    const i = p.chapters.indexOf(c), body = el('div', { class: 'reader' });
+    renderParagraphs(body, c.text || '', false, []);
+    box.replaceChildren(
+      el('div', { class: 'row', style: 'margin-bottom:6px' },
+        el('button', { type: 'button', icon: 'arrow-left', text: 'Capítulos', onclick: () => { ws.ch.id = null; renderWsCh(); } }),
+        el('span', { class: 'grow' }),
+        el('button', { type: 'button', icon: 'pencil', text: 'Editar no app', onclick: () => { closeWs(); if (currentId !== p.id) return; view.tab = 'capitulos'; view.chapterId = c.id; view.mode = 'editar'; renderTab(); scrollTo(0, 0); } }),
+        el('button', { type: 'button', class: 'ws-only-m', icon: 'x', 'aria-label': 'Fechar os capítulos', onclick: () => { ws.ch.open = false; renderWs(); } })),
+      el('p', { class: 'muted', style: 'margin:0', text: `Capítulo ${i + 1} de ${p.chapters.length}` }), el('h3', { text: chTitle(p, c) }), body,
+      el('div', { class: 'rd-nav' },
+        el('button', { type: 'button', icon: 'arrow-left', text: 'Anterior', disabled: i === 0, onclick: () => { ws.ch.id = p.chapters[i - 1].id; renderWsCh(); box.scrollTop = 0; } }),
+        el('button', { type: 'button', iconEnd: 'arrow-right', text: 'Próximo', disabled: i >= p.chapters.length - 1, onclick: () => { ws.ch.id = p.chapters[i + 1].id; renderWsCh(); box.scrollTop = 0; } })));
+    // destaca o nome do item no capítulo e rola até a primeira vez
+    const key = ws.ch.key;
+    if (key) {
+      const tw = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), nodes = [];
+      while (tw.nextNode()) nodes.push(tw.currentNode);
+      nodes.forEach(n => {
+        const t = n.nodeValue, re = wsRe(key); let m, last = 0; const frag = document.createDocumentFragment(); let any = false;
+        while ((m = re.exec(t))) { const at = m.index + m[1].length; frag.append(t.slice(last, at), el('mark', { class: 'ws-hit', text: m[2] })); last = at + m[2].length; any = true; }
+        if (any) { frag.append(t.slice(last)); n.replaceWith(frag); }
+      });
+      const first = body.querySelector('mark.ws-hit'); if (first) requestAnimationFrame(() => first.scrollIntoView({ block: 'center' }));
+    } else box.scrollTop = 0;
+  }
+  // as técnicas podem mudar o texto do item: atualiza o caderno quando a janela delas fecha
+  $('techDlg').addEventListener('close', () => { if (ws) { renderWsSide(); renderWsMain(); } });
 
   // ================= Técnicas de construção de mundo (sem IA) =================
   const TECH_Q = {"interview": [["O básico", ["Qual é o seu nome completo? Tem apelido? Quem te chama assim?", "Quantos anos você tem e quando faz aniversário? Você liga para isso?", "Onde você nasceu e onde mora hoje? Gosta de lá?", "Com o que você trabalha ou estuda? O que acha disso de verdade?", "Como você se descreveria em uma frase?", "E como as pessoas que te conhecem te descreveriam?", "Como é um dia comum na sua vida, do acordar ao dormir?", "O que você tem nos bolsos ou na mochila agora?"]], ["Aparência e corpo", ["Como é o seu corpo (altura, porte) e como você se sente com ele?", "Qual é a primeira coisa que as pessoas notam em você?", "Você tem cicatrizes, tatuagens ou marcas? Qual é a história de cada uma?", "Como você se veste no dia a dia? E numa ocasião especial?", "Que cheiro você tem? Perfume, sabonete, cigarro, suor, café?", "Que gestos ou manias você tem sem perceber?", "Como você anda e como fica parado? Ocupa espaço ou se encolhe?", "Se pudesse mudar uma coisa no seu corpo, o que seria?"]], ["Voz e jeito de falar", ["Você fala muito ou pouco? Rápido ou devagar? Fala palavrão?", "Que palavra ou expressão você repete o tempo todo?", "Como você xinga quando está com raiva?", "Como você fala quando está nervoso?", "Como muda a sua voz com quem você ama e com quem você odeia?", "Diga uma frase que é a sua cara."]], ["Passado e família", ["Qual é a lembrança mais forte da sua infância?", "Como é (ou era) a sua relação com o seu pai e com a sua mãe?", "Você tem irmãos? Como vocês se dão?", "Quem te criou de verdade?", "Qual foi o momento que mudou tudo na sua vida?", "Do que você mais tem vergonha no seu passado?", "Quem foi o seu primeiro herói?", "Qual foi a maior perda da sua vida?", "O que a sua família espera de você? Você corresponde?", "Existe algum segredo na sua família?"]], ["Personalidade", ["Qual é a sua maior qualidade?", "E o seu maior defeito?", "O que te faz rir de verdade?", "O que te tira do sério?", "Como você reage sob pressão?", "Do que você tem medo?", "Você mente bem? Quando foi a última vez que mentiu?", "O que você faz quando ninguém está vendo?", "Você tem algum vício ou hábito que esconde?", "O que você nunca, jamais faria?"]], ["Desejos e objetivos", ["O que você quer mais do que tudo agora?", "E o que você precisa de verdade, mesmo sem saber?", "O que está no caminho entre você e o que você quer?", "O que você aceitaria sacrificar para conseguir?", "Qual era o seu sonho de criança?", "Onde você se vê daqui a dez anos?", "O que é sucesso para você?", "Do que você se arrepende?"]], ["Amor e desejo", ["Quando você percebeu que gostava de homens? Como foi?", "Você saiu do armário? Para quem, e como foi? Se não, por quê?", "Como foi o seu primeiro amor? E o primeiro beijo?", "O que te atrai num homem, de verdade?", "O que te assusta num relacionamento?", "Como você demonstra carinho?", "Como você gosta de receber amor: palavras, toque, presentes, tempo, cuidado?", "Você é ciumento? De quê?", "O que você nunca perdoaria num parceiro?", "Como você flerta (ou tenta flertar)?", "Como você é na intimidade: tímido, carinhoso, intenso, controlador, brincalhão?", "Qual ex (ou quase-algo) te marcou, e por quê?", "O que você acha que merece no amor?"]], ["Relações", ["Quem é o seu melhor amigo? Por que ele?", "Em quem você mais confia?", "Você tem um inimigo ou rival? O que aconteceu entre vocês?", "Quem você protege, custe o que custar?", "Com quem você tem uma conta pendente?", "Quem sabe os seus segredos?"]], ["Na história", ["O que você pensa do outro protagonista quando o conhece?", "O que você esconde até do leitor?", "O que muda em você do começo ao fim da história?", "Qual cena você mais teria medo de viver?", "Se pudesse falar com o autor, o que você diria?", "Qual música seria a trilha sonora da sua vida?"]]], "arc": [["Ferida, mentira, desejo e necessidade", ["A ferida: o que aconteceu no passado que ainda dói?", "A mentira: o que ele passou a acreditar sobre si mesmo ou sobre o mundo por causa disso?", "Como essa mentira aparece no dia a dia? O que ele faz (ou evita) por causa dela?", "O desejo: o que ele quer, conscientemente, nesta história?", "A necessidade: o que ele precisa aprender ou aceitar de verdade?", "O medo: o que ele mais teme que aconteça?", "O momento da verdade: que cena obriga ele a encarar a mentira?", "No fim: como ele age diferente na última cena, comparado com a primeira?"]]], "couple": [["O casal", ["Como vocês se conheceram? Qual foi a primeira impressão de cada um?", "O que um enxerga no outro que ninguém mais vê?", "O que separa vocês? (o conflito central)", "De onde vem a química? O que atrai fisicamente um no outro?", "Quem dá o primeiro passo, e por quê?", "Qual foi o primeiro toque que marcou?", "O primeiro beijo: onde, como e quem começou?", "O que cada um esconde do outro?", "Qual é a maior briga de vocês, e o motivo de verdade por trás dela?", "Como vocês fazem as pazes?", "Vocês têm apelidos ou piadas internas?", "Como cada um demonstra amor? É do jeito que o outro precisa?", "Do que (ou de quem) cada um sente ciúme?", "O que a família e os amigos acham de vocês dois?", "O que o mundo ao redor acha de dois homens juntos ali? Que perigo isso traz?", "Em que momento cada um percebe que está apaixonado?", "O que um sacrificaria pelo outro?", "Qual é o maior medo de perder o outro?", "Como é um dia comum de vocês juntos?", "O que cada um ensina ao outro?", "Que objeto simboliza vocês dois?", "Qual é a música do casal?", "Qual cena o leitor está louco para ver entre vocês?", "O que poderia separar vocês para sempre?", "Como termina (ou como você quer que termine)?"]]], "place": [["O lugar pelos sentidos", ["O que se vê primeiro ao chegar?", "Quais são as cores e a luz, de dia e de noite?", "Que sons tem o lugar?", "Qual é o cheiro?", "Qual é a temperatura? O que se sente na pele?", "Existe um gosto ligado a esse lugar (comida, bebida, poeira, sal)?", "Quem costuma estar lá?", "O que acontece lá que não acontece em nenhum outro lugar?", "Que detalhe só quem conhece de verdade repara?", "Que lembrança um personagem tem desse lugar?", "Como o lugar muda conforme o clima da cena (tensão, romance, perigo)?", "Qual é o perigo ou o segredo desse lugar?"]]], "rules": [["Como o mundo funciona", ["Em que época e em que lugar a história acontece?", "Quem tem poder, e como conseguiu?", "Como as pessoas ganham dinheiro? Quem é rico e quem é pobre?", "Quais são as regras ou leis mais importantes? Quem as quebra?", "Em que as pessoas acreditam (religião, superstição, ciência)?", "Existe tecnologia ou magia especial? Quais são os limites e o preço?", "Como a sociedade vê dois homens juntos? Isso muda de um lugar ou grupo para outro?", "Que riscos os protagonistas correm só por serem quem são?", "Que gírias e jeitos de falar são típicos desse mundo?", "O que se come, e quais são os costumes do dia a dia?", "Quais são as festas, rituais ou datas importantes?", "Que grupos, classes ou facções existem? Quem está contra quem?", "O que é proibido, e o que acontece com quem faz?", "Quais são os perigos do dia a dia?", "Como as pessoas se divertem?", "Como são o clima e a geografia? Isso afeta a história?", "Existe uma lenda, boato ou história que todo mundo conhece?", "Que instituição pesa na história (prisão, escola, empresa, igreja, exército) e como ela funciona por dentro?", "O que mudou recentemente nesse mundo?", "O que o leitor precisa entender já no capítulo 1, e o que pode descobrir depois?"]]]};
@@ -10301,19 +10667,45 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // .md simples na tela: títulos, citações, listas, parágrafos, negrito e itálico
   function renderMd(md) {
     const box = el('div', { class: 'bible-md' });
-    const inline = (txt) => { const f = document.createDocumentFragment(); parseMd(txt).forEach(x => { const n = x.b ? el('strong', { text: x.t }) : x.i ? el('em', { text: x.t }) : document.createTextNode(x.t); f.append(n); }); return f; };
-    let list = null, para = [];
-    const flush = () => { if (para.length) { const pe = el('p'); pe.append(inline(para.join('\n'))); if (/^_\(.*\)_$/.test(para.join(' ').trim())) pe.className = 'empty-recap'; box.append(pe); para = []; } list = null; };
+    // [PROPOSTA] e [EM ABERTO] viram etiquetas coloridas
+    const tagText = (t, f) => t.split(/(\[(?:PROPOSTA|EM ABERTO)\])/).forEach(x => { if (!x) return;
+      if (x === '[PROPOSTA]') f.append(el('span', { class: 'md-tag proposta', text: 'PROPOSTA' }));
+      else if (x === '[EM ABERTO]') f.append(el('span', { class: 'md-tag aberto', text: 'EM ABERTO' }));
+      else f.append(document.createTextNode(x)); });
+    const inline = (txt) => { const f = document.createDocumentFragment(); parseMd(txt).forEach(x => { if (x.b || x.i) { const n = el(x.b ? 'strong' : 'em'); tagText(x.t, n); f.append(n); } else tagText(x.t, f); }); return f; };
+    let list = null, para = [], rows = [];
+    const flushTable = () => {
+      if (!rows.length) return;
+      const cells = (l) => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      const data = rows.filter(l => !/^\s*\|?\s*:?-{2,}/.test(l.replace(/\|/g, '|')) || /[^\s|:-]/.test(l));
+      const sepAt = rows.findIndex(l => /^[\s|:-]+$/.test(l) && /-/.test(l));
+      const head = sepAt === 1 ? cells(rows[0]) : null, body = (sepAt === 1 ? rows.slice(2) : data).filter(l => !(/^[\s|:-]+$/.test(l) && /-/.test(l)));
+      const t = el('table');
+      if (head) { const tr = el('tr'); head.forEach(c => { const th = el('th'); th.append(inline(c)); tr.append(th); }); t.append(el('thead', {}, tr)); }
+      const tb = el('tbody'); body.forEach(l => { const tr = el('tr'); cells(l).forEach(c => { const td = el('td'); td.append(inline(c)); tr.append(td); }); tb.append(tr); }); t.append(tb);
+      box.append(el('div', { class: 'md-table' }, t)); rows = [];
+    };
+    const flush = () => { flushTable(); if (para.length) { const pe = el('p'); pe.append(inline(para.join('\n'))); if (/^_\(.*\)_$/.test(para.join(' ').trim())) pe.className = 'empty-recap'; box.append(pe); para = []; } list = null; };
     md.split('\n').forEach(line => {
+      if (/^\s*\|.*\|\s*$/.test(line)) { if (para.length || list) { const r = rows; rows = []; flush(); rows = r; } rows.push(line); return; }
+      if (rows.length) flushTable();
       const h = /^(#{1,4})\s+(.*)$/.exec(line);
       if (h) { flush(); const e = el('h' + h[1].length); e.append(inline(h[2])); box.append(e); return; }
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { flush(); box.append(el('hr')); return; }
       if (/^>\s?/.test(line)) { flush(); const q = el('blockquote'); q.append(inline(line.replace(/^>\s?/, ''))); box.append(q); return; }
-      const li = /^\s*[-*•]\s+(.*)$/.exec(line);
-      if (li) { if (para.length) { const keep = list; flush(); list = keep; } if (!list) { list = el('ul'); box.append(list); } const e = el('li'); e.append(inline(li[1])); list.append(e); return; }
+      const li = /^\s*[-*•]\s+(.*)$/.exec(line), oli = /^\s*\d+[.)]\s+(.*)$/.exec(line);
+      if (li || oli) {
+        const tag = oli ? 'OL' : 'UL';
+        if (para.length) { const keep = list; flush(); list = keep; }
+        if (!list || list.tagName !== tag) { list = el(tag.toLowerCase()); box.append(list); }
+        const e = el('li'); e.append(inline((li || oli)[1])); list.append(e); return;
+      }
       if (!line.trim()) { flush(); return; }
       list = null; para.push(line);
     });
     flush();
+    // citações seguidas viram um bloco só
+    box.querySelectorAll('blockquote + blockquote').forEach(q => { const prev = q.previousElementSibling; prev.append(el('br'), ...q.childNodes); q.remove(); });
     return box;
   }
   function mdSections(md) {

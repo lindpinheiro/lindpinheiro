@@ -810,6 +810,24 @@
   .ws-tool button { min-height: 34px; padding: 4px 9px; font-size: .85rem; }
   .ws-tool .sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
   .ws-tool .grow { flex: 1; }
+  .ws-head { display: flex; align-items: center; gap: 18px; }
+  .ws-head > .ws-headtxt { flex: 1; min-width: 0; }
+  .ws-avatar { position: relative; flex: none; width: 108px; height: 108px; border-radius: 50%; padding: 0; overflow: hidden; border: 2px solid var(--border); background: var(--surface-2); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+  .ws-avatar:hover { border-color: var(--accent); }
+  .ws-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ws-avatar .ph { display: grid; justify-items: center; gap: 4px; font-size: .72rem; font-weight: 600; line-height: 1.2; padding: 8px; text-align: center; }
+  .ws-avatar .ph .icon { width: 24px; height: 24px; }
+  .ws-av-wrap { position: relative; flex: none; }
+  .ws-av-wrap .rm { position: absolute; right: 0; bottom: 4px; min-height: 30px; width: 30px; padding: 0; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); }
+  @media (max-width: 560px) { .ws-avatar { width: 84px; height: 84px; } .ws-head { gap: 12px; } }
+  .ws-ph .use { position: absolute; left: 6px; bottom: 6px; min-height: 28px; padding: 2px 9px; font-size: .72rem; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; border: 0; }
+  .ws-i img.av { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; }
+  .ws-rich { position: relative; min-height: 60vh; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); font-size: 1.08rem; line-height: 1.75; outline: none; }
+  .ws-rich:focus { border-color: var(--accent); }
+  .ws-rich.empty::before { content: attr(data-ph); position: absolute; left: 18px; right: 18px; top: 16px; color: var(--muted); pointer-events: none; }
+  .ws-rich h1:first-child, .ws-rich h2:first-child, .ws-rich h3:first-child { margin-top: 0; }
+  .ws-rich td, .ws-rich th { min-width: 60px; }
+  .ws-tool select { width: auto; min-height: 34px; padding: 4px 8px; font-size: .85rem; }
   .ws-text { width: 100%; min-height: 60vh; resize: none; overflow: hidden; font-size: 1.08rem; line-height: 1.75; padding: 14px 16px; border-radius: 12px; }
   .ws-view { font-size: 1.08rem; line-height: 1.75; min-height: 30vh; }
   .ws-view .bible-md { font-size: 1.08rem; line-height: 1.75; }
@@ -1487,6 +1505,7 @@
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></symbol>
 <symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></symbol>
 <symbol id="i-heading" viewBox="0 0 24 24"><path d="M6 12h12" /><path d="M6 20V4" /><path d="M18 20V4" /></symbol>
 <symbol id="i-list-ordered" viewBox="0 0 24 24"><path d="M10 12h11" /><path d="M10 18h11" /><path d="M10 6h11" /><path d="M4 10h2" /><path d="M4 6h1v4" /><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" /></symbol>
@@ -6197,14 +6216,14 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const refs = refsCache[p.id] || [];
     const own = (e.imgs || []).map(id => refs.find(r => r.id === id)).filter(Boolean);
     const extra = (grp.g === 'personagens' || grp.g === 'lugares') && (e.title || '').trim()
-      ? refs.filter(r => r.kind === 'image' && !own.includes(r) && r.id !== ws.p.coverRefId && r.subject && normTitle(r.subject) === normTitle(e.title)) : [];
+      ? refs.filter(r => r.kind === 'image' && !own.includes(r) && r.id !== ws.p.coverRefId && r.id !== e.avatar && r.subject && normTitle(r.subject) === normTitle(e.title)) : [];
     return [...own, ...extra];
   }
   async function openWorldWs(p, g, id) {
     if (!refsCache[p.id]) { try { await loadRefs(p.id); } catch {} }
     const w = worldOf(p);
     wsGroups(p).forEach(x => x.list.forEach(e => { if (!e.id) e.id = uid(); }));
-    ws = { p, g: g || 'overview', id: id || null, mode: local.get('fanfic.wsMode', 'escrever'), q: '', ch: { open: false, id: null } };
+    ws = { p, g: g || 'overview', id: id || null, mode: local.get('fanfic.wsMode', 'rich'), q: '', ch: { open: false, id: null } };
     if (ws.g === 'overview') wsOverview(p);
     const d = $('worldWs'); d.classList.remove('side-open');
     renderWs(); d.open || d.showModal();
@@ -6212,7 +6231,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   }
   let wsSaveT = 0;
   const wsSave = (now) => { clearTimeout(wsSaveT); if (!ws) return; const p = ws.p; if (now) saveProject(p, true); else wsSaveT = setTimeout(() => saveProject(p), 600); };
-  function closeWs() { if (!ws) return; clearTimeout(wsSaveT); saveProject(ws.p, true); const p = ws.p; ws = null; if ($('worldWs').open) $('worldWs').close(); if (currentId === p.id && view.tab === 'mundo') renderWorld(); }
+  function closeWs() { if (!ws) return; if (ws.flush) ws.flush(); clearTimeout(wsSaveT); saveProject(ws.p, true); const p = ws.p; ws = null; if ($('worldWs').open) $('worldWs').close(); if (currentId === p.id && view.tab === 'mundo') renderWorld(); }
   $('worldWs').addEventListener('close', () => { if (ws) closeWs(); });
   function renderWs() {
     const d = $('worldWs'), p = ws.p;
@@ -6225,7 +6244,9 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       el('div', { class: 'ws-body' + (ws.ch.open ? ' with-ch' : '') }, el('nav', { class: 'ws-side', 'aria-label': 'Páginas do mundo' }), el('main', { class: 'ws-main' }), ws.ch.open ? el('aside', { class: 'ws-ch', 'aria-label': 'Capítulos' }) : ''));
     renderWsSide(); renderWsMain(); if (ws.ch.open) renderWsCh();
   }
+  document.addEventListener('selectionchange', () => { if (ws && ws.paintSel) ws.paintSel(); });
   function wsSelect(g, id) {
+    if (ws.flush) ws.flush();
     ws.g = g; ws.id = id; $('worldWs').classList.remove('side-open');
     renderWsSide(); renderWsMain(); const m = $('worldWs').querySelector('.ws-main'); if (m) m.scrollTop = 0;
   }
@@ -6236,7 +6257,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const search = el('input', { type: 'search', placeholder: 'Procurar no mundo', 'aria-label': 'Procurar no mundo', value: ws.q });
     search.addEventListener('input', () => { ws.q = search.value; renderWsSide(); const s2 = $('worldWs').querySelector('.ws-side input[type=search]'); s2.focus(); s2.setSelectionRange(s2.value.length, s2.value.length); });
     const item = (g, e, top) => el('button', { type: 'button', class: 'ws-i' + (top ? ' top' : ''), 'data-id': e.id, 'aria-current': String(ws.g === g && (g === 'overview' || ws.id === e.id)), onclick: () => wsSelect(g, e.id) },
-      top ? svgIcon('book-open') : el('span', { class: 'ws-dot ' + (e.status || '') }), el('span', { class: 't', text: (e.title || '').trim() || 'Sem título' }));
+      top ? svgIcon('book-open') : el('span', { class: 'ws-dot ' + (e.status || '') }), g === 'personagens' && charPortrait(p, e) ? el('img', { class: 'av', src: charPortrait(p, e), alt: '' }) : '', el('span', { class: 't', text: (e.title || '').trim() || 'Sem título' }));
     const ov = wsOverview(p);
     const parts = [search, match(ov) ? item('overview', ov, true) : ''];
     wsGroups(p).forEach(grp => {
@@ -6315,37 +6336,118 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
             e.imgs = e.imgs.filter(x => x !== r.id); await db.del('refs', r.id); tombstone('refs', r.id); refsCache[p.id] = (refsCache[p.id] || []).filter(x => x !== r);
           } else { toast('Esta foto está em Referências (com o nome deste item). Para tirar, mude o nome ou apague por lá.'); return; }
           wsSave(true); renderWsMain(); } }),
-        !own ? el('span', { class: 'cap', text: 'das Referências' }) : '');
+        !own ? el('span', { class: 'cap', text: 'das Referências' }) : '',
+        grp.g === 'personagens' && e.avatar !== r.id ? el('button', { type: 'button', class: 'use', text: 'Usar como perfil', onclick: () => { e.avatar = r.id; e.edited = true; wsSave(true); renderWsSide(); renderWsMain(); toast('Foto de perfil trocada ✓'); } }) : '');
     })) : '';
-    // ferramentas de texto
-    const ta = el('textarea', { class: 'ws-text', 'aria-label': 'Texto', placeholder: isOv ? 'A visão geral do seu mundo: premissa, gênero, tom, como tudo funciona, o que está decidido e o que falta decidir. Pode ser longo, com títulos, listas, tabelas e citações.' : 'Escreva tudo sobre este item. Pode ser longo.' });
-    ta.value = e.text || '';
-    const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 4, window.innerHeight * .6) + 'px'; };
+    // foto de perfil (personagens): aparece aqui, na lateral, no mapa e no link de leitura
+    let avatar = '';
+    if (grp.g === 'personagens') {
+      const src = charPortrait(p, e), af = el('input', { type: 'file', accept: 'image/*', hidden: true });
+      af.addEventListener('change', async () => { const f = af.files[0]; af.value = ''; if (!f) return;
+        try {
+          const data = await shrinkImage(f, 900);
+          const r = { id: uid(), projectId: p.id, kind: 'image', name: f.name, type: 'img', text: '', data, chars: 0, imgKind: 'personagem', subject: (e.title || '').trim(), note: 'Foto de perfil', enabled: true, addedAt: Date.now(), updatedAt: Date.now() };
+          await db.put('refs', r); (refsCache[p.id] = refsCache[p.id] || []).push(r); markDirty('refs');
+          e.avatar = r.id; e.edited = true; wsSave(true); if (ws) { renderWsSide(); renderWsMain(); } toast('Foto de perfil adicionada ✓');
+        } catch (err) { toast(`Não consegui usar essa imagem: ${err.message}.`); } });
+      avatar = el('div', { class: 'ws-av-wrap' }, af,
+        el('button', { type: 'button', class: 'ws-avatar', title: src ? 'Trocar a foto de perfil' : 'Adicionar foto de perfil', 'aria-label': src ? 'Trocar a foto de perfil' : 'Adicionar foto de perfil', onclick: () => af.click() },
+          src ? el('img', { src, alt: '' }) : el('span', { class: 'ph' }, svgIcon('camera'), 'Foto de perfil')),
+        e.avatar ? el('button', { type: 'button', class: 'rm', icon: 'x', 'aria-label': 'Tirar a foto de perfil', title: 'Tirar a foto de perfil', onclick: async () => {
+          if (!confirm('Tirar a foto de perfil?')) return;
+          const r = (refsCache[p.id] || []).find(x => x.id === e.avatar); e.avatar = '';
+          if (r && r.note === 'Foto de perfil' && !(e.imgs || []).includes(r.id)) { await db.del('refs', r.id); tombstone('refs', r.id); refsCache[p.id] = refsCache[p.id].filter(x => x !== r); }
+          wsSave(true); renderWsSide(); renderWsMain(); } }) : '');
+    }
+    // editor: "Formatado" mostra negrito, títulos, listas e tabelas enquanto escreve; "Markdown" mostra o texto puro
+    if (ws.mode !== 'md') ws.mode = 'rich';
+    const ph = isOv ? 'A visão geral do seu mundo: premissa, gênero, tom, como tudo funciona, o que está decidido e o que falta decidir. Pode ser longo, com títulos, listas, tabelas e citações.' : 'Escreva tudo sobre este item. Pode ser longo.';
     const words = el('span', { class: 'muted', style: 'font-size:.85rem' });
-    const paintWords = () => { words.textContent = `${fmtNum(countWords(ta.value))} palavras`; };
-    ta.addEventListener('input', () => { e.text = ta.value; e.edited = true; wsSave(); fit(); paintWords(); });
-    const changed = () => { ta.dispatchEvent(new Event('input')); ta.focus(); };
-    const wrap = (a, b, ph) => { const s0 = ta.selectionStart, s1 = ta.selectionEnd, mid = ta.value.slice(s0, s1) || ph; ta.setRangeText(a + mid + b, s0, s1, 'end'); ta.setSelectionRange(s0 + a.length, s0 + a.length + mid.length); changed(); };
-    const lines = (fn) => { const v = ta.value, s0 = ta.selectionStart, s1 = ta.selectionEnd, ls = v.lastIndexOf('\n', s0 - 1) + 1; let le = v.indexOf('\n', s1); if (le < 0) le = v.length;
-      const out = v.slice(ls, le).split('\n').map(fn).join('\n'); ta.setRangeText(out, ls, le, 'select'); changed(); };
-    const block = (txt) => { const v = ta.value, at = ta.selectionEnd, before = v.slice(0, at), pre = !before || /\n\n$/.test(before) ? '' : /\n$/.test(before) ? '\n' : '\n\n';
-      ta.setRangeText(pre + txt + '\n\n', at, at, 'end'); changed(); };
-    const tog = (pre) => (l) => l.startsWith(pre) ? l.slice(pre.length) : pre + l.replace(/^(#{1,4}\s+|>\s?|[-*•]\s+|\d+[.)]\s+)/, '');
+    const paintWords = () => { words.textContent = `${fmtNum(countWords(mdPlain(e.text || '')))} palavras`; };
     const tb = (icon, label, fn) => el('button', { type: 'button', icon, title: label, 'aria-label': label, onmousedown: (ev) => ev.preventDefault(), onclick: fn });
-    const editing = ws.mode === 'escrever';
-    const tool = el('div', { class: 'ws-tool', role: 'toolbar', 'aria-label': 'Formatação' },
-      editing ? [
-        tb('heading', 'Título de seção', () => lines(tog('## '))), el('button', { type: 'button', title: 'Subtítulo', onmousedown: (ev) => ev.preventDefault(), onclick: () => lines(tog('### ')), text: 'H3' }),
-        tb('bold', 'Negrito', () => wrap('**', '**', 'texto')), tb('italic', 'Itálico', () => wrap('*', '*', 'texto')), el('span', { class: 'sep' }),
-        tb('list', 'Lista', () => lines(tog('- '))), tb('list-ordered', 'Lista numerada', () => { let n = 0; lines(l => /^\d+[.)]\s+/.test(l) ? l.replace(/^\d+[.)]\s+/, '') : `${++n}. ${l}`); }),
-        tb('quote', 'Citação', () => lines(tog('> '))), tb('table', 'Tabela', () => block('| Coluna | Coluna |\n| --- | --- |\n|  |  |\n|  |  |')), tb('minus', 'Separador', () => block('---')),
+    const modeSeg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Modo do editor' }, [['rich', 'type', 'Formatado'], ['md', 'file-text', 'Markdown']].map(([k, ic, t]) =>
+      el('button', { type: 'button', icon: ic, text: t, title: k === 'md' ? 'O texto puro, com ** e #' : 'Vê a formatação enquanto escreve', 'aria-pressed': String(ws.mode === k), onclick: () => { if (ws.flush) ws.flush(); ws.mode = k; local.set('fanfic.wsMode', k); renderWsMain(); } })));
+    let bodyEl, toolEl, fit = () => {};
+    ws.flush = null;
+    if (ws.mode === 'rich') {
+      const ed = el('div', { class: 'bible-md ws-rich', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Texto', 'data-ph': ph, spellcheck: 'true' });
+      const lockTags = (root) => root.querySelectorAll('.md-tag').forEach(t => t.setAttribute('contenteditable', 'false'));
+      const r0 = renderMd(e.text || ''); lockTags(r0); ed.append(...r0.childNodes);
+      if (!ed.childNodes.length) ed.append(el('p', {}, el('br')));
+      const isEmpty = () => !ed.textContent.trim() && !ed.querySelector('img, table, hr, .md-tag');
+      ed.classList.toggle('empty', isEmpty());
+      let t0 = 0;
+      const flush = () => { clearTimeout(t0); const md = mdFromHtml(ed); if (md !== (e.text || '')) { e.text = md; e.edited = true; wsSave(); } paintWords(); };
+      ws.flush = flush;
+      const sync = () => { ed.classList.toggle('empty', isEmpty()); clearTimeout(t0); t0 = setTimeout(flush, 300); };
+      ed.addEventListener('input', sync);
+      ed.addEventListener('blur', flush);
+      ed.addEventListener('focus', () => { try { document.execCommand('styleWithCSS', false, false); document.execCommand('defaultParagraphSeparator', false, 'p'); } catch {} });
+      // colar: texto com cara de markdown vira formatado; o resto entra como texto simples
+      ed.addEventListener('paste', (ev) => {
+        const t = ev.clipboardData && ev.clipboardData.getData('text/plain'); if (t == null) return; ev.preventDefault();
+        if (/^(#{1,4}\s|>\s?|[-*•]\s|\d+[.)]\s|\|.*\|\s*$)|\*\*[^*\n]+\*\*/m.test(t)) { const r = renderMd(t); lockTags(r); document.execCommand('insertHTML', false, r.innerHTML); }
+        else document.execCommand('insertText', false, t);
+        sync(); });
+      const cmd = (c, v) => { ed.focus(); document.execCommand(c, false, v == null ? null : v); sync(); paintSel(); };
+      const blockOf = () => { const sel = getSelection(); let n = sel && sel.rangeCount ? sel.anchorNode : null; while (n && n !== ed) { if (n.nodeType === 1 && /^(H[1-4]|P|BLOCKQUOTE|LI|TD|TH|DIV|PRE)$/.test(n.tagName)) return n; n = n.parentNode; } return null; };
+      const inTag = (tag) => { const sel = getSelection(); let n = sel && sel.rangeCount ? sel.anchorNode : null; while (n && n !== ed) { if (n.nodeType === 1 && n.tagName === tag) return n; n = n.parentNode; } return null; };
+      const size = el('select', { 'aria-label': 'Tamanho do texto', title: 'Tamanho do texto' }, [['p', 'Texto normal'], ['h2', 'Título'], ['h3', 'Subtítulo'], ['h4', 'Tópico']].map(([v, t]) => el('option', { value: v, text: t })));
+      size.addEventListener('change', () => cmd('formatBlock', size.value));
+      const paintSel = () => { if (!ws || document.activeElement !== ed) return; const b = blockOf(); const tg = b ? b.tagName.toLowerCase() : 'p'; size.value = /^h[2-4]$/.test(tg) ? tg : 'p'; };
+      ws.paintSel = paintSel;
+      const table = () => {
+        const cell = inTag('TD') || inTag('TH');
+        if (cell) { const row = cell.parentNode, nr = row.cloneNode(true); [...nr.cells].forEach(c => { const td = el('td'); td.append(el('br')); c.replaceWith(td); });
+          const tbody = row.closest('table').tBodies[0] || row.parentNode; if (row.parentNode.tagName === 'THEAD') tbody.prepend(nr); else row.after(nr); sync(); return; }
+        cmd('insertHTML', '<div class="md-table"><table><thead><tr><th>Coluna</th><th>Coluna</th></tr></thead><tbody><tr><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td></tr></tbody></table></div><p><br></p>');
+        // o cursor vai para o primeiro título da tabela nova, já selecionado para trocar
+        const s0 = getSelection(); let n = s0.rangeCount ? s0.anchorNode : null; while (n && n.parentNode !== ed) n = n.parentNode;
+        const box = n && n.previousElementSibling, th = box && box.querySelector('th');
+        if (th) { const r = document.createRange(); r.selectNodeContents(th); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+      };
+      // etiqueta [PROPOSTA]/[EM ABERTO]: entra como um bloco só, que não se edita por dentro
+      const tag = (k, t) => {
+        ed.focus(); const sel = getSelection(); if (!sel.rangeCount || !ed.contains(sel.anchorNode)) return;
+        const r = sel.getRangeAt(0); r.deleteContents();
+        const sp = el('span', { class: 'md-tag ' + k, contenteditable: 'false', text: t }), sp2 = document.createTextNode('\u00a0');
+        r.insertNode(sp2); r.insertNode(sp); r.setStartAfter(sp2); r.collapse(true); sel.removeAllRanges(); sel.addRange(r); sync();
+      };
+      toolEl = el('div', { class: 'ws-tool', role: 'toolbar', 'aria-label': 'Formatação' },
+        size, tb('bold', 'Negrito (Ctrl+B)', () => cmd('bold')), tb('italic', 'Itálico (Ctrl+I)', () => cmd('italic')), el('span', { class: 'sep' }),
+        tb('list', 'Lista', () => cmd('insertUnorderedList')), tb('list-ordered', 'Lista numerada', () => cmd('insertOrderedList')),
+        tb('quote', 'Citação', () => cmd('formatBlock', inTag('BLOCKQUOTE') ? 'p' : 'blockquote')),
+        tb('table', 'Tabela (com o cursor numa tabela: nova linha)', table), tb('minus', 'Separador', () => cmd('insertHTML', '<hr><p><br></p>')),
         el('span', { class: 'sep' }),
-        el('button', { type: 'button', title: 'Marcar como proposta', onmousedown: (ev) => ev.preventDefault(), onclick: () => wrap('[PROPOSTA] ', '', ''), text: 'Proposta' }),
-        el('button', { type: 'button', title: 'Marcar como em aberto', onmousedown: (ev) => ev.preventDefault(), onclick: () => wrap('[EM ABERTO] ', '', ''), text: 'Em aberto' })] : '',
-      el('span', { class: 'grow' }),
-      el('div', { class: 'seg', role: 'group', 'aria-label': 'Modo' }, [['escrever', 'pen-line', 'Escrever'], ['ver', 'eye', 'Ver']].map(([k, ic, t]) =>
-        el('button', { type: 'button', icon: ic, text: t, 'aria-pressed': String(ws.mode === k), onclick: () => { ws.mode = k; local.set('fanfic.wsMode', k); renderWsMain(); } }))));
-    const bodyEl = editing ? ta : el('div', { class: 'ws-view' }, (e.text || '').trim() ? renderMd(e.text) : el('p', { class: 'muted', text: 'Ainda não há texto. Toque em Escrever.' }));
+        el('button', { type: 'button', title: 'Marcar como proposta', onmousedown: (ev) => ev.preventDefault(), onclick: () => tag('proposta', 'PROPOSTA'), text: 'Proposta' }),
+        el('button', { type: 'button', title: 'Marcar como em aberto', onmousedown: (ev) => ev.preventDefault(), onclick: () => tag('aberto', 'EM ABERTO'), text: 'Em aberto' }),
+        el('span', { class: 'grow' }), modeSeg);
+      bodyEl = ed;
+    } else {
+      // ferramentas de texto (markdown)
+      const ta = el('textarea', { class: 'ws-text', 'aria-label': 'Texto', placeholder: isOv ? 'A visão geral do seu mundo: premissa, gênero, tom, como tudo funciona, o que está decidido e o que falta decidir. Pode ser longo, com títulos, listas, tabelas e citações.' : 'Escreva tudo sobre este item. Pode ser longo.' });
+      ta.value = e.text || '';
+      fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 4, window.innerHeight * .6) + 'px'; };
+      ta.addEventListener('input', () => { e.text = ta.value; e.edited = true; wsSave(); fit(); paintWords(); });
+      const changed = () => { ta.dispatchEvent(new Event('input')); ta.focus(); };
+      const wrap = (a, b, ph) => { const s0 = ta.selectionStart, s1 = ta.selectionEnd, mid = ta.value.slice(s0, s1) || ph; ta.setRangeText(a + mid + b, s0, s1, 'end'); ta.setSelectionRange(s0 + a.length, s0 + a.length + mid.length); changed(); };
+      const lines = (fn) => { const v = ta.value, s0 = ta.selectionStart, s1 = ta.selectionEnd, ls = v.lastIndexOf('\n', s0 - 1) + 1; let le = v.indexOf('\n', s1); if (le < 0) le = v.length;
+        const out = v.slice(ls, le).split('\n').map(fn).join('\n'); ta.setRangeText(out, ls, le, 'select'); changed(); };
+      const block = (txt) => { const v = ta.value, at = ta.selectionEnd, before = v.slice(0, at), pre = !before || /\n\n$/.test(before) ? '' : /\n$/.test(before) ? '\n' : '\n\n';
+        ta.setRangeText(pre + txt + '\n\n', at, at, 'end'); changed(); };
+      const tog = (pre) => (l) => l.startsWith(pre) ? l.slice(pre.length) : pre + l.replace(/^(#{1,4}\s+|>\s?|[-*•]\s+|\d+[.)]\s+)/, '');
+      const tool = el('div', { class: 'ws-tool', role: 'toolbar', 'aria-label': 'Formatação' },
+        [
+          tb('heading', 'Título de seção', () => lines(tog('## '))), el('button', { type: 'button', title: 'Subtítulo', onmousedown: (ev) => ev.preventDefault(), onclick: () => lines(tog('### ')), text: 'H3' }),
+          tb('bold', 'Negrito', () => wrap('**', '**', 'texto')), tb('italic', 'Itálico', () => wrap('*', '*', 'texto')), el('span', { class: 'sep' }),
+          tb('list', 'Lista', () => lines(tog('- '))), tb('list-ordered', 'Lista numerada', () => { let n = 0; lines(l => /^\d+[.)]\s+/.test(l) ? l.replace(/^\d+[.)]\s+/, '') : `${++n}. ${l}`); }),
+          tb('quote', 'Citação', () => lines(tog('> '))), tb('table', 'Tabela', () => block('| Coluna | Coluna |\n| --- | --- |\n|  |  |\n|  |  |')), tb('minus', 'Separador', () => block('---')),
+          el('span', { class: 'sep' }),
+          el('button', { type: 'button', title: 'Marcar como proposta', onmousedown: (ev) => ev.preventDefault(), onclick: () => wrap('[PROPOSTA] ', '', ''), text: 'Proposta' }),
+          el('button', { type: 'button', title: 'Marcar como em aberto', onmousedown: (ev) => ev.preventDefault(), onclick: () => wrap('[EM ABERTO] ', '', ''), text: 'Em aberto' })],
+        el('span', { class: 'grow' }), modeSeg);
+      bodyEl = ta; toolEl = tool;
+    }
     // trazer o texto de um arquivo das Referências (por exemplo, a sua bíblia em PDF)
     const txtRefs = (refsCache[p.id] || []).filter(r => r.kind !== 'image' && (r.text || '').trim());
     const importBox = isOv && !(e.text || '').trim() && txtRefs.length ? el('div', { class: 'card', style: 'margin:0 0 12px' },
@@ -6363,10 +6465,10 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
         if (!confirm(`Excluir "${(e.title || '').trim() || 'este item'}"?`)) return;
         const list = grp.list, i = list.indexOf(e); list.splice(i, 1); wsSave(true); wsSelect('overview', null);
         toast('Item excluído.', { action: 'Desfazer', onAction: () => { list.splice(i, 0, e); saveProject(p, true); if (ws) wsSelect(grp.g, e.id); } }); } }) : '');
-    doc.append(el('div', { class: 'ws-crumb' }, svgIcon(grp.icon || 'book-open'), el('span', { text: isOv ? 'Visão geral do mundo' : grp.label })), title, status, file, gal, importBox, tool, bodyEl, foot, techRow,
+    doc.append(el('div', { class: 'ws-head' }, avatar, el('div', { class: 'ws-headtxt' }, el('div', { class: 'ws-crumb' }, svgIcon(grp.icon || 'book-open'), el('span', { text: isOv ? 'Visão geral do mundo' : grp.label })), title, status)), file, gal, importBox, toolEl, bodyEl, foot, techRow,
       el('div', { class: 'ws-sec', id: 'wsMentions' }));
     main.replaceChildren(doc);
-    if (editing) { requestAnimationFrame(fit); paintWords(); } else paintWords();
+    requestAnimationFrame(fit); paintWords();
     renderWsMentions();
   }
   // onde o item aparece nos capítulos
@@ -9992,6 +10094,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     return n;
   }
   const charPortrait = (p, e) => {
+    if (e.avatar) { const a = (refsCache[p.id] || []).find(r => r.id === e.avatar); if (a) return a.data; }
     const n = normTitle(e.title).split(' ')[0];
     const r = (refsCache[p.id] || []).find(r => r.kind === 'image' && (r.imgKind || 'personagem') === 'personagem' && r.subject && (normTitle(r.subject) === normTitle(e.title) || normTitle(r.subject).split(' ')[0] === n));
     return r ? r.data : '';
@@ -10665,6 +10768,46 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     return L.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
   }
   // .md simples na tela: títulos, citações, listas, parágrafos, negrito e itálico
+  // o editor formatado guarda tudo como markdown (o mesmo texto de sempre)
+  function mdFromHtml(root) {
+    const BLOCK = /^(P|DIV|H[1-6]|UL|OL|LI|BLOCKQUOTE|TABLE|HR|PRE)$/;
+    const inl = (nodes) => { let out = ''; nodes.forEach(c => {
+      if (c.nodeType === 3) { out += c.nodeValue.replace(/ /g, ' '); return; }
+      if (c.nodeType !== 1) return;
+      const t = c.tagName;
+      if (t === 'BR') { out += '\n'; return; }
+      if (c.classList.contains('md-tag')) { out += c.classList.contains('aberto') ? '[EM ABERTO]' : '[PROPOSTA]'; return; }
+      const inner = inl([...c.childNodes]);
+      const fw = (c.style && c.style.fontWeight) || '', bold = t === 'B' || t === 'STRONG' || fw === 'bold' || +fw >= 600;
+      const ital = t === 'I' || t === 'EM' || (c.style && c.style.fontStyle === 'italic');
+      if ((bold || ital) && inner.trim() && !/\n/.test(inner.trim())) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(inner), mk = bold ? '**' : '*'; out += m[1] + mk + m[2].replace(/\*\*/g, '') + mk + m[3]; return; }
+      if (BLOCK.test(t)) { out += (out && !out.endsWith('\n') ? '\n' : '') + inner; return; }
+      out += inner; });
+      return out; };
+    const blocks = [];
+    const para = (txt) => { const t = txt.replace(/[ \t]+\n/g, '\n').replace(/^\n+|\s+$/g, ''); if (t.trim()) blocks.push(t); };
+    const walk = (n) => { let run = [];
+      const flush = () => { if (run.length) para(inl(run)); run = []; };
+      [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3 || (c.nodeType === 1 && !BLOCK.test(c.tagName))) { run.push(c); return; }
+        if (c.nodeType !== 1) return;
+        flush();
+        const t = c.tagName;
+        if (/^H[1-6]$/.test(t)) { const tx = inl([...c.childNodes]).replace(/\s*\n\s*/g, ' ').replace(/^\*\*(.*)\*\*$/, '$1').trim(); if (tx) blocks.push('#'.repeat(Math.min(4, +t[1])) + ' ' + tx); return; }
+        if (t === 'UL' || t === 'OL') { let i = 0; const items = [...c.children].filter(li => li.tagName === 'LI').map(li => inl([...li.childNodes]).replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean).map(tx => (t === 'OL' ? `${++i}. ` : '- ') + tx);
+          if (items.length) blocks.push(items.join('\n')); return; }
+        if (t === 'BLOCKQUOTE') { const tx = inl([...c.childNodes]).replace(/^\n+|\s+$/g, ''); if (tx.trim()) blocks.push(tx.split('\n').map(l => '> ' + l).join('\n')); return; }
+        if (t === 'HR') { blocks.push('---'); return; }
+        const tb = t === 'TABLE' ? c : (t === 'DIV' && c.querySelector(':scope > table')) || null;
+        if (tb) { const rows = [...tb.rows].map(r => '| ' + [...r.cells].map(td => inl([...td.childNodes]).replace(/\s*\n\s*/g, ' ').replace(/\|/g, '/').trim()).join(' | ') + ' |');
+          if (rows.length) { rows.splice(1, 0, '| ' + Array(tb.rows[0].cells.length).fill('---').join(' | ') + ' |'); blocks.push(rows.join('\n')); } return; }
+        if ((t === 'DIV' || t === 'LI' || t === 'P') && [...c.children].some(x => BLOCK.test(x.tagName))) { walk(c); return; }
+        para(inl([...c.childNodes]));
+      });
+      flush(); };
+    walk(root);
+    return blocks.join('\n\n');
+  }
   function renderMd(md) {
     const box = el('div', { class: 'bible-md' });
     // [PROPOSTA] e [EM ABERTO] viram etiquetas coloridas

@@ -144,6 +144,7 @@
   }
   main { padding: 18px 16px 200px; min-width: 0; }
   .wrap { max-width: 860px; margin: 0 auto; }
+  body:not(.focus) .wrap { max-width: 1080px; }
   #backdrop { display: none; }
 
   @media (max-width: 900px) {
@@ -207,6 +208,23 @@
   .proj-filters { margin: 0 0 12px; }
   .proj-filters .chip { min-height: 34px; padding: 4px 12px; }
   .proj-heading { font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; font-weight: 700; margin: 0 0 14px; line-height: 1.25; }
+  .proj-top { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+  .proj-top .proj-heading { margin: 0; flex: 1; min-width: 0; }
+  .proj-top .proj-heading[hidden] + .world-btn { margin-inline-start: auto; }
+  .world-btn { flex: none; font-weight: 700; border-color: var(--accent); color: var(--accent); background: var(--accent-soft); min-height: 44px; padding: 8px 18px; font-size: 1.02rem; }
+  .world-btn:hover { background: var(--accent); color: #fff; }
+  .world-btn[hidden] { display: none; }
+  .new-story { max-width: 560px; margin: 8vh auto 0; text-align: center; padding: 30px clamp(18px, 5vw, 40px); }
+  .new-story h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; margin: 0 0 6px; justify-content: center; }
+  .new-story .lead { margin: 0 0 18px; }
+  .new-story input[type=text] { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; text-align: center; padding: 12px 14px; }
+  .new-story .row { justify-content: center; margin-top: 16px; }
+  .new-story .row .primary { min-height: 48px; padding: 10px 22px; font-size: 1.05rem; }
+  .ws-i .ws-n { margin-inline-start: auto; color: var(--muted); font-weight: 600; font-size: .8rem; }
+  .ws-tools button[aria-current=true] { background: var(--accent-soft); color: var(--accent); }
+  .ws-page { max-width: 1040px; }
+  .ws-page > section { display: block; }
+  .ws-page .ws-open { display: none; }
   #currentTitle { display: none !important; }
   .world-views { display: flex; margin-top: 12px; }
   .world-views button { flex: 1; }
@@ -260,6 +278,8 @@
     .img-body { flex-direction: column; }
     .img-body img { width: 100%; max-height: 260px; }
     .proj-heading { display: none; }
+    .proj-top { margin-bottom: 12px; }
+    .world-btn { width: 100%; }
     .tabs { overflow-x: auto; scrollbar-width: none; }
     .tabs button { flex: none; padding: 8px 10px; }
   }
@@ -494,7 +514,7 @@
   .tag.gen-tag { color: var(--ai); border-color: var(--ai-border); margin: 0 0 0 6px; }
   .ai-cost { font-size: .9rem; background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
   /* página de leitura/edição do capítulo */
-  body.focus aside#projects, body.focus #backdrop, body.focus .tabs, body.focus #projHeading, body.focus #sideBtn, body.focus #menuBtn { display: none !important; }
+  body.focus aside#projects, body.focus #backdrop, body.focus .tabs, body.focus .proj-top, body.focus #sideBtn, body.focus #menuBtn { display: none !important; }
   body.focus .layout { grid-template-columns: 1fr; min-height: 100vh; }
   body.focus .dock { left: 0; }
   body.focus main { padding-top: 0; }
@@ -1615,8 +1635,12 @@
       </div>
 
       <section id="hub" hidden aria-label="Desafios"></section>
-      <h1 class="proj-heading" id="projHeading"></h1>
-      <nav class="tabs" role="tablist" id="tabs">
+      <div class="proj-top">
+        <h1 class="proj-heading" id="projHeading"></h1>
+        <button id="worldBtn" class="world-btn" title="Infos da obra, mundo e referências, em tela cheia"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Mundo</button>
+      </div>
+      <section id="tab-novo" hidden aria-label="Nova história"></section>
+      <nav class="tabs" role="tablist" id="tabs" hidden>
         <button role="tab" data-tab="ideia"><svg class="icon ico" aria-hidden="true"><use href="#i-info"/></svg>Infos da Obra</button>
         <button role="tab" data-tab="capitulos"><svg class="icon ico" aria-hidden="true"><use href="#i-book-open"/></svg>Capítulos <span class="count" id="countCh"></span></button>
         <button role="tab" data-tab="mundo"><svg class="icon ico" aria-hidden="true"><use href="#i-globe"/></svg>Mundo</button>
@@ -2443,7 +2467,8 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const ok = msg.includes('✓');
     const t = el('div', { class: 'toast', role: 'status' }, ok ? svgIcon('circle-check') : null, el('span', { text: msg.replace(/\s*✓\s*/, ok && /✓\s*\S/.test(msg) ? '. ' : '').trim() }));
     if (action) t.append(el('button', { text: action, onclick: () => { t.remove(); onAction(); } }));
-    document.body.append(t);
+    const host = [...document.querySelectorAll('dialog[open]')].filter(d => d.matches(':modal')).pop();
+    (host || document.body).append(t);
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.remove(), action ? Math.max(ms, 7000) : ms);
   }
@@ -2838,7 +2863,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     currentId = id;
     if (!cur()?.draft) local.set('fanfic.current', id);
     const p = cur();
-    view = { tab: p.chapters.length ? 'capitulos' : 'ideia', chapterId: null, mode: 'ler' };
+    view = { tab: 'capitulos', chapterId: null, mode: 'ler' };
     clearAlert(); closeDrawer();
     bibleEdit = null; restoreBibleDraft(p);
     loadForm(); renderProjects(); renderTab();
@@ -2960,8 +2985,31 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     projects = projects.filter(x => !x.draft);
     projects.push(p);
     openProject(p.id);
-    infoEditing = true; renderTab();
-    setTimeout(() => $('f-title').focus(), 30);
+    setTimeout(() => $('newTitle')?.focus(), 30);
+  }
+  // tela de nova história: só pede o título; o resto fica no Mundo
+  function renderNewStory(p) {
+    const sec = $('tab-novo');
+    const inp = el('input', { type: 'text', id: 'newTitle', value: p.title || '', placeholder: 'Título da história', 'aria-label': 'Título da história', autocomplete: 'off' });
+    const go = () => {
+      const t = inp.value.trim();
+      if (!t) { toast('Escreva um título para começar.'); inp.focus(); return; }
+      p.title = t; delete p.draft; p.createdAt = p.updatedAt = Date.now();
+      local.set('fanfic.current', p.id);
+      saveProject(p, true);
+      view = { tab: 'capitulos', chapterId: null, mode: 'ler' };
+      loadForm(); renderProjects(); renderTab(); scrollTo(0, 0);
+      toast('História criada ✓ Comece pelo primeiro capítulo.');
+    };
+    inp.addEventListener('input', () => { p.title = inp.value; });
+    inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } });
+    sec.replaceChildren(el('div', { class: 'card new-story' },
+      el('h2', { icon: 'pen-line', text: 'Nova história' }),
+      el('p', { class: 'lead', text: 'Só o título, por enquanto. A ideia, os personagens e o mundo você coloca depois, no Mundo.' }),
+      inp,
+      el('div', { class: 'row' },
+        projects.some(x => !x.draft) ? el('button', { type: 'button', text: 'Cancelar', onclick: cancelDraft }) : '',
+        el('button', { type: 'button', class: 'primary', iconEnd: 'arrow-right', text: 'Começar os capítulos', onclick: go }))));
   }
   const draftHasContent = (p) => !!(p && p.draft && ((p.title || '').trim() || (p.premise || '').trim() || (p.characters || '').trim() || (p.notes || '').trim() || (p.tone || '').trim()));
   function leaveDraft(next) {
@@ -2990,7 +3038,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     guardEdit(() => {
       const p = cur();
       if (isZen()) setZen(false);
-      if (p) view = { tab: p.draft || !p.chapters.length ? 'ideia' : 'capitulos', chapterId: null, mode: 'ler' };
+      if (p) view = { tab: 'capitulos', chapterId: null, mode: 'ler' };
       closeDrawer(); setFocus(false);
       if (p) renderTab();
       scrollTo({ top: 0, behavior: 'smooth' });
@@ -3541,7 +3589,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     if (!projects.length) { const n = newProject(); n.draft = true; projects.push(n); }
     if (added && cur()?.draft && !draftHasContent(cur())) { projects = projects.filter(x => !x.draft); currentId = null; }
     if (added || touchedCurrent || !cur()) {
-      if (!cur()) { currentId = projects.slice().sort((a, b) => b.updatedAt - a.updatedAt)[0].id; local.set('fanfic.current', currentId); view = { tab: 'ideia', chapterId: null, mode: 'ler' }; }
+      if (!cur()) { currentId = projects.slice().sort((a, b) => b.updatedAt - a.updatedAt)[0].id; local.set('fanfic.current', currentId); view = { tab: 'capitulos', chapterId: null, mode: 'ler' }; }
       if (!jobs.some(j => j.projectId === currentId)) { loadForm(); renderTab(); loadRefs(currentId); }
     }
     renderProjects();
@@ -4012,20 +4060,28 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     renderTab(); scrollTo(0, 0);
   })));
 
+  $('worldBtn').addEventListener('click', () => guardEdit(() => { const p = cur(); if (p && !p.draft) openWorldWs(p); }));
   function renderTab() {
     if (hubOpen) { renderHub(); return; }
     $('hub').hidden = true; $('projHeading').hidden = false;
     const p = cur();
+    // ir para os capítulos (ou trocar de projeto) fecha o caderno do mundo
+    if (ws && (view.tab === 'capitulos' || !p || ws.p !== p)) closeWs(true);
+    $('worldBtn').hidden = !p || !!p.draft || !!p.desafio;
+    $('tab-novo').hidden = !(p && p.draft && !p.desafio);
     if (p && p.desafio) {
       // história de desafio: sem as abas de projeto; a lista é a tela própria, o capítulo abre como sempre
       view.tab = 'capitulos';
       if (!p.chapters.some(c => c.id === view.chapterId)) { renderStoryView(p); return; }
-      $('tabs').hidden = true; $('projHeading').hidden = true;
+      $('tabs').hidden = true; $('projHeading').hidden = true; $('worldBtn').hidden = true;
       ['ideia', 'mundo', 'biblia', 'arquivos'].forEach(t => { $('tab-' + t).hidden = true; });
       $('tab-capitulos').hidden = false; renderChapters(); renderBar(); return;
     }
-    if (p.draft) { view.tab = 'ideia'; infoEditing = true; }
-    $('tabs').hidden = !!p.draft;
+    if (p.draft) {
+      ['ideia', 'capitulos', 'mundo', 'biblia', 'arquivos'].forEach(t => { $('tab-' + t).hidden = true; });
+      $('tabs').hidden = true; $('projHeading').hidden = true; setFocus(false); renderNewStory(p); renderBar(); return;
+    }
+    $('tabs').hidden = true;
     $('deleteProjectBtn').closest('.row').hidden = !!p.draft;
     document.querySelectorAll('#tabs [data-tab]').forEach(b =>
       b.setAttribute('aria-selected', b.dataset.tab === view.tab ? 'true' : 'false'));
@@ -5480,10 +5536,13 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // =====================================================================
   function ensureReady(p, then) {
     if (!p.adults) {
-      view.tab = 'ideia'; infoEditing = true; renderTab(); // a caixa fica no formulário de edição
-      const box = $('f-adults');
-      box.scrollIntoView({ block: 'center' }); box.focus();
-      showAlert({ kind: 'info', msg: 'Antes de escrever, marque a confirmação de que todos os personagens são adultos (18+).' });
+      // a caixa fica no formulário das Infos da obra, dentro do Mundo
+      infoEditing = true;
+      const msg = 'Antes de escrever, marque a confirmação de que todos os personagens são adultos (18+).';
+      const go = () => { const box = $('f-adults'); if (!box) return; box.scrollIntoView({ block: 'center' }); box.focus(); toast(msg, { ms: 6000 }); };
+      document.querySelectorAll('dialog[open]').forEach(d => { if (d.id !== 'worldWs') d.close(); });
+      if (ws && ws.p === p) { wsSelect('infos'); requestAnimationFrame(go); }
+      else openWorldWs(p, 'infos').then(() => requestAnimationFrame(go));
       return false;
     }
     if (!isConfigured()) { openSetup(1, then); return false; }
@@ -6137,6 +6196,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const p = cur(), w = worldOf(p);
     const sec = $('tab-mundo');
     sec.innerHTML = '';
+    if (ws && ws.p === p) requestAnimationFrame(() => { if (ws) renderWsSide(); });
     const edited = w.at && p.chapters.some(c => (c.editedAt || 0) > w.at);
     const outdated = w.at && (p.chapters.length !== w.chapters || edited);
     const head = el('div', { class: 'card' },
@@ -6156,7 +6216,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     use.checked = p.useWorld !== false;
     use.addEventListener('change', () => { p.useWorld = use.checked; saveProject(p); });
     head.append(el('label', { class: 'check ai-text', for: 'useWorld' }, use, el('span', { text: 'Usar o mundo como guia da IA ao escrever' })));
-    head.append(el('div', { class: 'ws-open' }, el('button', { class: 'primary', icon: 'maximize-2', text: 'Abrir o caderno do mundo', onclick: () => openWorldWs(p) }),
+    if (!ws) head.append(el('div', { class: 'ws-open' }, el('button', { class: 'primary', icon: 'maximize-2', text: 'Abrir o caderno do mundo', onclick: () => openWorldWs(p) }),
       el('span', { class: 'hint', text: 'Tela cheia: uma visão geral para textos longos, páginas com fotos, tabelas e citações, e os capítulos abertos ao lado.' })));
     const views = [['pastas', 'folder-open', 'Pastas'], ['mapa', 'share-2', 'Mapa'], ['tempo', 'milestone', 'Linha do tempo']];
     if (!views.some(v => v[0] === worldView)) worldView = 'pastas';
@@ -6219,11 +6279,30 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       ? refs.filter(r => r.kind === 'image' && !own.includes(r) && r.id !== ws.p.coverRefId && r.id !== e.avatar && r.subject && normTitle(r.subject) === normTitle(e.title)) : [];
     return [...own, ...extra];
   }
+  // páginas do caderno que mostram uma seção do app (a seção entra no caderno e volta ao fechar)
+  const WS_MOUNT = { infos: 'ideia', pastas: 'mundo', refs: 'arquivos' };
+  const wsLastG = {};
+  function wsUnmount() {
+    const m = ws && ws.mounted; if (!m) return;
+    ws.mounted = null; m.ph.replaceWith(m.sec);
+  }
+  function wsMount(main, tab) {
+    const sec = $('tab-' + tab);
+    if (!ws.mounted || ws.mounted.sec !== sec) { wsUnmount(); const ph = document.createComment('caderno'); sec.before(ph); ws.mounted = { sec, ph }; }
+    ws.flush = null; ws.paintSel = null;
+    main.replaceChildren(el('div', { class: 'ws-doc ws-page' }, sec));
+    view.tab = tab; renderTab();
+  }
   async function openWorldWs(p, g, id) {
     if (!refsCache[p.id]) { try { await loadRefs(p.id); } catch {} }
     const w = worldOf(p);
     wsGroups(p).forEach(x => x.list.forEach(e => { if (!e.id) e.id = uid(); }));
-    ws = { p, g: g || 'overview', id: id || null, mode: local.get('fanfic.wsMode', 'rich'), q: '', ch: { open: false, id: null } };
+    if (ws) closeWs(true);
+    if (isZen()) setZen(false);
+    setFocus(false);
+    g = g || wsLastG[p.id] || ((p.premise || '').trim() || (w.overview && (w.overview.text || '').trim()) ? 'overview' : 'infos');
+    if (view.tab === 'capitulos') { view.tab = 'mundo'; view.chapterId = null; }
+    ws = { p, g, id: id || null, mode: local.get('fanfic.wsMode', 'rich'), q: '', ch: { open: false, id: null } };
     if (ws.g === 'overview') wsOverview(p);
     const d = $('worldWs'); d.classList.remove('side-open');
     renderWs(); d.open || d.showModal();
@@ -6231,23 +6310,29 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   }
   let wsSaveT = 0;
   const wsSave = (now) => { clearTimeout(wsSaveT); if (!ws) return; const p = ws.p; if (now) saveProject(p, true); else wsSaveT = setTimeout(() => saveProject(p), 600); };
-  function closeWs() { if (!ws) return; if (ws.flush) ws.flush(); clearTimeout(wsSaveT); saveProject(ws.p, true); const p = ws.p; ws = null; if ($('worldWs').open) $('worldWs').close(); if (currentId === p.id && view.tab === 'mundo') renderWorld(); }
+  function closeWs(fromRender) {
+    if (!ws) return; if (ws.flush) ws.flush(); clearTimeout(wsSaveT); if (projects.includes(ws.p)) saveProject(ws.p, true);
+    wsLastG[ws.p.id] = ws.g;
+    wsUnmount(); ws = null; if ($('worldWs').open) $('worldWs').close();
+    if (fromRender) return;
+    view.tab = 'capitulos'; renderTab();
+  }
   $('worldWs').addEventListener('close', () => { if (ws) closeWs(); });
   function renderWs() {
     const d = $('worldWs'), p = ws.p;
     d.replaceChildren(
       el('div', { class: 'ws-top' },
         el('button', { class: 'ws-only-m', icon: 'panel-left', 'aria-label': 'Páginas do mundo', onclick: () => d.classList.toggle('side-open') }),
-        el('h2', { id: 'wsTitle' }, svgIcon('globe'), el('span', { text: `Caderno do mundo · ${(p.title || '').trim() || 'Sem título'}` })),
+        el('h2', { id: 'wsTitle' }, svgIcon('globe'), el('span', { text: `Mundo · ${(p.title || '').trim() || 'Sem título'}` })),
         el('button', { icon: 'book-open', 'aria-pressed': String(ws.ch.open), onclick: () => { ws.ch.open = !ws.ch.open; renderWs(); } }, el('span', { class: 'hide-m', text: 'Capítulos' })),
-        el('button', { icon: 'x', 'aria-label': 'Fechar o caderno', onclick: () => closeWs() })),
+        el('button', { icon: 'x', 'aria-label': 'Fechar o Mundo e voltar aos capítulos', title: 'Voltar aos capítulos', onclick: () => closeWs() })),
       el('div', { class: 'ws-body' + (ws.ch.open ? ' with-ch' : '') }, el('nav', { class: 'ws-side', 'aria-label': 'Páginas do mundo' }), el('main', { class: 'ws-main' }), ws.ch.open ? el('aside', { class: 'ws-ch', 'aria-label': 'Capítulos' }) : ''));
     renderWsSide(); renderWsMain(); if (ws.ch.open) renderWsCh();
   }
   document.addEventListener('selectionchange', () => { if (ws && ws.paintSel) ws.paintSel(); });
   function wsSelect(g, id) {
     if (ws.flush) ws.flush();
-    ws.g = g; ws.id = id; $('worldWs').classList.remove('side-open');
+    ws.g = g; ws.id = id || null; $('worldWs').classList.remove('side-open');
     renderWsSide(); renderWsMain(); const m = $('worldWs').querySelector('.ws-main'); if (m) m.scrollTop = 0;
   }
   function renderWsSide() {
@@ -6259,7 +6344,10 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const item = (g, e, top) => el('button', { type: 'button', class: 'ws-i' + (top ? ' top' : ''), 'data-id': e.id, 'aria-current': String(ws.g === g && (g === 'overview' || ws.id === e.id)), onclick: () => wsSelect(g, e.id) },
       top ? svgIcon('book-open') : el('span', { class: 'ws-dot ' + (e.status || '') }), g === 'personagens' && charPortrait(p, e) ? el('img', { class: 'av', src: charPortrait(p, e), alt: '' }) : '', el('span', { class: 't', text: (e.title || '').trim() || 'Sem título' }));
     const ov = wsOverview(p);
-    const parts = [search, match(ov) ? item('overview', ov, true) : ''];
+    const page = (g, icon, label, n) => el('button', { type: 'button', class: 'ws-i top', 'aria-current': String(ws.g === g), onclick: () => wsSelect(g) },
+      svgIcon(icon), el('span', { class: 't', text: label }), n ? el('span', { class: 'ws-n', text: String(n) }) : '');
+    const nRefs = (refsCache[p.id] || []).length;
+    const parts = [search, q ? '' : page('infos', 'info', 'Infos da obra'), q ? '' : page('refs', 'library', 'Referências', nRefs), match(ov) ? item('overview', ov, true) : ''];
     wsGroups(p).forEach(grp => {
       const items = grp.list.filter(match);
       if (q && !items.length) return;
@@ -6276,17 +6364,16 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     parts.push(el('div', { class: 'ws-tools' },
       el('button', { type: 'button', icon: 'folder-plus', text: 'Nova pasta', onclick: () => { const n = prompt('Nome da nova pasta (ex.: Poderes, Monstros, Naves)'); if (n == null) return;
         const f = { id: uid(), title: n.trim(), entries: [] }; w.folders.push(f); wsSave(true); renderWsSide(); } }),
-      el('button', { type: 'button', icon: 'share-2', text: 'Mapa de personagens', onclick: () => wsGoWorld('mapa') }),
-      el('button', { type: 'button', icon: 'milestone', text: 'Linha do tempo', onclick: () => wsGoWorld('tempo') }),
+      el('button', { type: 'button', icon: 'layout-grid', text: 'Todas as pastas', 'aria-current': String(ws.g === 'pastas' && worldView === 'pastas'), onclick: () => wsGoWorld('pastas') }),
+      el('button', { type: 'button', icon: 'share-2', text: 'Mapa de personagens', 'aria-current': String(ws.g === 'pastas' && worldView === 'mapa'), onclick: () => wsGoWorld('mapa') }),
+      el('button', { type: 'button', icon: 'milestone', text: 'Linha do tempo', 'aria-current': String(ws.g === 'pastas' && worldView === 'tempo'), onclick: () => wsGoWorld('tempo') }),
       el('button', { type: 'button', icon: 'lightbulb', text: 'Técnicas (entrevistas)', onclick: () => wsGoWorld('pastas', true) })));
     side.replaceChildren(...parts);
   }
   function wsGoWorld(k, tech) {
-    const p = ws.p; closeWs();
     worldView = k; local.set('fanfic.worldView', k);
-    if (currentId !== p.id) return;
-    view.tab = 'mundo'; renderTab();
-    requestAnimationFrame(() => { const t = tech && document.querySelector('.tech-card'); if (t) t.scrollIntoView({ block: 'start' }); else scrollTo(0, 0); });
+    wsSelect('pastas');
+    if (tech) requestAnimationFrame(() => $('worldWs').querySelector('.tech-card')?.scrollIntoView({ block: 'start' }));
   }
   async function wsAddPhotos(files, e, grp) {
     const p = ws.p; let n = 0;
@@ -6310,6 +6397,8 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   }
   function renderWsMain() {
     const main = $('worldWs').querySelector('.ws-main'); if (!main) return;
+    if (WS_MOUNT[ws.g]) return wsMount(main, WS_MOUNT[ws.g]);
+    if (ws.mounted) { wsUnmount(); view.tab = 'mundo'; }
     const cu = wsCurrent();
     if (!cu) { ws.g = 'overview'; ws.id = null; return renderWsMain(); }
     const { e, grp } = cu, p = ws.p, isOv = grp.g === 'overview';
@@ -6503,7 +6592,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       el('div', { class: 'row', style: 'margin-bottom:6px' },
         el('button', { type: 'button', icon: 'arrow-left', text: 'Capítulos', onclick: () => { ws.ch.id = null; renderWsCh(); } }),
         el('span', { class: 'grow' }),
-        el('button', { type: 'button', icon: 'pencil', text: 'Editar no app', onclick: () => { closeWs(); if (currentId !== p.id) return; view.tab = 'capitulos'; view.chapterId = c.id; view.mode = 'editar'; renderTab(); scrollTo(0, 0); } }),
+        el('button', { type: 'button', icon: 'pencil', text: 'Editar no app', onclick: () => { closeWs(true); if (currentId !== p.id) return; view = { tab: 'capitulos', chapterId: c.id, mode: 'editar' }; renderTab(); scrollTo(0, 0); } }),
         el('button', { type: 'button', class: 'ws-only-m', icon: 'x', 'aria-label': 'Fechar os capítulos', onclick: () => { ws.ch.open = false; renderWs(); } })),
       el('p', { class: 'muted', style: 'margin:0', text: `Capítulo ${i + 1} de ${p.chapters.length}` }), el('h3', { text: chTitle(p, c) }), body,
       el('div', { class: 'rd-nav' },
@@ -9128,7 +9217,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   function renderHub() {
     const hub = $('hub'); hub.hidden = false;
     ['ideia', 'capitulos', 'mundo', 'biblia', 'arquivos'].forEach(t => { $('tab-' + t).hidden = true; });
-    $('tabs').hidden = true; $('projHeading').hidden = true; $('menuTitle').textContent = 'Desafios';
+    $('tabs').hidden = true; $('projHeading').hidden = true; $('worldBtn').hidden = true; $('tab-novo').hidden = true; $('menuTitle').textContent = 'Desafios';
     const c = chal(), L = chLevel(c.xp || 0), v = hubView, out = [];
     const back = (to) => el('button', { class: 'link plain hub-back', icon: 'arrow-left', text: 'Voltar', onclick: () => { hubView = to || { page: 'home' }; renderHub(); scrollTo(0, 0); } });
     if (v.page === 'track') {
@@ -9866,7 +9955,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   function renderStoryView(p) {
     const hub = $('hub'); hub.hidden = false;
     ['ideia', 'capitulos', 'mundo', 'biblia', 'arquivos'].forEach(t => { $('tab-' + t).hidden = true; });
-    $('tabs').hidden = true; $('projHeading').hidden = true; setFocus(false);
+    $('tabs').hidden = true; $('projHeading').hidden = true; $('worldBtn').hidden = true; $('tab-novo').hidden = true; setFocus(false);
     $('menuTitle').textContent = p.title || 'História de desafio';
     const chs = p.chapters, done = chs.filter(c => c.challenge && c.challenge.done), words = chs.reduce((n, c) => n + countWords(c.text), 0);
     const avg = done.length ? Math.round(done.reduce((n, c) => n + c.challenge.done.score, 0) / done.length) : null;
@@ -9902,8 +9991,8 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     p.chapters.forEach(c => { if (c.challenge && !(c.plan || '').trim()) c.plan = c.challenge.task; });
     saveProject(p, true);
     appMode = 'projetos'; local.set('fanfic.mode', 'projetos'); hubOpen = false;
-    openProject(p.id); view = { tab: 'ideia', chapterId: null, mode: 'ler' }; renderTab(); renderProjects();
-    toast('Agora é um projeto ✓ Está em Projetos, com Infos, Mundo e Bíblia.');
+    openProject(p.id); renderProjects();
+    toast('Agora é um projeto ✓ Está em Projetos; toque em Mundo para as infos da obra.');
   }
 
   // =====================================================================

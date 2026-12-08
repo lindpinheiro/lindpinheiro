@@ -448,6 +448,8 @@
   .ws-exp p { margin: 0 0 4px; font-size: .88rem; }
   .ws-exp > button { justify-content: flex-start; min-height: 44px; font-size: 1rem; }
   .ws-refs { margin-top: 6px; }
+  .write-cfg { margin-top: 18px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+  .write-cfg summary { font-weight: 700; cursor: pointer; }
   .md-tag { display: inline-block; font-size: .72em; font-weight: 700; letter-spacing: .03em; padding: 1px 7px; border-radius: 99px; vertical-align: 1px; }
   .md-tag.proposta { background: rgba(212,160,23,.18); color: #d4a017; }
   .md-tag.ok { background: rgba(47,158,85,.16); color: var(--ok); }
@@ -1689,66 +1691,17 @@
           <label for="f-premise">Qual é a ideia?</label>
           <textarea id="f-premise" data-f="premise" style="min-height:140px" placeholder="Conte do jeito que vier na cabeça: onde se passa, quem são, o que acontece entre eles…"></textarea>
 
-          <label for="f-characters">Quem são os personagens?</label>
-          <textarea id="f-characters" data-f="characters" placeholder="Nome, idade, jeito de ser e a relação entre eles."></textarea>
-          <p class="hint">Todos precisam ter 18 anos ou mais.</p>
-
-          <label id="heatLabel">Intensidade</label>
-          <div class="choice" role="radiogroup" aria-labelledby="heatLabel">
-            <label><input type="radio" name="heat" value="leve"><span><svg class="icon heat" aria-hidden="true"><use href="#i-heart"/></svg>Leve<small>Romance, tensão e beijos.</small></span></label>
-            <label><input type="radio" name="heat" value="picante"><span><svg class="icon heat" aria-hidden="true"><use href="#i-flame"/></svg>Picante<small>Sensual, cenas quentes com sugestão.</small></span></label>
-            <label><input type="radio" name="heat" value="intenso"><span><svg class="icon heat" aria-hidden="true"><use href="#i-flame-kindling"/></svg>Intenso (+18)<small>Conteúdo adulto explícito.</small></span></label>
+          <div id="charsWrap" hidden>
+            <label for="f-characters">Personagens <span class="muted">(texto antigo das infos)</span></label>
+            <textarea id="f-characters" data-f="characters"></textarea>
+            <button type="button" class="link plain" id="charsMove"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Levar para a pasta Personagens do Mundo</button>
           </div>
 
-          <details style="margin-top:16px">
-            <summary>Mais detalhes (opcional)</summary>
-            <div class="grid2">
-              <div>
-                <label for="f-fandom">Fandom ou universo</label>
-                <input type="text" id="f-fandom" data-f="fandom" placeholder="História original ou de qual universo">
-              </div>
-              <div>
-                <label for="f-lang">Idioma da história</label>
-                <select id="f-lang" data-f="lang">
-                  <option>Português do Brasil</option>
-                  <option>Português de Portugal</option>
-                  <option>English</option>
-                  <option>Español</option>
-                </select>
-              </div>
-              <div>
-                <label for="f-pov">Narração</label>
-                <select id="f-pov" data-f="pov">
-                  <option>Terceira pessoa</option>
-                  <option>Terceira pessoa (POV)</option>
-                  <option>Primeira pessoa</option>
-                  <option>Segunda pessoa (você)</option>
-                </select>
-              </div>
-              <div>
-                <label for="f-length">Tamanho dos capítulos</label>
-                <select id="f-length" data-f="length">
-                  <option value="800">Curto (~800 palavras)</option>
-                  <option value="1500">Médio (~1.500 palavras)</option>
-                  <option value="2500">Longo (~2.500 palavras)</option>
-                </select>
-              </div>
-            </div>
-            <div id="povWrap" hidden>
-              <label for="f-povChars">De quem é o ponto de vista? <span class="muted">(POV)</span></label>
-              <input type="text" id="f-povChars" data-f="povChars" placeholder="Quem conta a história">
-              <p class="hint">O narrador acompanha um personagem por vez e mostra só o que ele vê, sente e pensa. Ao escrever um capítulo, você escolhe de quem é o POV.</p>
-            </div>
-            <label for="f-tone">Tom e estilo</label>
-            <input type="text" id="f-tone" data-f="tone" placeholder="Clima, ritmo e jeito da história">
-            <label for="f-notes">O que você quer e o que não quer</label>
-            <textarea id="f-notes" data-f="notes" placeholder="O que você quer e o que não quer na história"></textarea>
-          </details>
 
-          <label class="check" for="f-adults">
-            <input type="checkbox" id="f-adults">
-            <span>Confirmo que todos os personagens são adultos (18+) e fictícios.</span>
-          </label>
+          <label for="f-tone">Tom e estilo</label>
+          <input type="text" id="f-tone" data-f="tone" placeholder="Clima, ritmo e jeito da história">
+          <label for="f-notes">O que você quer e o que não quer</label>
+          <textarea id="f-notes" data-f="notes" placeholder="O que você quer e o que não quer na história"></textarea>
         </div>
         <div class="row" style="margin-bottom:16px"><button class="primary" id="infoSaveBtn"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Salvar</button></div>
         </div>
@@ -2332,6 +2285,45 @@
     <option value="1500">Médio (~1.500 palavras)</option>
     <option value="2500">Longo (~2.500 palavras)</option>
   </select>
+  <details id="writeCfg" class="write-cfg">
+    <summary>Ajustes da IA para esta história</summary>
+    <label id="heatLabel">Intensidade</label>
+          <div class="choice" role="radiogroup" aria-labelledby="heatLabel">
+            <label><input type="radio" name="heat" value="leve"><span><svg class="icon heat" aria-hidden="true"><use href="#i-heart"/></svg>Leve<small>Romance, tensão e beijos.</small></span></label>
+            <label><input type="radio" name="heat" value="picante"><span><svg class="icon heat" aria-hidden="true"><use href="#i-flame"/></svg>Picante<small>Sensual, cenas quentes com sugestão.</small></span></label>
+            <label><input type="radio" name="heat" value="intenso"><span><svg class="icon heat" aria-hidden="true"><use href="#i-flame-kindling"/></svg>Intenso (+18)<small>Conteúdo adulto explícito.</small></span></label>
+          </div>
+
+            <div class="grid2">
+              <div>
+                <label for="f-fandom">Fandom ou universo</label>
+                <input type="text" id="f-fandom" data-f="fandom" placeholder="História original ou de qual universo">
+              </div>
+              <div>
+                <label for="f-lang">Idioma da história</label>
+                <select id="f-lang" data-f="lang">
+                  <option>Português do Brasil</option>
+                  <option>Português de Portugal</option>
+                  <option>English</option>
+                  <option>Español</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-pov">Narração</label>
+                <select id="f-pov" data-f="pov">
+                  <option>Terceira pessoa</option>
+                  <option>Terceira pessoa (POV)</option>
+                  <option>Primeira pessoa</option>
+                  <option>Segunda pessoa (você)</option>
+                </select>
+              </div>
+            </div>
+            <div id="povWrap" hidden>
+              <label for="f-povChars">De quem é o ponto de vista? <span class="muted">(POV)</span></label>
+              <input type="text" id="f-povChars" data-f="povChars" placeholder="Quem conta a história">
+              <p class="hint">O narrador acompanha um personagem por vez e mostra só o que ele vê, sente e pensa. Ao escrever um capítulo, você escolhe de quem é o POV.</p>
+            </div>
+  </details>
   <div class="row" style="margin-top:18px">
     <button class="primary wide ai-btn" id="writeGo"><svg class="icon" aria-hidden="true"><use href="#i-pen-line"/></svg>Escrever<span class="ai-ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span></button>
   </div>
@@ -4124,7 +4116,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     $('f-lang').value = p.lang || DEFAULT_LANG;
     $('povWrap').hidden = !isPovMode(p);
     document.querySelectorAll('input[name=heat]').forEach(r => { r.checked = r.value === p.heat; });
-    $('f-adults').checked = !!p.adults;
+    $('charsWrap').hidden = !(p.characters || '').trim();
   }
   document.querySelectorAll('[data-f]').forEach(inp => inp.addEventListener('input', () => {
     const p = cur(); p[inp.dataset.f] = inp.value; saveProject(p);
@@ -4135,7 +4127,14 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   document.querySelectorAll('input[name=heat]').forEach(r => r.addEventListener('change', () => {
     const p = cur(); p.heat = r.value; saveProject(p);
   }));
-  $('f-adults').addEventListener('change', (e) => { const p = cur(); p.adults = e.target.checked; saveProject(p); if (p.adults) clearAlert(); });
+  // o texto antigo de "Quem são os personagens?" vira um item da pasta Personagens do Mundo
+  $('charsMove').addEventListener('click', () => {
+    const p = cur(), t = (p.characters || '').trim(); if (!t) return;
+    worldOf(p).e.personagens.push({ id: uid(), title: 'Personagens (das infos)', text: t, by: 'user', edited: true });
+    p.characters = ''; saveProject(p, true); loadForm(); if (ws) renderWsSide();
+    toast('Levado para a pasta Personagens ✓');
+  });
+  $('writeLength').addEventListener('change', () => { const p = cur(); p.length = $('writeLength').value; saveProject(p); });
   $('connectBtn').addEventListener('click', () => openSetup(1));
 
   // Infos da Obra: abre em leitura; Editar mostra o formulário; Salvar volta para a leitura
@@ -4183,11 +4182,9 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
           el('button', { class: 'link plain', icon: 'tag', text: (p.category || '').trim() ? 'Trocar' : 'Dar uma categoria', onclick: () => openCategory([p]) }))),
         field('Qual é a ideia', p.premise),
         field('Personagens', p.characters),
-        field('Intensidade', HEAT_LABEL[p.heat] || ''),
         field('Tom e estilo', p.tone),
         field('O que quero e o que não quero', p.notes),
-        el('div', { class: 'info-meta muted', text: [p.fandom ? 'Universo: ' + p.fandom : '', p.lang || DEFAULT_LANG, p.pov, LEN_LABEL[p.length] || ''].filter(Boolean).join(' · ') }),
-        p.adults ? null : el('p', { class: 'status err', text: 'Falta confirmar, em Editar, que todos os personagens são adultos (18+).' })));
+        null));
     }
     // no formulário: preencher as infos a partir do que a história já tem
     const aiBox = $('infoAiBox');
@@ -5558,14 +5555,8 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // =====================================================================
   function ensureReady(p, then) {
     if (!p.adults) {
-      // a caixa fica no formulário das Infos da obra, dentro do Mundo
-      infoEditing = true;
-      const msg = 'Antes de escrever, marque a confirmação de que todos os personagens são adultos (18+).';
-      const go = () => { const box = $('f-adults'); if (!box) return; box.scrollIntoView({ block: 'center' }); box.focus(); toast(msg, { ms: 6000 }); };
-      document.querySelectorAll('dialog[open]').forEach(d => { if (d.id !== 'worldWs') d.close(); });
-      if (ws && ws.p === p) { wsSelect('infos'); requestAnimationFrame(go); }
-      else openWorldWs(p, 'infos').then(() => requestAnimationFrame(go));
-      return false;
+      if (!confirm('Antes de usar a IA nesta história: você confirma que todos os personagens são adultos (18+) e fictícios?')) return false;
+      p.adults = true; saveProject(p, true);
     }
     if (!isConfigured()) { openSetup(1, then); return false; }
     return true;

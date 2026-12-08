@@ -432,6 +432,22 @@
   .bible-md table { border-collapse: collapse; width: 100%; font-size: .95em; }
   .bible-md th, .bible-md td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; vertical-align: top; }
   .bible-md th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+  .mdc-t-pequeno { font-size: .85em; } .mdc-t-grande { font-size: 1.3em; line-height: 1.35; } .mdc-t-enorme { font-size: 1.7em; line-height: 1.25; } .mdc-t-normal { font-size: 1rem; }
+  .mdc-marca { background: rgba(255, 214, 10, .42); border-radius: 3px; padding: 0 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .mdc-semmarca { background: transparent; }
+  .mdc-c-none { color: var(--text); }
+  .mdc-c-vermelho { color: #d93a3a; } .mdc-c-laranja { color: #e07a1f; } .mdc-c-amarelo { color: #c99a06; } .mdc-c-verde { color: #2f9e55; }
+  .mdc-c-azul { color: #2f74d0; } .mdc-c-roxo { color: #8a4fd6; } .mdc-c-rosa { color: #d6418a; } .mdc-c-cinza { color: #8a8a8a; }
+  .ws-palw { position: relative; display: inline-flex; }
+  .ws-pal { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; width: 236px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 10px 30px rgba(0,0,0,.35); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .ws-pal .sw { min-height: 34px; border-radius: 8px; border: 2px solid transparent; padding: 0; }
+  .ws-pal .sw:hover { border-color: var(--text); }
+  .ws-pal .txt { grid-column: span 4; justify-content: flex-start; min-height: 34px; font-size: .88rem; }
+  .ws-pal .hl { background: rgba(255, 214, 10, .42); }
+  .ws-exp { position: fixed; right: 12px; z-index: 30; width: min(320px, calc(100vw - 24px)); padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: 0 12px 36px rgba(0,0,0,.4); display: grid; gap: 8px; }
+  .ws-exp p { margin: 0 0 4px; font-size: .88rem; }
+  .ws-exp > button { justify-content: flex-start; min-height: 44px; font-size: 1rem; }
+  .ws-refs { margin-top: 6px; }
   .md-tag { display: inline-block; font-size: .72em; font-weight: 700; letter-spacing: .03em; padding: 1px 7px; border-radius: 99px; vertical-align: 1px; }
   .md-tag.proposta { background: rgba(212,160,23,.18); color: #d4a017; }
   .md-tag.ok { background: rgba(47,158,85,.16); color: var(--ok); }
@@ -1489,6 +1505,7 @@
 <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="17 8 12 3 7 8" /> <line x1="12" x2="12" y1="3" y2="15" /></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol>
 <symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /></symbol>
+<symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4" /><line x1="4" x2="20" y1="20" y2="20" /></symbol>
 <symbol id="i-strikethrough" viewBox="0 0 24 24"><path d="M16 4H9a3 3 0 0 0-2.83 4" /> <path d="M14 12a4 4 0 0 1 0 8H6" /> <line x1="4" x2="20" y1="12" y2="12" /></symbol>
 <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
 <symbol id="i-rotate-3d" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2" /> <path d="m15.194 13.707 3.814 1.86-1.86 3.814" /> <path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4" /></symbol>
@@ -4499,7 +4516,9 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // **negrito**, *itálico*, ~~riscado~~ e [cor=vermelho]texto[/cor] (podem ficar um dentro do outro)
   var TEXT_COLORS = [['vermelho', '#d93a3a'], ['laranja', '#e07a1f'], ['amarelo', '#c99a06'], ['verde', '#2f9e55'], ['azul', '#2f74d0'], ['roxo', '#8a4fd6'], ['rosa', '#d6418a'], ['cinza', '#8a8a8a']];
   function colorHex(c) { c = (c || '').toLowerCase(); const f = TEXT_COLORS.find(x => x[0] === c); return f ? f[1] : (/^#[0-9a-f]{3,8}$/.test(c) ? c : ''); }
-  var MD_RE = /\*\*((?:(?!\*\*)[^\n])+?)\*\*|\*([^*\n]+?)\*|_([^_\n]+?)_|~~((?:(?!~~)[^\n])+?)~~|\[cor=([#\w]+)\]((?:(?!\n\s*\n)[\s\S])*?)\[\/cor\]/g;
+  var MD_RE = /\*\*((?:(?!\*\*)[^\n])+?)\*\*|\*([^*\n]+?)\*|_([^_\n]+?)_|~~((?:(?!~~)[^\n])+?)~~|\[cor=([#\w]+)\]((?:(?!\n\s*\n)[\s\S])*?)\[\/cor\]|\[tam=(\w+)\]((?:(?!\n\s*\n)[\s\S])*?)\[\/tam\]|\[marca\]((?:(?!\n\s*\n)[\s\S])*?)\[\/marca\]|\[sub\]((?:(?!\n\s*\n)[\s\S])*?)\[\/sub\]/g;
+  // tira as marcas de cor, tamanho, marca-texto e sublinhado (para texto simples e para a IA)
+  const mdStripTags = (t) => (t || '').replace(/\[(?:cor|tam)=[#\w]+\]|\[\/(?:cor|tam|marca|sub)\]|\[(?:marca|sub)\]/g, '');
   function mdScan(t, base, fl, out, toks) {
     const re = new RegExp(MD_RE.source, 'g'); let last = 0, m;
     while ((m = re.exec(t))) {
@@ -4508,7 +4527,10 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       if (m[1] != null) { inner = m[1]; open = 2; nf = Object.assign({}, fl, { b: true }); }
       else if (m[2] != null || m[3] != null) { inner = m[2] ?? m[3]; open = 1; nf = Object.assign({}, fl, { i: true }); }
       else if (m[4] != null) { inner = m[4]; open = 2; nf = Object.assign({}, fl, { s: true }); }
-      else { inner = m[6]; open = m[0].indexOf(']') + 1; nf = Object.assign({}, fl, { c: colorHex(m[5]) || fl.c }); }
+      else if (m[6] != null) { inner = m[6]; open = m[0].indexOf(']') + 1; nf = Object.assign({}, fl, { c: colorHex(m[5]) || fl.c, cn: colorHex(m[5]) ? m[5].toLowerCase() : fl.cn }); }
+      else if (m[8] != null) { inner = m[8]; open = m[0].indexOf(']') + 1; nf = Object.assign({}, fl, { z: m[7].toLowerCase() }); }
+      else if (m[9] != null) { inner = m[9]; open = 7; nf = Object.assign({}, fl, { h: true }); }
+      else { inner = m[10]; open = 5; nf = Object.assign({}, fl, { u: true }); }
       const at = base + m.index;
       if (toks) toks.push([at, at + open], [at + open + inner.length, at + m[0].length]);
       mdScan(inner, at + open, nf, out, toks);
@@ -5015,7 +5037,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     if (f) return f;
     const q = (quote || '').trim();
     if (!q || q.length > 400) return null;
-    const pat = [...q].map(c => /\s/.test(c) ? '\\s+' : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:\\*\\*|\\*|_|~~|\\[cor=[#\\w]+\\]|\\[\\/cor\\])*');
+    const pat = [...q].map(c => /\s/.test(c) ? '\\s+' : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:\\*\\*|\\*|_|~~|\\[(?:cor|tam)=[#\\w]+\\]|\\[(?:marca|sub)\\]|\\[\\/(?:cor|tam|marca|sub)\\])*');
     try { const m = new RegExp(pat).exec(raw); if (m) return { start: m.index, end: m.index + m[0].length }; } catch {}
     return null;
   }
@@ -6009,7 +6031,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     if (rel) out.push('## Mapa de relações (feito pelo autor)\n' + rel);
     const tl = timelineText(p);
     if (tl) out.push('## Linha do tempo (feita pelo autor, em ordem)\n' + tl);
-    return out.join('\n\n');
+    return mdStripTags(out.join('\n\n'));
   }
 
   // cada item aparece como uma linha; tocar abre a janela grande, onde se edita
@@ -6114,7 +6136,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
   // texto com **negrito** vira texto simples: "Campo: valor", pergunta numa linha e resposta na de baixo
   function mdPlain(md) {
     const out = [];
-    (md || '').split('\n').forEach(raw => {
+    mdStripTags(md).split('\n').forEach(raw => {
       const l = raw.trim(); let m;
       if (!l) { out.push(''); return; }
       if ((m = /^#{1,6}\s+(.*)$/.exec(l))) { out.push('', m[1].replace(/\*\*/g, '').toUpperCase(), ''); return; }
@@ -6325,11 +6347,202 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
         el('button', { class: 'ws-only-m', icon: 'panel-left', 'aria-label': 'Páginas do mundo', onclick: () => d.classList.toggle('side-open') }),
         el('h2', { id: 'wsTitle' }, svgIcon('globe'), el('span', { text: `Mundo · ${(p.title || '').trim() || 'Sem título'}` })),
         el('button', { icon: 'book-open', 'aria-pressed': String(ws.ch.open), onclick: () => { ws.ch.open = !ws.ch.open; renderWs(); } }, el('span', { class: 'hide-m', text: 'Capítulos' })),
+        el('button', { icon: 'download', title: 'Exportar o Mundo em PDF ou Word', 'aria-label': 'Exportar o Mundo', 'aria-haspopup': 'true', onclick: (ev) => wsExportMenu(ev.currentTarget) }, el('span', { class: 'hide-m', text: 'Exportar' })),
         el('button', { icon: 'x', 'aria-label': 'Fechar o Mundo e voltar aos capítulos', title: 'Voltar aos capítulos', onclick: () => closeWs() })),
       el('div', { class: 'ws-body' + (ws.ch.open ? ' with-ch' : '') }, el('nav', { class: 'ws-side', 'aria-label': 'Páginas do mundo' }), el('main', { class: 'ws-main' }), ws.ch.open ? el('aside', { class: 'ws-ch', 'aria-label': 'Capítulos' }) : ''));
     renderWsSide(); renderWsMain(); if (ws.ch.open) renderWsCh();
   }
   document.addEventListener('selectionchange', () => { if (ws && ws.paintSel) ws.paintSel(); });
+  function wsExportMenu(btn) {
+    const d = $('worldWs'), old = d.querySelector('.ws-exp'); if (old) { old.remove(); return; }
+    const chk = el('input', { type: 'checkbox' }); chk.checked = !!local.get('fanfic.expCh', false);
+    chk.addEventListener('change', () => local.set('fanfic.expCh', chk.checked));
+    const r = btn.getBoundingClientRect();
+    const go = (fmt) => { box.remove(); d.removeEventListener('mousedown', off, true); exportWorld(ws.p, fmt, chk.checked); };
+    const box = el('div', { class: 'ws-exp', role: 'dialog', 'aria-label': 'Exportar o Mundo', style: `top:${Math.round(r.bottom + 6)}px` },
+      el('p', { class: 'muted', text: 'O Mundo inteiro num arquivo: infos da obra, visão geral, pastas com fotos, técnicas, mapa, linha do tempo e referências.' }),
+      el('button', { type: 'button', icon: 'printer', text: 'PDF', onclick: () => go('pdf') }),
+      el('button', { type: 'button', icon: 'file-text', text: 'Word (.docx)', onclick: () => go('docx') }),
+      el('label', { class: 'check' }, chk, el('span', { text: 'Incluir os capítulos' })));
+    const off = (ev) => { if (!box.contains(ev.target) && !btn.contains(ev.target)) { box.remove(); d.removeEventListener('mousedown', off, true); } };
+    d.addEventListener('mousedown', off, true);
+    d.append(box); box.querySelector('button').focus();
+  }
+  async function exportWorld(p, fmt, withCh) {
+    if (ws && ws.flush) ws.flush();
+    const win = fmt === 'pdf' ? window.open('', '_blank') : null;
+    if (fmt === 'pdf' && !win) { toast('O navegador bloqueou a janela nova. Permita pop-ups para este site e tente de novo.'); return; }
+    if (win) win.document.write('<p style="font:18px sans-serif;padding:24px">Preparando o PDF…</p>');
+    toast('Preparando o arquivo…');
+    try {
+      const s = await shareSnapshot(p), root = worldExportDom(p, s, withCh);
+      if (win) {
+        win.document.open(); win.document.write(worldExportHtml(s, root)); win.document.close();
+        const go = () => setTimeout(() => { try { win.focus(); win.print(); } catch {} }, 500);
+        if (win.document.readyState === 'complete') go(); else win.addEventListener('load', go);
+        toast('Abriu em outra aba. Escolha "Salvar como PDF" ✓');
+      } else { downloadBlob(await worldDocx(root, s), fileName(s.title) + ' - Mundo.docx'); toast('Arquivo do Word baixado ✓'); }
+    } catch (err) { if (win) win.close(); toast('Não consegui exportar: ' + err.message); }
+  }
+  // o Mundo como um documento (usado no PDF e no Word)
+  function worldExportDom(p, s, withCh) {
+    const root = el('div', { class: 'ex' });
+    // os títulos de dentro do texto descem um nível (o título grande não vira uma seção nova)
+    const md = (x, into) => { if (!(x || '').trim()) return; const r = renderMd(x);
+      r.querySelectorAll('h1, h2, h3, h4').forEach(h => { const n = el('h' + Math.min(4, +h.tagName[1] + 1)); n.append(...h.childNodes); h.replaceWith(n); });
+      into.append(...r.childNodes); };
+    const pics = (list, cls) => el('div', { class: 'ex-imgs' + (cls ? ' ' + cls : '') }, list.map(src => el('img', { src, alt: '' })));
+    const sec = (title) => { const n = el('section', {}, el('h1', { text: title })); root.append(n); return n; };
+    const STL = { decidido: ['ok', 'DECIDIDO'], proposta: ['proposta', 'PROPOSTA'], aberto: ['aberto', 'EM ABERTO'] };
+    root.append(el('p', { class: 'ex-title', text: s.title }), el('p', { class: 'ex-sub', text: ['Mundo da história', s.author].filter(Boolean).join(' · ') }));
+    if (s.cover) root.append(pics([s.cover], 'cover'));
+    const inf = s.info, rows = [['Categoria', inf.category], ['Fandom', inf.fandom], ['Ideia', inf.premise], ['Personagens', inf.characters], ['Intensidade', inf.heat],
+      ['Ponto de vista', [inf.pov, inf.povChars].filter(Boolean).join(' · ')], ['Tom', inf.tone], ['Sinopse', s.blurb], ['Anotações', (p.notes || '').trim()]].filter(r => (r[1] || '').trim());
+    if (rows.length) { const n = sec('Infos da obra'); rows.forEach(([k, v]) => { n.append(el('h3', { text: k })); md(v, n); }); }
+    s.folders.forEach(f => {
+      const n = sec(f.t);
+      f.es.forEach(e => {
+        if (e.t) n.append(el('h2', { text: e.t }));
+        if (STL[e.st]) n.append(el('p', {}, el('span', { class: 'md-tag ' + STL[e.st][0], text: STL[e.st][1] })));
+        const ims = [e.img, ...(e.imgs || [])].filter(Boolean); if (ims.length) n.append(pics(ims));
+        md(e.x, n);
+      });
+    });
+    if (s.tech.length) {
+      const n = sec('Técnicas');
+      s.tech.forEach(t => { n.append(el('h2', { text: t.n }));
+        t.subjects.forEach(sb => { n.append(el('h3', { text: sb.t }));
+          sb.secs.forEach(x => { n.append(el('h4', { text: x.c })); x.qa.forEach(([q, v]) => { n.append(el('p', {}, el('strong', { text: q }))); md(v, n); }); }); }); });
+    }
+    const rel = mapRelations(p); if (rel) md(rel, sec('Mapa de relações'));
+    if (s.tl.length) {
+      const n = sec('Linha do tempo');
+      s.tl.forEach(ev => { n.append(el('h3', { text: [ev.when, ev.t].filter(Boolean).join(' · ') || 'Acontecimento' }));
+        const meta = [ev.who.length ? 'Com ' + ev.who.join(', ') : '', ev.ch >= 0 && s.chapters[ev.ch] ? 'Capítulo ' + (ev.ch + 1) + ': ' + s.chapters[ev.ch].t : ''].filter(Boolean).join(' · ');
+        if (meta) n.append(el('p', { class: 'ex-muted', text: meta })); md(ev.x, n); });
+    }
+    if (s.refs.some(r => r.k === 'text' || r.note !== 'Foto de perfil')) {
+      const n = sec('Referências'), tx = s.refs.filter(r => r.k === 'text');
+      s.refs.filter(r => r.k === 'img' && r.note !== 'Foto de perfil').forEach(r => n.append(el('div', { class: 'ex-fig' }, pics([r.src]), el('p', { class: 'ex-muted', text: [r.subject, r.kind, r.note].filter(Boolean).join(' · ') }))));
+      if (tx.length) n.append(el('h2', { text: 'Arquivos de texto' }), el('ul', {}, tx.map(r => el('li', { text: `${r.n} (${r.type || 'texto'}, cerca de ${r.pages} pág.)` + (r.kind ? ` · ${r.kind}` : '') + (r.note ? ` · ${r.note}` : '') }))));
+    }
+    if (withCh && s.chapters.length) {
+      const n = sec('Capítulos');
+      s.chapters.forEach(c => { n.append(el('h2', { text: c.t }));
+        mdParas(c.x).forEach(t => { if (isSceneBreak(t)) { n.append(el('p', { class: 'ex-break', text: '* * *' })); return; }
+          const pe = el('p'); parseMd(t).forEach(x => pe.append(mdTokNode(x, (tt, f) => f.append(document.createTextNode(tt))))); n.append(pe); }); });
+    }
+    return root;
+  }
+  function worldExportHtml(s, root) {
+    const css = `@page{size:A4;margin:18mm 18mm 20mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+body{font-family:Georgia,"Times New Roman",serif;color:#1d1a1c;font-size:11.5pt;line-height:1.55;margin:0 auto;max-width:176mm;background:#fff;padding:8mm 0}
+.ex-title{font-size:30pt;font-weight:700;text-align:center;margin:28mm 0 3mm;line-height:1.2}.ex-sub{text-align:center;color:#777;font-size:13pt;margin:0 0 10mm}
+.cover{justify-content:center}.cover img{max-height:150mm;max-width:100%}
+section{break-before:page}h1{font-size:22pt;color:#a3305f;margin:0 0 6mm;border-bottom:1px solid #ddd;padding-bottom:2mm}
+h2{font-size:15pt;margin:8mm 0 2mm;break-after:avoid}h3{font-size:12.5pt;margin:5mm 0 1.5mm;break-after:avoid}h4{font-size:11.5pt;font-style:italic;margin:4mm 0 1mm;break-after:avoid}
+p,li,blockquote{white-space:pre-wrap}p{margin:0 0 2.5mm}ul,ol{margin:0 0 3mm;padding-left:7mm}
+blockquote{margin:3mm 0;padding:1mm 0 1mm 5mm;border-left:3px solid #d9a3b8;color:#555;font-style:italic}
+table{border-collapse:collapse;width:100%;margin:3mm 0;font-size:10.5pt}th,td{border:1px solid #ccc;padding:1.5mm 2.5mm;text-align:left;vertical-align:top}th{background:#f6eef2}
+hr{border:0;border-top:1px solid #ccc;margin:5mm 0}.ex-imgs{display:flex;flex-wrap:wrap;gap:3mm;margin:2mm 0 4mm}.ex-imgs img{max-height:70mm;max-width:80mm;border-radius:2mm}
+.ex-fig{break-inside:avoid}.ex-muted{color:#777;font-size:10pt}.ex-break{text-align:center;color:#888}
+.md-tag{display:inline-block;font-size:8pt;font-weight:700;letter-spacing:.03em;padding:.3mm 2mm;border-radius:99px}.md-tag.proposta{background:#f6ecc8;color:#9a7400}.md-tag.aberto{background:#f8dada;color:#b42b2b}.md-tag.ok{background:#d8f0df;color:#237a42}
+.mdc-t-pequeno{font-size:.85em}.mdc-t-grande{font-size:1.3em}.mdc-t-enorme{font-size:1.7em}.mdc-marca{background:#ffe98a;border-radius:2px}
+${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
+    return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${xmlEsc(s.title)} · Mundo</title><style>${css}</style></head><body>${root.innerHTML}</body></html>`;
+  }
+  // o mesmo documento em .docx (Word, Google Docs, LibreOffice)
+  async function worldDocx(root) {
+    const EMU = 914400, media = [], pics = new Map(); let nid = 0;
+    for (const im of root.querySelectorAll('img')) {
+      const src = im.getAttribute('src') || '';
+      const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+      if (!img || !img.naturalWidth) continue;
+      const png = src.startsWith('data:image/png'); let data = src;
+      if (!png && !/^data:image\/jpe?g/.test(src)) { const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); data = c.toDataURL('image/jpeg', .9); }
+      const n = ++nid; media.push([`word/media/img${n}.${png ? 'png' : 'jpeg'}`, dataUrlBytes(data)]);
+      pics.set(im, { n, w: img.naturalWidth, h: img.naturalHeight });
+    }
+    const drawing = (im, maxW, maxH) => {
+      const pi = pics.get(im); if (!pi) return '';
+      const k = Math.min(maxW * EMU / pi.w, maxH * EMU / pi.h, EMU / 96), W = Math.round(pi.w * k), H = Math.round(pi.h * k);
+      return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${W}" cy="${H}"/><wp:docPr id="${pi.n}" name="Imagem ${pi.n}"/>` +
+        `<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
+        `<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${pi.n}" name="img${pi.n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImg${pi.n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>` +
+        `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${W}" cy="${H}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+    };
+    const rpr = (st) => { const x = (st.b ? '<w:b/>' : '') + (st.i ? '<w:i/>' : '') + (st.s ? '<w:strike/>' : '') + (st.c ? `<w:color w:val="${st.c}"/>` : '') +
+      (st.sz ? `<w:sz w:val="${st.sz}"/><w:szCs w:val="${st.sz}"/>` : '') + (st.hl ? '<w:highlight w:val="yellow"/>' : '') + (st.u ? '<w:u w:val="single"/>' : ''); return x ? `<w:rPr>${x}</w:rPr>` : ''; };
+    const R = (t, st) => t.split('\n').map((x, k) => (k ? '<w:r><w:br/></w:r>' : '') + (x ? `<w:r>${rpr(st)}<w:t xml:space="preserve">${xmlEsc(x)}</w:t></w:r>` : '')).join('');
+    const hex = (c) => (c || '').replace('#', '').slice(0, 6).toUpperCase();
+    const runs = (node, st) => { let o = ''; node.childNodes.forEach(c => {
+      if (c.nodeType === 3) { o += R(c.nodeValue, st); return; }
+      if (c.nodeType !== 1) return;
+      const t = c.tagName, n = Object.assign({}, st);
+      if (t === 'BR') { o += '<w:r><w:br/></w:r>'; return; }
+      if (t === 'STRONG' || t === 'B') n.b = 1; if (t === 'EM' || t === 'I') n.i = 1; if (t === 'U') n.u = 1; if (t === 'S' || t === 'STRIKE' || t === 'DEL') n.s = 1;
+      if (c.classList.contains('md-tag')) { n.b = 1; n.c = c.classList.contains('aberto') ? 'B42B2B' : c.classList.contains('ok') ? '237A42' : '9A7400'; }
+      c.classList.forEach(k => { let m;
+        if ((m = /^mdc-c-(\w+)$/.exec(k))) n.c = m[1] === 'none' ? '' : hex(colorHex(m[1]));
+        else if ((m = /^mdc-t-(\w+)$/.exec(k))) n.sz = Math.round(st.base * ({ pequeno: .85, grande: 1.3, enorme: 1.7 }[m[1]] || 1));
+        else if (k === 'mdc-marca') n.hl = 1; else if (k === 'mdc-semmarca') n.hl = 0; });
+      if (c.getAttribute('data-cor')) n.c = hex(c.getAttribute('data-cor'));
+      o += runs(c, n); }); return o; };
+    const P = (style, inner, extra = '') => `<w:p><w:pPr>${style ? `<w:pStyle w:val="${style}"/>` : ''}${extra}</w:pPr>${inner}</w:p>`;
+    const HS = { H1: ['Heading1', 40], H2: ['Heading2', 30], H3: ['Heading3', 25], H4: ['Heading4', 22] };
+    const table = (tb) => {
+      const rows = [...tb.rows]; if (!rows.length) return '';
+      const nc = Math.max(...rows.map(r => r.cells.length)), cw = Math.floor(9600 / nc);
+      const bd = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(k => `<w:${k} w:val="single" w:sz="4" w:space="0" w:color="BBBBBB"/>`).join('');
+      const tc = (inner, th) => `<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/>${th ? '<w:shd w:val="clear" w:color="auto" w:fill="F6EEF2"/>' : ''}</w:tcPr>${inner}</w:tc>`;
+      return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${bd}</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
+        `<w:tblGrid>${Array(nc).fill(`<w:gridCol w:w="${cw}"/>`).join('')}</w:tblGrid>` +
+        rows.map(r => `<w:tr>${[...r.cells].map(cell => tc(P('Cell', runs(cell, { base: 21, b: cell.tagName === 'TH' ? 1 : 0 })), cell.tagName === 'TH')).join('')}${Array(nc - r.cells.length).fill(tc('<w:p/>')).join('')}</w:tr>`).join('') +
+        '</w:tbl>' + P('', '');
+    };
+    let body = '';
+    const walk = (node) => { for (const c of node.children) {
+      const t = c.tagName, cl = c.classList;
+      if (HS[t]) { body += P(HS[t][0], runs(c, { base: HS[t][1] })); continue; }
+      if (t === 'P') { body += P(cl.contains('ex-title') ? 'Title' : cl.contains('ex-sub') ? 'Subtitle' : cl.contains('ex-muted') ? 'Muted' : cl.contains('ex-break') ? 'Break' : '', runs(c, { base: cl.contains('ex-muted') ? 20 : 22 })); continue; }
+      if (t === 'UL' || t === 'OL') { let i = 0; for (const li of c.children) body += P('ListPara', R(t === 'OL' ? `${++i}. ` : '•  ', {}) + runs(li, { base: 22 })); continue; }
+      if (t === 'BLOCKQUOTE') { body += P('Quote', runs(c, { base: 22 })); continue; }
+      if (t === 'HR') { body += P('', '', '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="BBBBBB"/></w:pBdr>'); continue; }
+      if (t === 'TABLE') { body += table(c); continue; }
+      if (cl.contains('ex-imgs')) { const ims = [...c.querySelectorAll('img')], cover = cl.contains('cover'), one = ims.length === 1;
+        body += P(cover ? 'Cover' : 'Pics', ims.map((im, k) => (k ? R('  ', {}) : '') + drawing(im, cover ? 6.2 : one ? 3.6 : 2.3, cover ? 8.5 : 3.2)).join('')); continue; }
+      walk(c);
+    } };
+    walk(root);
+    const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+    const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ${W} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}` +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    const st = (id, name, ppr, rpr2, extra = '') => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/>${extra}${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${rpr2 ? `<w:rPr>${rpr2}</w:rPr>` : ''}</w:style>`;
+    const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="pt-BR"/></w:rPr></w:rPrDefault>` +
+      '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="288" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>' +
+      st('Title', 'Title', '<w:spacing w:before="2400" w:after="160"/><w:jc w:val="center"/>', '<w:b/><w:sz w:val="60"/><w:szCs w:val="60"/>') +
+      st('Subtitle', 'Subtitle', '<w:spacing w:after="600"/><w:jc w:val="center"/>', '<w:color w:val="777777"/><w:sz w:val="26"/><w:szCs w:val="26"/>') +
+      st('Heading1', 'heading 1', '<w:keepNext/><w:pageBreakBefore/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="DDDDDD"/></w:pBdr><w:spacing w:before="0" w:after="240"/><w:outlineLvl w:val="0"/>', '<w:b/><w:color w:val="A3305F"/><w:sz w:val="40"/><w:szCs w:val="40"/>', '<w:next w:val="Normal"/>') +
+      st('Heading2', 'heading 2', '<w:keepNext/><w:spacing w:before="360" w:after="100"/><w:outlineLvl w:val="1"/>', '<w:b/><w:sz w:val="30"/><w:szCs w:val="30"/>', '<w:next w:val="Normal"/>') +
+      st('Heading3', 'heading 3', '<w:keepNext/><w:spacing w:before="240" w:after="80"/><w:outlineLvl w:val="2"/>', '<w:b/><w:sz w:val="25"/><w:szCs w:val="25"/>', '<w:next w:val="Normal"/>') +
+      st('Heading4', 'heading 4', '<w:keepNext/><w:spacing w:before="200" w:after="60"/><w:outlineLvl w:val="3"/>', '<w:b/><w:i/>', '<w:next w:val="Normal"/>') +
+      st('Quote', 'Quote', '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="D9A3B8"/></w:pBdr><w:ind w:left="400"/>', '<w:i/><w:color w:val="555555"/>') +
+      st('ListPara', 'List Paragraph', '<w:spacing w:after="60"/><w:ind w:left="360"/>', '') +
+      st('Muted', 'Legenda', '', '<w:color w:val="777777"/><w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      st('Break', 'Quebra', '<w:jc w:val="center"/>', '<w:color w:val="888888"/>') +
+      st('Pics', 'Fotos', '<w:spacing w:before="80" w:after="160"/>', '') +
+      st('Cover', 'Capa', '<w:spacing w:before="400"/><w:jc w:val="center"/>', '') +
+      st('Cell', 'Célula', '<w:spacing w:after="0"/>', '') + '</w:styles>';
+    const files = [
+      ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/>' +
+        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+      ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        media.map(([name], i) => `<Relationship Id="rIdImg${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${name.replace('word/', '')}"/>`).join('') + '</Relationships>'],
+      ['word/styles.xml', styles], ['word/document.xml', doc], ...media];
+    return makeZip(files, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  }
   function wsSelect(g, id) {
     if (ws.flush) ws.flush();
     ws.g = g; ws.id = id || null; $('worldWs').classList.remove('side-open');
@@ -6347,7 +6560,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const page = (g, icon, label, n) => el('button', { type: 'button', class: 'ws-i top', 'aria-current': String(ws.g === g), onclick: () => wsSelect(g) },
       svgIcon(icon), el('span', { class: 't', text: label }), n ? el('span', { class: 'ws-n', text: String(n) }) : '');
     const nRefs = (refsCache[p.id] || []).length;
-    const parts = [search, q ? '' : page('infos', 'info', 'Infos da obra'), q ? '' : page('refs', 'library', 'Referências', nRefs), match(ov) ? item('overview', ov, true) : ''];
+    const parts = [search, q ? '' : page('infos', 'info', 'Infos da obra'), match(ov) ? item('overview', ov, true) : ''];
     wsGroups(p).forEach(grp => {
       const items = grp.list.filter(match);
       if (q && !items.length) return;
@@ -6368,6 +6581,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       el('button', { type: 'button', icon: 'share-2', text: 'Mapa de personagens', 'aria-current': String(ws.g === 'pastas' && worldView === 'mapa'), onclick: () => wsGoWorld('mapa') }),
       el('button', { type: 'button', icon: 'milestone', text: 'Linha do tempo', 'aria-current': String(ws.g === 'pastas' && worldView === 'tempo'), onclick: () => wsGoWorld('tempo') }),
       el('button', { type: 'button', icon: 'lightbulb', text: 'Técnicas (entrevistas)', onclick: () => wsGoWorld('pastas', true) })));
+    if (!q) parts.push(el('div', { class: 'ws-tools ws-refs' }, page('refs', 'library', 'Referências', nRefs)));
     side.replaceChildren(...parts);
   }
   function wsGoWorld(k, tech) {
@@ -6475,15 +6689,15 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       // colar: texto com cara de markdown vira formatado; o resto entra como texto simples
       ed.addEventListener('paste', (ev) => {
         const t = ev.clipboardData && ev.clipboardData.getData('text/plain'); if (t == null) return; ev.preventDefault();
-        if (/^(#{1,4}\s|>\s?|[-*•]\s|\d+[.)]\s|\|.*\|\s*$)|\*\*[^*\n]+\*\*/m.test(t)) { const r = renderMd(t); lockTags(r); document.execCommand('insertHTML', false, r.innerHTML); }
+        if (/^(#{1,4}\s|>\s?|[-*•]\s|\d+[.)]\s|\|.*\|\s*$)|\*\*[^*\n]+\*\*|\[(?:cor|tam)=\w+\]|\[(?:marca|sub)\]/m.test(t)) { const r = renderMd(t); lockTags(r); document.execCommand('insertHTML', false, r.innerHTML); }
         else document.execCommand('insertText', false, t);
         sync(); });
       const cmd = (c, v) => { ed.focus(); document.execCommand(c, false, v == null ? null : v); sync(); paintSel(); };
       const blockOf = () => { const sel = getSelection(); let n = sel && sel.rangeCount ? sel.anchorNode : null; while (n && n !== ed) { if (n.nodeType === 1 && /^(H[1-4]|P|BLOCKQUOTE|LI|TD|TH|DIV|PRE)$/.test(n.tagName)) return n; n = n.parentNode; } return null; };
       const inTag = (tag) => { const sel = getSelection(); let n = sel && sel.rangeCount ? sel.anchorNode : null; while (n && n !== ed) { if (n.nodeType === 1 && n.tagName === tag) return n; n = n.parentNode; } return null; };
-      const size = el('select', { 'aria-label': 'Tamanho do texto', title: 'Tamanho do texto' }, [['p', 'Texto normal'], ['h2', 'Título'], ['h3', 'Subtítulo'], ['h4', 'Tópico']].map(([v, t]) => el('option', { value: v, text: t })));
+      const size = el('select', { 'aria-label': 'Tipo do parágrafo', title: 'Tipo do parágrafo' }, [['p', 'Texto normal'], ['h1', 'Título grande'], ['h2', 'Título'], ['h3', 'Subtítulo'], ['h4', 'Tópico']].map(([v, t]) => el('option', { value: v, text: t })));
       size.addEventListener('change', () => cmd('formatBlock', size.value));
-      const paintSel = () => { if (!ws || document.activeElement !== ed) return; const b = blockOf(); const tg = b ? b.tagName.toLowerCase() : 'p'; size.value = /^h[2-4]$/.test(tg) ? tg : 'p'; };
+      const paintSel = () => { if (!ws || document.activeElement !== ed) return; const b = blockOf(); const tg = b ? b.tagName.toLowerCase() : 'p'; size.value = /^h[1-4]$/.test(tg) ? tg : 'p'; };
       ws.paintSel = paintSel;
       const table = () => {
         const cell = inTag('TD') || inTag('TH');
@@ -6495,6 +6709,45 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
         const box = n && n.previousElementSibling, th = box && box.querySelector('th');
         if (th) { const r = document.createRange(); r.selectNodeContents(th); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
       };
+      // cor, tamanho da letra e marca-texto no trecho selecionado: o navegador marca a seleção com uma cor de mentira
+      // e a marca vira um trecho com a classe certa (por dentro, o mesmo tipo de antes sai)
+      const style = (cat, v) => {
+        ed.focus(); const sel = getSelection();
+        if (!sel.rangeCount || sel.isCollapsed || !ed.contains(sel.anchorNode)) { toast('Selecione o trecho do texto primeiro.'); return; }
+        try { document.execCommand('styleWithCSS', false, false); } catch {}
+        ed.querySelectorAll('font').forEach(f => f.replaceWith(...f.childNodes));
+        document.execCommand('foreColor', false, '#010203');
+        const fonts = [...ed.querySelectorAll('font')]; if (!fonts.length) return;
+        const cls = cat === 'cor' ? 'mdc-c-' + (v || 'none') : cat === 'tam' ? 'mdc-t-' + (v || 'normal') : v ? 'mdc-marca' : 'mdc-semmarca';
+        const same = (k) => cat === 'cor' ? /^mdc-c-/.test(k) : cat === 'tam' ? /^mdc-t-/.test(k) : /^mdc-(sem)?marca$/.test(k);
+        let first = null, last = null;
+        fonts.forEach(f => {
+          f.querySelectorAll('span').forEach(x => { if (x.classList.contains('md-tag')) return;
+            [...x.classList].filter(same).forEach(k => x.classList.remove(k)); if (cat === 'cor') { x.style.color = ''; x.removeAttribute('data-cor'); }
+            if (!x.classList.length && !(x.getAttribute('style') || '').trim() && !x.getAttribute('data-cor')) x.replaceWith(...x.childNodes); });
+          const sp = el('span', { class: cls }); sp.append(...f.childNodes); f.replaceWith(sp); first = first || sp; last = sp;
+        });
+        const r = document.createRange(); r.setStartBefore(first); r.setEndAfter(last); sel.removeAllRanges(); sel.addRange(r);
+        sync(); paintSel();
+      };
+      const pd = (ev) => ev.preventDefault();
+      const letter = el('select', { 'aria-label': 'Tamanho da letra', title: 'Tamanho da letra do trecho selecionado' }, el('option', { value: '', text: 'Letra' }),
+        [['pequeno', 'Pequena'], ['normal', 'Normal'], ['grande', 'Grande'], ['enorme', 'Enorme']].map(([v, t]) => el('option', { value: v, text: t })));
+      letter.addEventListener('change', () => { const v = letter.value; letter.value = ''; if (v) style('tam', v === 'normal' ? null : v); });
+      let pal = null;
+      const palBtn = tb('palette', 'Cor do texto e marca-texto', () => togglePal());
+      const togglePal = () => {
+        if (pal) { pal.remove(); pal = null; palBtn.setAttribute('aria-expanded', 'false'); return; }
+        const pick = (cat, v) => () => { style(cat, v); togglePal(); };
+        pal = el('div', { class: 'ws-pal', role: 'group', 'aria-label': 'Cores' },
+          TEXT_COLORS.map(([k, c]) => el('button', { type: 'button', class: 'sw', title: k[0].toUpperCase() + k.slice(1), 'aria-label': 'Cor ' + k, style: `background:${c}`, onmousedown: pd, onclick: pick('cor', k) })),
+          el('button', { type: 'button', class: 'txt', icon: 'x', text: 'Sem cor', onmousedown: pd, onclick: pick('cor', null) }),
+          el('button', { type: 'button', class: 'txt hl', icon: 'highlighter', text: 'Marca-texto', onmousedown: pd, onclick: pick('marca', true) }),
+          el('button', { type: 'button', class: 'txt', text: 'Tirar o marca-texto', onmousedown: pd, onclick: pick('marca', null) }));
+        palBtn.after(pal); palBtn.setAttribute('aria-expanded', 'true');
+      };
+      palBtn.setAttribute('aria-haspopup', 'true'); palBtn.setAttribute('aria-expanded', 'false');
+      ed.addEventListener('mousedown', () => { if (pal) togglePal(); });
       // etiqueta [PROPOSTA]/[EM ABERTO]: entra como um bloco só, que não se edita por dentro
       const tag = (k, t) => {
         ed.focus(); const sel = getSelection(); if (!sel.rangeCount || !ed.contains(sel.anchorNode)) return;
@@ -6503,7 +6756,9 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
         r.insertNode(sp2); r.insertNode(sp); r.setStartAfter(sp2); r.collapse(true); sel.removeAllRanges(); sel.addRange(r); sync();
       };
       toolEl = el('div', { class: 'ws-tool', role: 'toolbar', 'aria-label': 'Formatação' },
-        size, tb('bold', 'Negrito (Ctrl+B)', () => cmd('bold')), tb('italic', 'Itálico (Ctrl+I)', () => cmd('italic')), el('span', { class: 'sep' }),
+        size, letter, tb('bold', 'Negrito (Ctrl+B)', () => cmd('bold')), tb('italic', 'Itálico (Ctrl+I)', () => cmd('italic')),
+        tb('underline', 'Sublinhado (Ctrl+U)', () => cmd('underline')), tb('strikethrough', 'Riscado', () => cmd('strikeThrough')),
+        el('span', { class: 'ws-palw' }, palBtn), el('span', { class: 'sep' }),
         tb('list', 'Lista', () => cmd('insertUnorderedList')), tb('list-ordered', 'Lista numerada', () => cmd('insertOrderedList')),
         tb('quote', 'Citação', () => cmd('formatBlock', inTag('BLOCKQUOTE') ? 'p' : 'blockquote')),
         tb('table', 'Tabela (com o cursor numa tabela: nova linha)', table), tb('minus', 'Separador', () => cmd('insertHTML', '<hr><p><br></p>')),
@@ -8592,7 +8847,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     if (!speller) return [];
     const mine = new Set((p.dict || []).map(x => x.toLocaleLowerCase('pt-BR'))), known = knownNames(p), out = [];
     // não confere o que está dentro das marcas de cor
-    const masked = text.replace(/\[cor=[^\]]*\]|\[\/cor\]/g, m => ' '.repeat(m.length));
+    const masked = text.replace(/\[(?:cor|tam)=[^\]]*\]|\[\/(?:cor|tam|marca|sub)\]|\[(?:marca|sub)\]/g, m => ' '.repeat(m.length));
     // palavra com maiúscula que se repete no texto é nome (Tyr, Rex), mesmo no começo da frase
     const capCount = new Map(); (masked.match(/(?<![\p{L}])\p{Lu}\p{Ll}+(?![\p{L}])/gu) || []).forEach(w => capCount.set(w, (capCount.get(w) || 0) + 1));
     const re = /\p{L}+(?:[-'’]\p{L}+)*/gu; let m;
@@ -10866,7 +11121,10 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       const t = c.tagName;
       if (t === 'BR') { out += '\n'; return; }
       if (c.classList.contains('md-tag')) { out += c.classList.contains('aberto') ? '[EM ABERTO]' : '[PROPOSTA]'; return; }
-      const inner = inl([...c.childNodes]);
+      let inner = inl([...c.childNodes]);
+      const sty = BLOCK.test(t) ? [] : mdStyOf(c);
+      if (sty.length) { if (inner.trim()) sty.forEach(st => { inner = mdWrapTag(inner, st.cat, st.open, st.close); }); out += inner; return; }
+      if ((t === 'S' || t === 'STRIKE' || t === 'DEL') && inner.trim() && !/\n/.test(inner.trim())) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(inner); out += m[1] + '~~' + m[2].replace(/~~/g, '') + '~~' + m[3]; return; }
       const fw = (c.style && c.style.fontWeight) || '', bold = t === 'B' || t === 'STRONG' || fw === 'bold' || +fw >= 600;
       const ital = t === 'I' || t === 'EM' || (c.style && c.style.fontStyle === 'italic');
       if ((bold || ital) && inner.trim() && !/\n/.test(inner.trim())) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(inner), mk = bold ? '**' : '*'; out += m[1] + mk + m[2].replace(/\*\*/g, '') + mk + m[3]; return; }
@@ -10895,7 +11153,56 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       });
       flush(); };
     walk(root);
-    return blocks.join('\n\n');
+    return blocks.join('\n\n').replace(/\uE000\/?\w+\uE001/g, '');
+  }
+  function mdTokNode(x, tagText) {
+    let n = document.createDocumentFragment(); tagText(x.t, n);
+    const wrap = (e) => { e.append(n); n = e; };
+    if (x.u) wrap(el('u')); if (x.s) wrap(el('s')); if (x.i) wrap(el('em')); if (x.b) wrap(el('strong'));
+    if (x.h) wrap(el('span', { class: 'mdc-marca' }));
+    if (/^(pequeno|grande|enorme)$/.test(x.z || '')) wrap(el('span', { class: 'mdc-t-' + x.z }));
+    if (x.c) { const sp = x.cn ? el('span', { class: 'mdc-c-' + x.cn }) : el('span', { 'data-cor': x.c }); if (!x.cn) sp.style.color = x.c; wrap(sp); }
+    return n;
+  }
+  // pedaços vizinhos com a mesma cor/tamanho/marca viram um só (o texto salvo fica mais limpo)
+  function mdMergeSpans(root) {
+    root.querySelectorAll('span[class^="mdc-"], span[data-cor]').forEach(sp => {
+      if (!sp.isConnected) return;
+      let nx = sp.nextSibling;
+      while (nx && nx.nodeType === 1 && nx.tagName === 'SPAN' && nx.className === sp.className && nx.getAttribute('style') === sp.getAttribute('style') && nx.getAttribute('data-cor') === sp.getAttribute('data-cor')) {
+        sp.append(...nx.childNodes); const r = nx; nx = nx.nextSibling; r.remove();
+      }
+    });
+  }
+  // editor formatado -> markdown: um trecho com cor, tamanho, marca-texto ou sublinhado
+  // (por dentro de outro do mesmo tipo, só o de dentro vale; \uE000 marca um "sem cor"/"normal" até o fim)
+  const MDT_RE = /(\*\*|\*|~~|\n|\[(?:cor|tam)=[#\w]+\]|\[(?:marca|sub)\]|\[\/(?:cor|tam|marca|sub)\]|\uE000\/?\w+\uE001)/;
+  const MDT_TOK = new RegExp('^' + MDT_RE.source + '$');
+  function mdWrapTag(s, cat, open, close) {
+    const isOpen = (x) => x === `\uE000${cat}\uE001` || x.startsWith(`[${cat}=`) || x === `[${cat}]`, isClose = (x) => x === `[/${cat}]` || x === `\uE000/${cat}\uE001`;
+    const pad = (x) => { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(x); return m[2] ? m[1] + open + m[2] + close + m[3] : x; };
+    const parts = s.split(MDT_RE);
+    if (!parts.some(x => x && (isOpen(x) || isClose(x))) && !/\n/.test(s)) return pad(s);
+    let depth = 0;
+    return parts.map(x => {
+      if (!x) return x;
+      if (isOpen(x)) { depth++; return x; }
+      if (isClose(x)) { depth = Math.max(0, depth - 1); return x; }
+      if (MDT_TOK.test(x) || depth || !x.trim()) return x;
+      return pad(x);
+    }).join('');
+  }
+  function mdStyOf(c) {
+    const out = [], t = c.tagName;
+    const add = (cat, v) => out.push(v == null ? { cat, open: `\uE000${cat}\uE001`, close: `\uE000/${cat}\uE001` } : { cat, open: v === true ? `[${cat}]` : `[${cat}=${v}]`, close: `[/${cat}]` });
+    if (t === 'U') add('sub', true);
+    (c.classList ? [...c.classList] : []).forEach(k => { let m;
+      if ((m = /^mdc-c-(\w+)$/.exec(k))) add('cor', m[1] === 'none' ? null : m[1]);
+      else if ((m = /^mdc-t-(\w+)$/.exec(k))) add('tam', m[1] === 'normal' ? null : m[1]);
+      else if (k === 'mdc-marca') add('marca', true);
+      else if (k === 'mdc-semmarca') add('marca', null); });
+    if (c.getAttribute && c.getAttribute('data-cor') && !out.some(x => x.cat === 'cor')) add('cor', c.getAttribute('data-cor'));
+    return out;
   }
   function renderMd(md) {
     const box = el('div', { class: 'bible-md' });
@@ -10904,7 +11211,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       if (x === '[PROPOSTA]') f.append(el('span', { class: 'md-tag proposta', text: 'PROPOSTA' }));
       else if (x === '[EM ABERTO]') f.append(el('span', { class: 'md-tag aberto', text: 'EM ABERTO' }));
       else f.append(document.createTextNode(x)); });
-    const inline = (txt) => { const f = document.createDocumentFragment(); parseMd(txt).forEach(x => { if (x.b || x.i) { const n = el(x.b ? 'strong' : 'em'); tagText(x.t, n); f.append(n); } else tagText(x.t, f); }); return f; };
+    const inline = (txt) => { const f = document.createDocumentFragment(); parseMd(txt).forEach(x => f.append(mdTokNode(x, tagText))); return f; };
     let list = null, para = [], rows = [];
     const flushTable = () => {
       if (!rows.length) return;
@@ -10936,6 +11243,7 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
       list = null; para.push(line);
     });
     flush();
+    mdMergeSpans(box);
     // citações seguidas viram um bloco só
     box.querySelectorAll('blockquote + blockquote').forEach(q => { const prev = q.previousElementSibling; prev.append(el('br'), ...q.childNodes); q.remove(); });
     return box;

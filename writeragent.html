@@ -443,6 +443,11 @@
   .ws-pal .sw { min-height: 34px; border-radius: 8px; border: 2px solid transparent; padding: 0; }
   .ws-pal .sw:hover { border-color: var(--text); }
   .ws-pal .txt { grid-column: span 4; justify-content: flex-start; min-height: 34px; font-size: .88rem; }
+  .ws-tblpop { width: 250px; grid-template-columns: repeat(5, 1fr); }
+  .ws-tblpop .ttl { grid-column: 1 / -1; font-size: .88rem; color: var(--muted); padding: 2px 2px 4px; }
+  .ws-tblpop .n { min-height: 40px; font-size: 1rem; font-weight: 600; justify-content: center; }
+  .ws-tblpop .txt { grid-column: 1 / -1; }
+  .ws-tblpop .txt:disabled { opacity: .45; }
   .ws-pal .hl { background: rgba(255, 214, 10, .42); }
   .ws-exp { position: fixed; right: 12px; z-index: 30; width: min(320px, calc(100vw - 24px)); padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: 0 12px 36px rgba(0,0,0,.4); display: grid; gap: 8px; }
   .ws-exp p { margin: 0 0 4px; font-size: .88rem; }
@@ -6675,6 +6680,18 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
     const words = el('span', { class: 'muted', style: 'font-size:.85rem' });
     const paintWords = () => { words.textContent = `${fmtNum(countWords(mdPlain(e.text || '')))} palavras`; };
     const tb = (icon, label, fn) => el('button', { type: 'button', icon, title: label, 'aria-label': label, onmousedown: (ev) => ev.preventDefault(), onclick: fn });
+    // menu pequeno embaixo de um botão da barra (abre e fecha no mesmo botão; fecha ao clicar fora ou com Esc)
+    const tbPop = (btn, label, build) => {
+      const old = btn.parentNode.querySelector(':scope > .ws-pal'); if (old) { old.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
+      const close = () => { pop.remove(); btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('mousedown', off, true); };
+      const off = (ev) => { if (!pop.isConnected) return document.removeEventListener('mousedown', off, true); if (!pop.contains(ev.target) && !btn.contains(ev.target)) close(); };
+      const pop = el('div', { class: 'ws-pal ws-tblpop', role: 'group', 'aria-label': label, onkeydown: (ev) => { if (ev.key === 'Escape') { close(); btn.focus(); } } }, build(close));
+      btn.after(pop); btn.setAttribute('aria-expanded', 'true'); document.addEventListener('mousedown', off, true);
+      const r = pop.getBoundingClientRect(), over = r.right - (document.documentElement.clientWidth - 8); if (over > 0) pop.style.left = -over + 'px';
+    };
+    const tblBtn = (fn) => { const b = tb('table', 'Tabela', () => fn(b)); b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false'); return b; };
+    const colPick = (go) => [el('div', { class: 'ttl', text: 'Nova tabela: quantas colunas?' }),
+      ...[1, 2, 3, 4, 5].map(n => el('button', { type: 'button', class: 'n', text: String(n), title: n + (n > 1 ? ' colunas' : ' coluna'), 'aria-label': 'Tabela com ' + n + (n > 1 ? ' colunas' : ' coluna'), onmousedown: (ev) => ev.preventDefault(), onclick: () => go(n) }))];
     const modeSeg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Modo do editor' }, [['rich', 'type', 'Formatado'], ['md', 'file-text', 'Markdown']].map(([k, ic, t]) =>
       el('button', { type: 'button', icon: ic, text: t, title: k === 'md' ? 'O texto puro, com ** e #' : 'Vê a formatação enquanto escreve', 'aria-pressed': String(ws.mode === k), onclick: () => { if (ws.flush) ws.flush(); ws.mode = k; local.set('fanfic.wsMode', k); renderWsMain(); } })));
     let bodyEl, toolEl, fit = () => {};
@@ -6714,16 +6731,40 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
       size.addEventListener('change', () => cmd('formatBlock', size.value));
       const paintSel = () => { if (!ws || document.activeElement !== ed) return; const b = blockOf(); const tg = b ? b.tagName.toLowerCase() : 'p'; size.value = /^h[1-4]$/.test(tg) ? tg : 'p'; };
       ws.paintSel = paintSel;
-      const table = () => {
-        const cell = inTag('TD') || inTag('TH');
-        if (cell) { const row = cell.parentNode, nr = row.cloneNode(true); [...nr.cells].forEach(c => { const td = el('td'); td.append(el('br')); c.replaceWith(td); });
-          const tbody = row.closest('table').tBodies[0] || row.parentNode; if (row.parentNode.tagName === 'THEAD') tbody.prepend(nr); else row.after(nr); sync(); return; }
-        cmd('insertHTML', '<div class="md-table"><table><thead><tr><th>Coluna</th><th>Coluna</th></tr></thead><tbody><tr><td><br></td><td><br></td></tr><tr><td><br></td><td><br></td></tr></tbody></table></div><p><br></p>');
+      const newTable = (n) => {
+        const hd = Array.from({ length: n }, () => '<th>Coluna</th>').join(''), rw = '<tr>' + Array.from({ length: n }, () => '<td><br></td>').join('') + '</tr>';
+        cmd('insertHTML', `<div class="md-table"><table><thead><tr>${hd}</tr></thead><tbody>${rw}${rw}</tbody></table></div><p><br></p>`);
         // o cursor vai para o primeiro título da tabela nova, já selecionado para trocar
-        const s0 = getSelection(); let n = s0.rangeCount ? s0.anchorNode : null; while (n && n.parentNode !== ed) n = n.parentNode;
-        const box = n && n.previousElementSibling, th = box && box.querySelector('th');
+        const s0 = getSelection(); let nd = s0.rangeCount ? s0.anchorNode : null; while (nd && nd.parentNode !== ed) nd = nd.parentNode;
+        const box = nd && nd.previousElementSibling, th = box && box.querySelector('th');
         if (th) { const r = document.createRange(); r.selectNodeContents(th); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
       };
+      const putIn = (c) => { if (!c) return; ed.focus(); const r = document.createRange(); r.selectNodeContents(c); r.collapse(true); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+      const tblOps = (cell, close) => {
+        const tbl = cell.closest('table'), row = cell.parentNode, ci = cell.cellIndex, rows = () => [...tbl.rows], cols = Math.max(...rows().map(r => r.cells.length));
+        const head = row.parentNode.tagName === 'THEAD', box = tbl.closest('.md-table') || tbl;
+        const done = (c) => { sync(); putIn(c); };
+        return [
+          el('div', { class: 'ttl', text: `Esta tabela: ${cols} ${cols > 1 ? 'colunas' : 'coluna'}` }),
+          ['plus', 'Linha embaixo', false, () => { const nr = el('tr'); for (let i = 0; i < row.cells.length; i++) nr.append(el('td', {}, el('br')));
+            const tbody = tbl.tBodies[0] || tbl.appendChild(el('tbody')); if (head) tbody.prepend(nr); else row.after(nr); done(nr.cells[ci] || nr.cells[0]); }],
+          ['plus', 'Coluna à direita', cols >= 5, () => { rows().forEach(r => { const h = r.parentNode.tagName === 'THEAD', c = el(h ? 'th' : 'td'); if (h) c.textContent = 'Coluna'; else c.append(el('br'));
+            const ref = r.cells[ci]; if (ref) ref.after(c); else r.append(c); }); done(row.cells[ci + 1]); }],
+          ['minus', 'Tirar esta linha', head, () => { const nx = row.nextElementSibling || row.previousElementSibling; row.remove(); done(nx && nx.cells[Math.min(ci, nx.cells.length - 1)]); }],
+          ['minus', 'Tirar esta coluna', false, () => { if (cols <= 1) { const p = box.nextElementSibling; box.remove(); return done(p); }
+            rows().forEach(r => { const c = r.cells[ci]; if (c) c.remove(); }); done(row.cells[Math.max(0, ci - 1)]); }],
+          ['trash-2', 'Apagar a tabela', false, () => { const p = box.nextElementSibling || box.previousElementSibling; box.remove(); done(p); }],
+        ].map(x => x.nodeType ? x : el('button', { type: 'button', class: 'txt', icon: x[0], text: x[1], disabled: x[2] || null, title: x[1] === 'Coluna à direita' && x[2] ? 'Até 5 colunas' : null, onmousedown: (ev) => ev.preventDefault(), onclick: () => { close(); x[3](); } }));
+      };
+      // Tab anda pelas células (Shift+Tab volta); na última célula, Tab cria uma linha nova
+      ed.addEventListener('keydown', (ev) => { if (ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+        const cell = inTag('TD') || inTag('TH'); if (!cell) return; ev.preventDefault();
+        const all = [...cell.closest('table').querySelectorAll('th, td')], i = all.indexOf(cell);
+        let nx = all[i + (ev.shiftKey ? -1 : 1)];
+        if (!nx && !ev.shiftKey) { const nr = el('tr'); for (let k = 0; k < cell.parentNode.cells.length; k++) nr.append(el('td', {}, el('br'))); cell.parentNode.after(nr); nx = nr.cells[0]; sync(); }
+        if (nx) { const r = document.createRange(); r.selectNodeContents(nx); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } });
+      const table = (btn) => { const cell = inTag('TD') || inTag('TH');
+        tbPop(btn, 'Tabela', (close) => cell ? tblOps(cell, close) : colPick((n) => { close(); newTable(n); })); };
       // cor, tamanho da letra e marca-texto no trecho selecionado: o navegador marca a seleção com uma cor de mentira
       // e a marca vira um trecho com a classe certa (por dentro, o mesmo tipo de antes sai)
       const style = (cat, v) => {
@@ -6776,7 +6817,7 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
         el('span', { class: 'ws-palw' }, palBtn), el('span', { class: 'sep' }),
         tb('list', 'Lista', () => cmd('insertUnorderedList')), tb('list-ordered', 'Lista numerada', () => cmd('insertOrderedList')),
         tb('quote', 'Citação', () => cmd('formatBlock', inTag('BLOCKQUOTE') ? 'p' : 'blockquote')),
-        tb('table', 'Tabela (com o cursor numa tabela: nova linha)', table), tb('minus', 'Separador', () => cmd('insertHTML', '<hr><p><br></p>')),
+        el('span', { class: 'ws-palw' }, tblBtn(table)), tb('minus', 'Separador', () => cmd('insertHTML', '<hr><p><br></p>')),
         el('span', { class: 'sep' }),
         el('button', { type: 'button', title: 'Marcar como proposta', onmousedown: (ev) => ev.preventDefault(), onclick: () => tag('proposta', 'PROPOSTA'), text: 'Proposta' }),
         el('button', { type: 'button', title: 'Marcar como em aberto', onmousedown: (ev) => ev.preventDefault(), onclick: () => tag('aberto', 'EM ABERTO'), text: 'Em aberto' }),
@@ -6803,7 +6844,7 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
           tb('heading', 'Título de seção', () => lines(tog('## '))), el('button', { type: 'button', title: 'Subtítulo', onmousedown: (ev) => ev.preventDefault(), onclick: () => lines(tog('### ')), text: 'H3' }),
           tb('bold', 'Negrito', () => wrap('**', '**', 'texto')), tb('italic', 'Itálico', () => wrap('*', '*', 'texto')), el('span', { class: 'sep' }),
           tb('list', 'Lista', () => lines(tog('- '))), tb('list-ordered', 'Lista numerada', () => { let n = 0; lines(l => /^\d+[.)]\s+/.test(l) ? l.replace(/^\d+[.)]\s+/, '') : `${++n}. ${l}`); }),
-          tb('quote', 'Citação', () => lines(tog('> '))), tb('table', 'Tabela', () => block('| Coluna | Coluna |\n| --- | --- |\n|  |  |\n|  |  |')), tb('minus', 'Separador', () => block('---')),
+          tb('quote', 'Citação', () => lines(tog('> '))), el('span', { class: 'ws-palw' }, tblBtn((b) => tbPop(b, 'Tabela', (close) => colPick((n) => { close(); const r = (c) => '| ' + Array(n).fill(c).join(' | ') + ' |'; block([r('Coluna'), r('---'), r(' '), r(' ')].join('\n')); })))), tb('minus', 'Separador', () => block('---')),
           el('span', { class: 'sep' }),
           el('button', { type: 'button', title: 'Marcar como proposta', onmousedown: (ev) => ev.preventDefault(), onclick: () => wrap('[PROPOSTA] ', '', ''), text: 'Proposta' }),
           el('button', { type: 'button', title: 'Marcar como em aberto', onmousedown: (ev) => ev.preventDefault(), onclick: () => wrap('[EM ABERTO] ', '', ''), text: 'Em aberto' })],

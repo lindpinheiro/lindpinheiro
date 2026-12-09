@@ -443,6 +443,13 @@
   .ws-pal .sw { min-height: 34px; border-radius: 8px; border: 2px solid transparent; padding: 0; }
   .ws-pal .sw:hover { border-color: var(--text); }
   .ws-pal .txt { grid-column: span 4; justify-content: flex-start; min-height: 34px; font-size: .88rem; }
+  .ws-richw { position: relative; }
+  .ws-rich .md-table.tb-on { margin-bottom: calc(var(--tbh, 40px) + 18px); }
+  .ws-tblbar { position: absolute; z-index: 2; right: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ws-tblbar[hidden] { display: none; }
+  .ws-tblbar .tbb { min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: .95rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .ws-tblbar .tbb.rm { color: var(--muted); }
+  .ws-tblbar .tbb:disabled { opacity: .4; }
   .ws-tblpop { width: 250px; grid-template-columns: repeat(5, 1fr); }
   .ws-tblpop .ttl { grid-column: 1 / -1; font-size: .88rem; color: var(--muted); padding: 2px 2px 4px; }
   .ws-tblpop .n { min-height: 40px; font-size: 1rem; font-weight: 600; justify-content: center; }
@@ -6730,7 +6737,7 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
       const size = el('select', { 'aria-label': 'Tipo do parágrafo', title: 'Tipo do parágrafo' }, [['p', 'Texto normal'], ['h1', 'Título grande'], ['h2', 'Título'], ['h3', 'Subtítulo'], ['h4', 'Tópico']].map(([v, t]) => el('option', { value: v, text: t })));
       size.addEventListener('change', () => cmd('formatBlock', size.value));
       const paintSel = () => { if (!ws || document.activeElement !== ed) return; const b = blockOf(); const tg = b ? b.tagName.toLowerCase() : 'p'; size.value = /^h[1-4]$/.test(tg) ? tg : 'p'; };
-      ws.paintSel = paintSel;
+      ws.paintSel = () => { paintSel(); placeBar(); };
       const newTable = (n) => {
         const hd = Array.from({ length: n }, () => '<th>Coluna</th>').join(''), rw = '<tr>' + Array.from({ length: n }, () => '<td><br></td>').join('') + '</tr>';
         cmd('insertHTML', `<div class="md-table"><table><thead><tr>${hd}</tr></thead><tbody>${rw}${rw}</tbody></table></div><p><br></p>`);
@@ -6740,22 +6747,41 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
         if (th) { const r = document.createRange(); r.selectNodeContents(th); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
       };
       const putIn = (c) => { if (!c) return; ed.focus(); const r = document.createRange(); r.selectNodeContents(c); r.collapse(true); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
-      const tblOps = (cell, close) => {
+      // ações de uma tabela a partir da célula do cursor: [ícone, nome, nome curto, desativado, fazer]
+      const tblActs = (cell) => {
         const tbl = cell.closest('table'), row = cell.parentNode, ci = cell.cellIndex, rows = () => [...tbl.rows], cols = Math.max(...rows().map(r => r.cells.length));
         const head = row.parentNode.tagName === 'THEAD', box = tbl.closest('.md-table') || tbl;
         const done = (c) => { sync(); putIn(c); };
-        return [
-          el('div', { class: 'ttl', text: `Esta tabela: ${cols} ${cols > 1 ? 'colunas' : 'coluna'}` }),
-          ['plus', 'Linha embaixo', false, () => { const nr = el('tr'); for (let i = 0; i < row.cells.length; i++) nr.append(el('td', {}, el('br')));
+        return { cols, acts: [
+          ['plus', 'Linha embaixo', 'Linha', false, () => { const nr = el('tr'); for (let i = 0; i < row.cells.length; i++) nr.append(el('td', {}, el('br')));
             const tbody = tbl.tBodies[0] || tbl.appendChild(el('tbody')); if (head) tbody.prepend(nr); else row.after(nr); done(nr.cells[ci] || nr.cells[0]); }],
-          ['plus', 'Coluna à direita', cols >= 5, () => { rows().forEach(r => { const h = r.parentNode.tagName === 'THEAD', c = el(h ? 'th' : 'td'); if (h) c.textContent = 'Coluna'; else c.append(el('br'));
+          ['minus', 'Tirar esta linha', 'Linha', head, () => { const nx = row.nextElementSibling || row.previousElementSibling || (tbl.tHead && tbl.tHead.rows[0]); row.remove(); done(nx && nx.cells[Math.min(ci, nx.cells.length - 1)]); }],
+          ['plus', 'Coluna à direita', 'Coluna', cols >= 5, () => { rows().forEach(r => { const h = r.parentNode.tagName === 'THEAD', c = el(h ? 'th' : 'td'); if (h) c.textContent = 'Coluna'; else c.append(el('br'));
             const ref = r.cells[ci]; if (ref) ref.after(c); else r.append(c); }); done(row.cells[ci + 1]); }],
-          ['minus', 'Tirar esta linha', head, () => { const nx = row.nextElementSibling || row.previousElementSibling; row.remove(); done(nx && nx.cells[Math.min(ci, nx.cells.length - 1)]); }],
-          ['minus', 'Tirar esta coluna', false, () => { if (cols <= 1) { const p = box.nextElementSibling; box.remove(); return done(p); }
+          ['minus', 'Tirar esta coluna', 'Coluna', false, () => { if (cols <= 1) { const p = box.nextElementSibling; box.remove(); return done(p); }
             rows().forEach(r => { const c = r.cells[ci]; if (c) c.remove(); }); done(row.cells[Math.max(0, ci - 1)]); }],
-          ['trash-2', 'Apagar a tabela', false, () => { const p = box.nextElementSibling || box.previousElementSibling; box.remove(); done(p); }],
-        ].map(x => x.nodeType ? x : el('button', { type: 'button', class: 'txt', icon: x[0], text: x[1], disabled: x[2] || null, title: x[1] === 'Coluna à direita' && x[2] ? 'Até 5 colunas' : null, onmousedown: (ev) => ev.preventDefault(), onclick: () => { close(); x[3](); } }));
+          ['trash-2', 'Apagar a tabela', 'Apagar', false, () => { const p = box.nextElementSibling || box.previousElementSibling; box.remove(); done(p); }],
+        ] };
       };
+      const actBtn = (x, cls, short, after) => el('button', { type: 'button', class: cls, icon: x[0], text: short ? x[2] : x[1], 'aria-label': x[1], disabled: x[3] || null,
+        title: x[3] ? (x[0] === 'plus' ? 'Até 5 colunas' : 'O cabeçalho não sai') : x[1], onmousedown: (ev) => ev.preventDefault(), onclick: () => { after && after(); x[4](); } });
+      const tblOps = (cell, close) => { const { cols, acts } = tblActs(cell);
+        return [el('div', { class: 'ttl', text: `Esta tabela: ${cols} ${cols > 1 ? 'colunas' : 'coluna'}` }), ...acts.map(x => actBtn(x, 'txt', false, close))]; };
+      // botões embaixo da tabela onde está o cursor: + linha, − linha, + coluna, − coluna
+      const tblBar = el('div', { class: 'ws-tblbar', role: 'toolbar', 'aria-label': 'Linhas e colunas da tabela', hidden: true });
+      const placeBar = () => {
+        const cell = document.activeElement === ed && (inTag('TD') || inTag('TH'));
+        ed.querySelectorAll('.md-table.tb-on').forEach(b => { if (!cell || !b.contains(cell)) { b.classList.remove('tb-on'); b.style.removeProperty('--tbh'); if (!b.getAttribute('style')) b.removeAttribute('style'); } });
+        if (!cell) { tblBar.hidden = true; return; }
+        const box = cell.closest('.md-table') || cell.closest('table'); box.classList.add('tb-on');
+        const { acts } = tblActs(cell);
+        tblBar.replaceChildren(...acts.slice(0, 4).map(x => actBtn(x, 'tbb' + (x[0] === 'minus' ? ' rm' : ''), true)));
+        tblBar.hidden = false; box.style.setProperty('--tbh', tblBar.offsetHeight + 'px');
+        tblBar.style.top = (ed.offsetTop + box.offsetTop + box.offsetHeight + 8) + 'px';
+        tblBar.style.left = (ed.offsetLeft + box.offsetLeft) + 'px';
+      };
+      ed.addEventListener('blur', () => setTimeout(placeBar, 0));
+      ed.addEventListener('input', () => placeBar());
       // Tab anda pelas células (Shift+Tab volta); na última célula, Tab cria uma linha nova
       ed.addEventListener('keydown', (ev) => { if (ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
         const cell = inTag('TD') || inTag('TH'); if (!cell) return; ev.preventDefault();
@@ -6822,7 +6848,7 @@ ${TEXT_COLORS.map(([k, c]) => `.mdc-c-${k}{color:${c}}`).join('')}`;
         el('button', { type: 'button', title: 'Marcar como proposta', onmousedown: (ev) => ev.preventDefault(), onclick: () => tag('proposta', 'PROPOSTA'), text: 'Proposta' }),
         el('button', { type: 'button', title: 'Marcar como em aberto', onmousedown: (ev) => ev.preventDefault(), onclick: () => tag('aberto', 'EM ABERTO'), text: 'Em aberto' }),
         el('span', { class: 'grow' }), modeSeg);
-      bodyEl = ed;
+      bodyEl = el('div', { class: 'ws-richw' }, ed, tblBar);
     } else {
       // ferramentas de texto (markdown)
       const ta = el('textarea', { class: 'ws-text', 'aria-label': 'Texto', placeholder: isOv ? 'A visão geral do seu mundo: premissa, gênero, tom, como tudo funciona, o que está decidido e o que falta decidir. Pode ser longo, com títulos, listas, tabelas e citações.' : 'Escreva tudo sobre este item. Pode ser longo.' });

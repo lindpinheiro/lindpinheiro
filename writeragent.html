@@ -587,6 +587,20 @@
   .entry-title, .entry-preview { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .entry-preview { font-weight: 400; font-size: .85rem; color: var(--muted); }
   .add-wrap { position: relative; }
+  .ch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+  .ch-head .ch-count { flex: none; }
+  .ovf-row { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; min-width: 0; }
+  .ovf-row > button, .ovf-row > .ovf-wrap { flex: none; }
+  .ovf-row > [hidden] { display: none; }
+  .ch-acts { flex: 1 1 360px; justify-content: flex-end; }
+  @media (max-width: 900px) {
+    .ch-acts { flex-basis: 100%; justify-content: flex-start; }
+    .fab-wrap { position: fixed; right: 16px; bottom: calc(18px + var(--dockh, 0px) + env(safe-area-inset-bottom, 0px)); z-index: 8; }
+    .fab-wrap > button { min-height: 58px; padding: 0 22px; border-radius: 18px; font-size: 1.05rem; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+    .fab-wrap > button > .icon:nth-of-type(2) { display: none; }
+    .fab-wrap > .menu { top: auto; bottom: calc(100% + 10px); }
+    #tab-capitulos:has(.fab-wrap) { padding-bottom: 96px; }
+  }
   .add-menu { width: min(300px, calc(100vw - 48px)); }
   .add-menu .mi-sub { white-space: normal; }
   #entryDlg:not(.fullpage) { width: min(820px, calc(100vw - 24px)); }
@@ -1760,6 +1774,11 @@
   <div id="alertZone"></div>
   <div class="bar" id="bar" hidden><div class="bar-inner" id="barInner"></div></div>
 </div>
+<script>
+  // altura da área fixa de baixo, para o botão flutuante ficar acima dela
+  (function () { const d = document.querySelector('.dock'); if (!d || !window.ResizeObserver) return;
+    new ResizeObserver(() => document.documentElement.style.setProperty('--dockh', d.offsetHeight + 'px')).observe(d); })();
+</script>
 
 <!-- Sincronização com Dropbox -->
 <dialog id="syncDlg" aria-labelledby="syncTitle">
@@ -4513,14 +4532,16 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     const total = p.chapters.reduce((n, c) => n + countWords(c.text), 0);
     sec.append(el('div', { class: 'seg ch-views', role: 'group', 'aria-label': 'Ver os capítulos como' },
       [['lista', 'list', 'Lista'], ['mural', 'layout-grid', 'Mural']].map(([k, ic, t]) => el('button', { type: 'button', icon: ic, text: t, 'aria-pressed': String(chView === k), onclick: () => { chView = k; local.set('fanfic.chView', k); renderChapters(); } }))));
-    sec.append(el('div', { class: 'row', style: 'justify-content:space-between;margin-bottom:12px' },
-      el('span', { class: 'muted', text: `${p.chapters.length} capítulo(s) · ${fmtNum(total)} palavras` }),
-      el('div', { class: 'row' },
-        el('button', { icon: 'search', text: 'Buscar', title: 'Buscar e substituir em todos os capítulos (Ctrl+Shift+F)', onclick: () => openFind(p) }),
-        el('button', { icon: 'bar-chart', text: 'Estatísticas', onclick: () => openStats(p) }),
-        el('button', { icon: 'copy', text: 'Copiar tudo', onclick: () => copyWholeStory(p) }),
-        el('button', { icon: 'book-open', text: 'Baixar / diagramar', onclick: () => openLayout(p) }),
-        writeButton(p))));
+    // no celular, "Novo capítulo" flutua no canto; as outras ações ficam numa linha e o que não couber vai para o "⋯"
+    const fab = writeButton(p); fab.classList.add('fab-wrap');
+    sec.append(el('div', { class: 'ch-head' },
+      el('span', { class: 'muted ch-count', text: `${p.chapters.length} capítulo(s) · ${fmtNum(total)} palavras` }),
+      ovfRow([
+        ['search', 'Buscar', () => openFind(p), 'Buscar e substituir em todos os capítulos (Ctrl+Shift+F)'],
+        ['bar-chart', 'Estatísticas', () => openStats(p)],
+        ['copy', 'Copiar tudo', () => copyWholeStory(p)],
+        ['book-open', 'Baixar / diagramar', () => openLayout(p)]], 'ch-acts'),
+      fab));
 
     sec.append(goalStrip(p));
     if (chView === 'mural') { sec.append(chapterBoard(p)); return; }
@@ -4604,6 +4625,30 @@ Devolva apenas o que foi pedido, sem títulos, comentários, avisos ou explicaç
     });
   }
 
+  // linha de botões que nunca quebra: os que não cabem saem da linha e aparecem no menu "⋯"
+  function ovfRow(items, cls) {
+    const btns = items.map(([ic, t, fn, title]) => el('button', { type: 'button', icon: ic, text: t, title: title || null, onclick: fn }));
+    const menu = el('div', { class: 'menu add-menu more-menu', role: 'menu', hidden: true });
+    const moreBtn = el('button', { type: 'button', class: 'ovf-more', icon: 'ellipsis', 'aria-label': 'Mais ações', title: 'Mais ações', 'aria-haspopup': 'menu', 'aria-expanded': 'false',
+      onclick: (ev) => { ev.stopPropagation(); const open = menu.hidden; closeAddMenus(menu); menu.hidden = !open; moreBtn.setAttribute('aria-expanded', String(open)); if (open) menu.querySelector('button')?.focus(); } });
+    menu.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { closeAddMenus(); moreBtn.focus(); } });
+    const more = el('div', { class: 'add-wrap ovf-wrap' }, moreBtn, menu);
+    const row = el('div', { class: 'ovf-row' + (cls ? ' ' + cls : '') }, ...btns, more);
+    let lastW = -1;
+    const fit = () => {
+      const w = row.clientWidth; if (!w || w === lastW) return; lastW = w;
+      btns.forEach(b => { b.hidden = false; }); more.hidden = true;
+      const gap = parseFloat(getComputedStyle(row).columnGap) || 0, widths = btns.map(b => b.offsetWidth);
+      const sum = (n) => widths.slice(0, n).reduce((a, x) => a + x, 0) + gap * Math.max(0, n - 1);
+      let n = btns.length;
+      if (sum(n) > w) { more.hidden = false; const mw = moreBtn.offsetWidth + gap; while (n > 0 && sum(n) + mw > w) n--; }
+      btns.forEach((b, i) => { b.hidden = i >= n; });
+      menu.replaceChildren(...items.slice(n).map(([ic, t, fn]) => el('button', { role: 'menuitem', class: 'menu-item', onclick: () => { closeAddMenus(); fn(); } },
+        el('span', { class: 'mi-ico' }, svgIcon(ic)), el('span', { class: 'mi-text' }, el('span', { class: 'mi-label', text: t })))));
+    };
+    if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(fit)).observe(row);
+    return row;
+  }
   // botão "Escrever o capítulo N" (no celular, "Escrever cap. N")
   function writeButton(p, primary = true) {
     const n = p.chapters.length + 1;

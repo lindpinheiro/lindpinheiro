@@ -136,8 +136,12 @@ h1.titulo{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:
 .etapas a{flex:none;display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600;font-size:.97rem;line-height:1.2}
 .etapas a small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
 .etapas a .n{width:28px;height:28px;border-radius:7px;background:var(--box);color:var(--box-ink);display:grid;place-items:center;font-size:.85rem;flex:none}
+.etapas a.feita .n{background:var(--D-bg);color:var(--D-fg)}
 .etapas a.ativa{background:var(--teal-bg);border-color:var(--teal-solid)}
 .etapas a.ativa .n{background:var(--teal-solid);color:#fff}
+.ler-guia{display:inline-flex;align-items:center;gap:8px;margin:-6px 0 22px;font-weight:600;text-decoration:none;color:var(--teal)}
+.ler-guia:hover{text-decoration:underline}
+.ler-guia .ic,.ajuda-btn .ic{width:18px;height:18px}
 .etapa-cab h2{font-family:var(--serif);font-weight:400;font-size:2.2rem;margin:0 0 6px;line-height:1.15}
 .etapa-cab p.desc{color:var(--muted);margin:0 0 20px}
 .secao-rot{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:26px 0 10px}
@@ -150,7 +154,23 @@ h1.titulo{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:
 .campo-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .campo-cab .cod{font-weight:700;color:var(--teal);font-size:.95rem;min-width:24px}
 .campo-cab .letra{width:34px;height:34px;border-radius:8px;background:var(--teal-solid);color:#fff;display:grid;place-items:center;font-weight:700}
-.campo-cab h3{margin:0;font-size:1.25rem;font-weight:700;margin-right:auto}
+.campo-cab h3{margin:0;font-size:1.3rem;font-weight:700;margin-right:auto}
+.campo-cab .cod{background:var(--chip-bg);color:var(--chip-fg);border-radius:7px;padding:3px 8px;font-size:.85rem;font-weight:700;min-width:0}
+.campo-cab .cod-m{font-size:.9rem;font-weight:600;color:var(--muted)}
+.cab-acoes{display:flex;gap:8px;align-items:center;margin-left:auto}
+.est-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;border-radius:999px;padding:6px 12px;font-size:.92rem;font-weight:600;cursor:pointer;line-height:1.2;background:var(--chip-bg);color:var(--chip-fg)}
+.est-pill b{font-weight:800}
+.est-pill .seta{font-size:.75rem;opacity:.7}
+.est-pill.vazio{background:transparent;border:1px dashed var(--line-3);color:var(--muted)}
+.est-pill.D{background:var(--D-bg);color:var(--D-fg)} .est-pill.E{background:var(--E-bg);color:var(--E-fg)} .est-pill.A{background:var(--A-bg);color:var(--A-fg)} .est-pill.N{background:var(--N-bg);color:var(--N-fg)} .est-pill.DE{background:var(--DE-bg);color:var(--DE-fg)}
+.est-pill:hover{box-shadow:inset 0 0 0 1px currentColor}
+.est-menu .menu-lista{min-width:340px;max-width:calc(100vw - 32px)}
+.estados .est-menu .menu-lista{right:auto;left:0}
+.est-menu .menu-lista button{display:flex;gap:12px;align-items:flex-start}
+.est-menu .menu-lista button .tag{flex:none;min-width:42px;text-align:center}
+.est-menu .menu-lista button small{display:block;color:var(--muted);font-size:.88rem;margin-top:2px;line-height:1.35}
+.est-menu .menu-lista button[aria-checked="true"]{background:var(--teal-bg)}
+.est-menu .menu-lista .limpar{color:var(--muted);border-top:1px solid var(--line-2);border-radius:0 0 7px 7px;margin-top:4px}
 .ajuda-btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-size:.88rem;font-weight:600;color:var(--teal);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .ajuda-btn:hover{background:var(--teal-bg);border-color:var(--teal-line)}
 .campo .dica{color:var(--muted);font-size:.95rem;margin:6px 0 12px}
@@ -289,21 +309,32 @@ details.opcional .campo{border-style:dashed}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 
 /* ============ Guia ============ */
-.guia{display:grid;grid-template-columns:270px 1fr;gap:34px;align-items:start}
-.guia-nav{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px}
-.guia-nav a{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:.95rem;line-height:1.3}
-.guia-nav a .gn{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--chip-bg);color:var(--teal);font-weight:700;font-size:.85rem}
-.guia-nav a small{display:block;color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.guia{display:grid;grid-template-columns:250px 1fr;gap:34px;align-items:start}
+.guia-nav{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;padding:4px 0}
+.guia-nav .gg{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 12px 4px}
+.guia-nav .gg:first-child{margin-top:0}
+.guia-nav a{display:block;padding:8px 12px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:1rem;line-height:1.3;border-left:3px solid transparent}
+.guia-nav a small{display:block;color:var(--muted);font-size:.82rem;margin-top:1px}
 .guia-nav a:hover{background:var(--hover)}
-.guia-nav a.ativo{background:var(--teal-bg)}
-.guia-nav a.ativo .gn{background:var(--teal-solid);color:#fff}
+.guia-nav a.ativo{background:var(--teal-bg);border-left-color:var(--teal-solid);font-weight:700}
+.guia-movel{display:none}
+.guia-prog{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--muted);font-size:.9rem;font-weight:600}
+.guia-prog .barra{flex:1;height:6px;border-radius:99px;background:var(--line-2);overflow:hidden}
+.guia-prog .barra i{display:block;height:100%;background:var(--teal-solid);border-radius:99px}
+.guia-pager{display:flex;justify-content:space-between;gap:12px;margin:6px 0 10px}
+.guia-pager .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 18px;max-width:48%;text-align:left}
+.guia-pager .btn.pri{align-items:flex-end;text-align:right}
+.guia-pager .btn small{font-size:.8rem;font-weight:600;opacity:.75}
+.na-ficha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 18px}
+.na-ficha .r{font-size:.9rem;color:var(--muted);font-weight:600}
+.na-ficha .ch{display:inline-flex;gap:7px;align-items:center;background:var(--chip-bg);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.92rem}
+.na-ficha .ch b{color:var(--teal)}
 .guia-conteudo section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 38px;margin-bottom:24px;scroll-margin-top:84px;overflow:hidden}
 .guia-conteudo h2{font-family:var(--serif);font-weight:400;font-size:2.4rem;margin:0 0 6px;line-height:1.12}
 .guia-conteudo h3{color:var(--teal);font-size:1.15rem;margin:30px 0 12px;display:flex;gap:10px;align-items:center}
 .guia-conteudo h3::after{content:"";flex:1;height:1px;background:var(--line-2)}
 .guia-conteudo .lead{color:var(--muted);margin:0 0 20px;font-size:1.08rem}
-.sec-cab{display:flex;gap:18px;align-items:flex-start;margin-bottom:8px}
-.sec-num{flex:none;width:58px;height:58px;border-radius:16px;background:var(--teal-solid);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:1.6rem}
+.sec-cab{margin-bottom:4px}
 .em-uma{display:flex;gap:12px;align-items:flex-start;background:var(--teal-bg);border-radius:12px;padding:12px 16px;margin:0 0 6px;font-weight:600}
 .em-uma::before{content:"→";color:var(--teal);font-weight:700}
 .destaque{background:var(--box);color:var(--box-ink);border-radius:14px;padding:20px 24px;font-size:1.18rem;margin:0 0 18px;font-family:var(--serif);line-height:1.45}
@@ -522,14 +553,24 @@ dialog .campo-d small{display:block;color:var(--muted);font-size:.88rem;margin-t
   .topo nav a{padding:7px 12px;font-size:.95rem}
   .tema-btn{width:40px;height:40px}
   .ed-topo .salvo{order:5;width:100%}
+  .marca{min-width:0}
+  .topo nav{gap:2px}
+  .guia-prog{font-size:.85rem}
+}
+@media (max-width:430px){
+  .topo-in{gap:6px}
+  .marca b{font-size:1.1rem}
+  .topo nav a{padding:7px 10px}
+  .tema-btn{width:38px;height:38px}
   .placar{top:0}
   .guia{grid-template-columns:1fr}
-  .guia-nav{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px}
-  .guia-nav a{flex:none}
-  .guia-nav a small{display:none}
+  .guia-nav{display:none}
+  .guia-movel{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+  .guia-movel label{font-size:.85rem;font-weight:700;color:var(--muted)}
+  .guia-movel select{font:inherit;font-size:1.05rem;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+  .guia-pager .btn{max-width:none;flex:1}
   .guia-conteudo section{padding:24px 18px;border-radius:14px}
   .guia-conteudo h2{font-size:1.9rem}
-  .sec-num{width:46px;height:46px;font-size:1.3rem;border-radius:12px}
   .lin{grid-template-columns:1fr;gap:4px}
   .roteiro,.trio,.tripla,.compara,.comp,.modelos,.teste-id,.quatro,.cenas3,.saberes,.anexos4,.nem-grade,.duas,.cab-perfil,.contexto-nem{grid-template-columns:1fr}
   .roteiro a:not(:last-child)::after{display:none}
@@ -550,6 +591,9 @@ dialog .campo-d small{display:block;color:var(--muted);font-size:.88rem;margin-t
   .folha{padding:22px 18px}
   .folha h1{font-size:2.2rem}
   .campo{padding:16px}
+  .cab-acoes{width:100%;margin-left:0}
+  .cab-acoes .ajuda-btn{margin-left:auto}
+  .est-menu .menu-lista,.estados .est-menu .menu-lista{left:0;right:auto;min-width:0;width:min(340px,calc(100vw - 64px))}
   .grade{grid-template-columns:1fr}
 }
 @media print{
@@ -599,12 +643,13 @@ const NICO_IMG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQY
 
 /* ---------- Definições da ficha universal (modelo 1.1) ---------- */
 const ESTADOS = [
-  {v:'D',  l:'D · Definido'},
-  {v:'E',  l:'E · Em estudo'},
-  {v:'A',  l:'A · Em aberto'},
-  {v:'N',  l:'N · Não se aplica'},
-  {v:'DE', l:'D/E · Def. em parte'}
+  {v:'D',  l:'D · Definido', s:'Definido', x:'Decidido. Já vale para o livro.'},
+  {v:'DE', l:'D/E · Def. em parte', s:'Definido em parte', x:'Uma parte está decidida, outra ainda em estudo.'},
+  {v:'E',  l:'E · Em estudo', s:'Em estudo', x:'Há uma proposta, mas ainda não está decidida.'},
+  {v:'A',  l:'A · Em aberto', s:'Em aberto', x:'Ainda não há decisão. Melhor do que inventar.'},
+  {v:'N',  l:'N · Não se aplica', s:'Não se aplica', x:'Não vale para este portador. Explique por quê no texto.'}
 ];
+const ESTADO_CURTO = Object.fromEntries(ESTADOS.map(e=>[e.v,e.s]));
 const ESTADO_LBL = Object.fromEntries(ESTADOS.map(e=>[e.v,e.l]));
 
 const NATUREZAS = [
@@ -650,15 +695,16 @@ const CAMPOS = {
 const CODIGOS_BASE = ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20'];
 
 const ETAPAS = [
-  {id:'perfil', nome:'Perfil', cods:'01–03', eb:'Perfil', h:'Perfil do portador', desc:'Identificação, tipo de portador e origem espiritual. Defina o humano antes da magia.', grupos:[{campos:['01','02','03']}],
-   nota:{t:'02 determina 03 e 07', p:'Humano: Centelha hospedada (duas almas); Proclamação única. Móriano: alma própria naturalmente desbloqueada; capacidade inata, sem Proclamação. A equivalência das demais classificações está em estudo.'}},
-  {id:'nem', nome:'NEM e atributos', cods:'04–06, 08, 14–15', eb:'Núcleo central', h:'NEM e atributos centrais', desc:'Natureza, Essência e Manifestação formam a identidade; Composição, Eco e Mácula completam sua classificação.', grupos:[{rot:'NEM', campos:['04','06','08']},{rot:'Atributos complementares', campos:['05','14','15']}]},
-  {id:'origem', nome:'Origem e aplicações', cods:'07, 09–11', eb:'Complementares', h:'Origem e aplicações', desc:'Descreva o surgimento, o modelo, as aplicações e o controle da manifestação.', grupos:[{campos:['07','09','10','11']}]},
-  {id:'funcionamento', nome:'Funcionamento', cods:'12, 13, 16, 17', eb:'Complementares', h:'Funcionamento e identidade', desc:'Desenvolva condições, limites, evolução e relação com a identidade.', grupos:[{campos:['12','13','16','17']}]},
-  {id:'conhecimento', nome:'Conhecimento', cods:'18–20', eb:'Complementares', h:'Conhecimento e coerência', desc:'Separe conhecimento do portador, precedentes e exceções.', grupos:[{campos:['18','19','20']}]},
-  {id:'anexos', nome:'Anexos', cods:'A–D', eb:'Anexo de particularidades', h:'Anexos', desc:'Use os anexos para expandir a manifestação sem alterar a ficha-base.', grupos:[{rot:'Aplicações e expressão', campos:['A','B']},{rot:'Verificações e revisões', campos:['C','D']}]},
-  {id:'revisao', nome:'Revisão', cods:'checklist', eb:'Etapa 5 · Anexos e revisão', h:'Valide antes de consolidar', desc:'Um campo em aberto é preferível a uma regra inventada só para preencher espaço.'}
+  {id:'perfil', nome:'Perfil', g:'g-perfil', eb:'Etapa 1', h:'Quem é o portador', desc:'Comece pela pessoa, não pelo poder: nome, tipo de portador e origem espiritual.', grupos:[{campos:['01','02','03']}],
+   nota:{t:'O campo 02 muda os campos 03 e 07', p:'Humano: Centelha hospedada (duas almas); Proclamação única. Móriano: alma própria naturalmente desbloqueada; capacidade inata, sem Proclamação. A equivalência das demais classificações está em estudo.'}},
+  {id:'nem', nome:'NEM', g:'g-natureza', eb:'Etapa 2', h:'O núcleo do poder (NEM)', desc:'Três perguntas que definem a Centelha: por que o desejo existe (Natureza), o que ele busca (Essência) e como se realiza (Manifestação).', grupos:[{campos:['04','06','08']}]},
+  {id:'consequencias', nome:'Consequências', g:'g-eco', eb:'Etapa 3', h:'Composição, Eco e Mácula', desc:'De quais naturezas o poder é feito, que consequência ele deixa (Eco) e se pode deteriorar (Mácula).', grupos:[{campos:['05','14','15']}]},
+  {id:'funcionamento', nome:'Funcionamento', g:'g-funcionamento', eb:'Etapa 4', h:'Como o poder funciona', desc:'Transforme a ideia em algo utilizável: como surgiu, que forma tem, o que faz, quando funciona e onde para.', grupos:[{rot:'Como surgiu e que forma tem', campos:['07','09']},{rot:'Como se usa', campos:['10','11','12','13']},{rot:'Como muda com o tempo', campos:['16']}]},
+  {id:'identidade', nome:'Identidade', g:'g-identidade', eb:'Etapa 4', h:'Identidade e história', desc:'Como o poder afeta quem o carrega, o que o portador sabe dele, o que já se registrou e as exceções.', grupos:[{campos:['17','18','19','20']}]},
+  {id:'anexos', nome:'Anexos', g:'g-revisao', eb:'Etapa 5', h:'Anexos', desc:'Espaço livre para expandir a manifestação sem mexer na ficha-base.', grupos:[{rot:'Aplicações e expressão', campos:['A','B']},{rot:'Verificações e revisões', campos:['C','D']}]},
+  {id:'revisao', nome:'Revisão', g:'g-revisao', eb:'Etapa 5', h:'Revise antes de consolidar', desc:'Um campo em aberto é preferível a uma regra inventada só para preencher espaço.'}
 ];
+const ETAPA_ANTIGA = {origem:'funcionamento', conhecimento:'identidade'};
 const ETAPA_DO_CAMPO = {};
 ETAPAS.forEach(e=>(e.grupos||[]).forEach(g=>g.campos.forEach(c=>ETAPA_DO_CAMPO[c]=e.id)));
 
@@ -819,8 +865,13 @@ function slug(s){ return String(s||'personagem').normalize('NFD').replace(/[\u03
 /* ---------- Salvar ---------- */
 function agendarSalvar(){
   const p=estado.atual; if(!p) return;
-  p.atualizadoEm=Date.now(); estado.pendente=true; marcarSalvo();
+  p.atualizadoEm=Date.now(); estado.pendente=true; marcarSalvo(); atualizarEtapas();
   clearTimeout(estado.timer); estado.timer=setTimeout(salvarAgora, 450);
+}
+function atualizarEtapas(){
+  const p=estado.atual, nav=document.querySelector('.etapas'); if(!p||!nav) return;
+  nav.querySelectorAll('a').forEach((a,i)=>{ const pr=progressoEtapa(p,ETAPAS[i]); if(!pr) return; const ok=pr.f===pr.t;
+    a.classList.toggle('feita', ok); a.querySelector('.n').textContent=ok?'✓':i+1; a.querySelector('small').textContent=`${pr.f} de ${pr.t}`; });
 }
 async function salvarAgora(){
   clearTimeout(estado.timer);
@@ -940,6 +991,7 @@ function cartao(p){
 /* ---------- Editor ---------- */
 function verEditor(p, etapaId){
   estado.atual=p;
+  etapaId = ETAPA_ANTIGA[etapaId]||etapaId;
   const idx=Math.max(0, ETAPAS.findIndex(e=>e.id===etapaId));
   const et=ETAPAS[idx];
   document.title=nomeExib(p)+' · '+et.nome+' · Proclamadores';
@@ -947,13 +999,13 @@ function verEditor(p, etapaId){
   if(et.id==='revisao') corpo=htmlRevisao(p);
   else{
     if(et.id==='perfil') corpo+=htmlCabPerfil(p);
-    if(['origem','funcionamento','conhecimento','anexos'].includes(et.id)){
+    if(['consequencias','funcionamento','identidade','anexos'].includes(et.id)){
       const pend=contarPendentes(p);
       corpo+= pend ? `<div class="faixa-ia"><p>Há <b>${pend} ${pend===1?'sugestão':'sugestões'}</b> da IA esperando a sua revisão.</p><a class="btn pri" href="#/sugestoes/${p.id}">Revisar →</a></div>`
         : `<div class="faixa-ia"><p>${ic('ia')} A IA pode propor os campos vazios a partir do Perfil e do NEM. Nada entra na ficha sem a sua aprovação.</p><button type="button" class="btn ia peq" data-acao="gerar">${ic('ia')} Sugerir campos vazios</button><div id="ia-erro" style="flex-basis:100%"></div></div>`;
     }
     et.grupos.forEach(g=>{
-      if(g.rot) corpo+=`<p class="secao-rot ${g.rot==='NEM'?'':'cinza'}">${esc(g.rot)}</p>`;
+      if(g.rot) corpo+=`<p class="secao-rot">${esc(g.rot)}</p>`;
       corpo+=g.campos.map(c=>htmlCampo(p,c)).join('');
     });
     if(et.nota) corpo+=`<div class="nota"><h4>${esc(et.nota.t)}</h4><p>${esc(et.nota.p)}</p></div>`;
@@ -965,10 +1017,12 @@ function verEditor(p, etapaId){
     <span class="salvo" id="salvo"></span>
     <a class="btn peq" href="#/ficha/${p.id}">Ver ficha</a>
   </div>
-  <nav class="etapas" aria-label="Etapas da ficha">${ETAPAS.map((e,i)=>`<a href="#/p/${p.id}/${e.id}" class="${i===idx?'ativa':''}" ${i===idx?'aria-current="step"':''}><span class="n">${i+1}</span><span>${esc(e.nome)}<small>${esc(e.cods)}</small></span></a>`).join('')}</nav>
+  <nav class="etapas" aria-label="Etapas da ficha">${ETAPAS.map((e,i)=>{ const pr=progressoEtapa(p,e); const ok=pr && pr.f===pr.t;
+    return `<a href="#/p/${p.id}/${e.id}" class="${i===idx?'ativa':''} ${ok?'feita':''}" ${i===idx?'aria-current="step"':''}><span class="n">${ok?'✓':i+1}</span><span>${esc(e.nome)}<small>${pr?`${pr.f} de ${pr.t}`:'checklist'}</small></span></a>`; }).join('')}</nav>
   <div class="etapa-cab">
-    <p class="eyebrow">${esc(et.eb)} · ${esc(nomeExib(p))}</p>
+    <p class="eyebrow">Passo ${idx+1} de ${ETAPAS.length} · ${esc(nomeExib(p))}</p>
     <h2>${esc(et.h)}</h2><p class="desc">${esc(et.desc)}</p>
+    <a class="ler-guia" href="#/guia/${et.g}">${ic('livro')} Ler esta etapa no guia</a>
   </div>
   ${corpo}
   <div class="etapa-nav">
@@ -980,6 +1034,14 @@ function verEditor(p, etapaId){
   const ativa=app.querySelector('.etapas a.ativa'); if(ativa) ativa.scrollIntoView({block:'nearest',inline:'center'});
   if(estado.rolarPara){ const el=document.getElementById('f-'+estado.rolarPara); estado.rolarPara=null; if(el){ el.scrollIntoView({block:'start'}); window.scrollBy(0,-80); el.querySelector('textarea')?.focus({preventScroll:true}); return; } }
   topoDaPagina();
+}
+function preenchido(p,cod){ const v=campo(p,cod); return !!((v.texto||'').trim() || (v.opcoes||[]).length); }
+function progressoEtapa(p,e){ if(!e.grupos) return null; const cs=e.grupos.flatMap(g=>g.campos); return {f:cs.filter(c=>preenchido(p,c)).length, t:cs.length}; }
+function rotEstado(v){ return v==='DE'?'D/E':v; }
+function htmlEstado(cod, val, attr){
+  const e=ESTADOS.find(x=>x.v===val);
+  return `<div class="menu est-menu"><button type="button" class="est-pill ${val||'vazio'}" data-menu aria-haspopup="true" aria-expanded="false" title="Estado editorial: quanto este campo já está decidido">${e?`<b>${rotEstado(e.v)}</b>${esc(e.s)}`:'Marcar estado'}<span class="seta" aria-hidden="true">▾</span></button>
+    <div class="menu-lista abaixo" role="menu">${ESTADOS.map(x=>`<button type="button" role="menuitemradio" aria-checked="${x.v===val}" data-${attr}="${x.v}" data-cod="${cod}"><span class="tag ${x.v}">${rotEstado(x.v)}</span><span><b>${esc(x.s)}</b><small>${esc(x.x)}</small></span></button>`).join('')}${val?`<button type="button" class="limpar" data-${attr}="" data-cod="${cod}">Limpar estado</button>`:''}</div></div>`;
 }
 function htmlCabPerfil(p, semImagem){
   return `<section class="campo">
@@ -1001,8 +1063,8 @@ function htmlCabPerfil(p, semImagem){
 }
 function htmlCampo(p,cod){
   const def=CAMPOS[cod], v=campo(p,cod);
-  const cab = def.letra ? `<span class="letra">${def.letra}</span><h3>${esc(def.t)} <span class="cod" style="font-weight:500;color:var(--muted)">${cod}</span></h3>` : `<span class="cod">${cod}</span><h3>${esc(def.t)}</h3>`;
-  const estados = def.anexo ? '' : `<div class="estados" role="group" aria-label="Estado editorial de ${esc(def.t)}"><span class="rot">Estado:</span>${ESTADOS.map(e=>`<button type="button" class="chip ${e.v}" data-estado="${e.v}" data-cod="${cod}" aria-pressed="${v.estado===e.v}">${e.l}</button>`).join('')}</div>`;
+  const cab = def.letra ? `<span class="letra">${def.letra}</span><h3>${esc(def.t)} <span class="cod-m">${cod}</span></h3>` : `<span class="cod">${def.anexo?'Anexo '+cod:cod}</span><h3>${esc(def.t)}</h3>`;
+  const estados = def.anexo ? '' : htmlEstado(cod, v.estado, 'estado');
   let ops='';
   if(def.ops){
     const radio=def.tipo==='unica';
@@ -1017,9 +1079,9 @@ function htmlCampo(p,cod){
   }
   const ph = {'08':'[o portador] realiza [a Essência] por meio de [um mecanismo específico] que produz [um efeito observável].','06':'Ex.: preservar alguém diante de uma ameaça.'}[cod]||'';
   return `<section class="campo ${def.nem?'nem':''}" id="f-${cod}">
-    <div class="campo-cab">${cab}${p.iaCampos?.[cod]?`<span class="selo-ia" title="Sugerido pela IA e aprovado por você">${ic('ia')} IA</span>`:''}<button type="button" class="ajuda-btn" data-ajuda="${cod}" aria-label="Ver no guia: ${esc(def.t)}">📖 Guia</button></div>
+    <div class="campo-cab">${cab}${p.iaCampos?.[cod]?`<span class="selo-ia" title="Sugerido pela IA e aprovado por você">${ic('ia')} IA</span>`:''}<span class="cab-acoes">${estados}<button type="button" class="ajuda-btn" data-ajuda="${cod}" aria-label="Como preencher: ${esc(def.t)}">${ic('livro')}<span>Ajuda</span></button></span></div>
     <p class="dica">${esc(def.d)}</p>
-    ${extra}${estados}${ops}
+    ${extra}${ops}
     <label class="sr" for="t-${cod}">${esc(def.t)}</label>
     <textarea class="txt" id="t-${cod}" data-cod="${cod}" placeholder="${esc(ph)}" ${def.anexo?'style="min-height:180px"':''}>${esc(v.texto)}</textarea>
   </section>`;
@@ -1114,24 +1176,28 @@ function verFicha(p){
 /* ---------- Guia ---------- */
 function verGuia(secao){
   estado.atual=null;
-  document.title='Guia de criação de Proclamadores';
-  app.innerHTML=`<p class="eyebrow">Método de criação</p><h1 class="titulo">Guia de criação de Proclamadores</h1><p class="sub">Da identidade da Centelha à ficha universal de manifestações. Um roteiro de design narrativo e verificação de coerência.</p>
-  <div class="guia"><nav class="guia-nav" aria-label="Seções do guia">${GUIA_SECOES.map(([id,n,eb,t])=>`<a href="#/guia/${id}" data-g="${id}"><span class="gn">${n}</span><span><small>${esc(eb)}</small>${esc(t)}</span></a>`).join('')}</nav>
-  <div class="guia-conteudo">${GUIA_HTML}</div></div>`;
-  const alvo=secao && document.getElementById(secao);
-  if(alvo){ alvo.scrollIntoView({block:'start'}); } else topoDaPagina();
-  marcarSecaoGuia(secao||'g-inicio');
-  if(!verGuia._obs){
-    verGuia._obs=true;
-    window.addEventListener('scroll',()=>{
-      if(!document.querySelector('.guia-conteudo')) return;
-      let atual='g-inicio';
-      document.querySelectorAll('.guia-conteudo section').forEach(s=>{ if(s.getBoundingClientRect().top<160) atual=s.id; });
-      marcarSecaoGuia(atual);
-    },{passive:true});
-  }
+  if(!verGuia.html){ const t=document.createElement('template'); t.innerHTML=GUIA_HTML; verGuia.html={}; [...t.content.children].forEach(x=>{ if(x.id) verGuia.html[x.id]=x.outerHTML; }); }
+  let i=GUIA_SECOES.findIndex(x=>x.id===secao); if(i<0) i=0;
+  const m=GUIA_SECOES[i], ant=GUIA_SECOES[i-1], prox=GUIA_SECOES[i+1], n=GUIA_SECOES.length;
+  document.title=m.nome+' · Guia de criação de Proclamadores';
+  const grupos=[...new Set(GUIA_SECOES.map(x=>x.grupo))];
+  const nav=grupos.map(g=>`<p class="gg">${esc(g)}</p>`+GUIA_SECOES.filter(x=>x.grupo===g).map(x=>`<a href="#/guia/${x.id}" class="${x.id===m.id?'ativo':''}" ${x.id===m.id?'aria-current="page"':''}>${esc(x.nome)}${x.campos.length?`<small>${faixaCampos(x.campos)}</small>`:''}</a>`).join('')).join('');
+  const sel=grupos.map(g=>`<optgroup label="${esc(g)}">`+GUIA_SECOES.filter(x=>x.grupo===g).map(x=>`<option value="${x.id}" ${x.id===m.id?'selected':''}>${esc(x.nome)}</option>`).join('')+'</optgroup>').join('');
+  app.innerHTML=`${i===0?`<p class="eyebrow">Método de criação</p><h1 class="titulo">Guia de criação de Proclamadores</h1><p class="sub">Leia na ordem, uma página por vez, ou pule direto para a etapa que está preenchendo.</p>`:''}
+  <div class="guia"><nav class="guia-nav" aria-label="Seções do guia">${nav}</nav>
+  <div class="guia-conteudo">
+    <div class="guia-movel"><label for="guia-sel">Seção do guia</label><select id="guia-sel">${sel}</select></div>
+    <div class="guia-prog" aria-hidden="true"><span>${i+1} de ${n}</span><div class="barra"><i style="width:${Math.round((i+1)/n*100)}%"></i></div></div>
+    ${verGuia.html[m.id]||''}
+    <nav class="guia-pager" aria-label="Navegar entre seções">
+      ${ant?`<a class="btn" href="#/guia/${ant.id}"><small>Anterior</small>← ${esc(ant.nome)}</a>`:'<span></span>'}
+      ${prox?`<a class="btn pri" href="#/guia/${prox.id}"><small>Próxima</small>${esc(prox.nome)} →</a>`:`<a class="btn pri" href="#/guia/${GUIA_SECOES[0].id}"><small>Fim do guia</small>Voltar ao começo</a>`}
+    </nav>
+  </div></div>`;
+  document.getElementById('guia-sel').addEventListener('change', e=>{ location.hash='#/guia/'+e.target.value; });
+  topoDaPagina();
 }
-function marcarSecaoGuia(id){ document.querySelectorAll('.guia-nav a').forEach(a=>{ const on=a.dataset.g===id; a.classList.toggle('ativo', on); if(on){ const nav=a.parentElement; if(nav.scrollWidth>nav.clientWidth) nav.scrollLeft=a.offsetLeft-nav.offsetLeft-12; } }); }
+function faixaCampos(cs){ return cs.length>2 && cs.every(c=>/^\d+$/.test(c)) && (+cs[cs.length-1]-+cs[0]===cs.length-1) ? `${cs[0]}–${cs[cs.length-1]}` : cs.join(', '); }
 
 const ICONES = {
   alvo:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
@@ -1147,25 +1213,31 @@ const ICONES = {
   olho:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   lua:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  livro:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
   ia:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/>'
 };
 const ic = (n, cls='ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]||''}</svg>`;
 
 const GUIA_SECOES=[
-  ['g-inicio','✦','Método de criação','O roteiro em cinco etapas'],
-  ['g-perfil','1','Etapa 1 · 01–03','Antes de existir um poder'],
-  ['g-natureza','N','Etapa 2 · 04','Por que o desejo existe?'],
-  ['g-essencia','E','Etapa 2–3 · 06, 05','Um desejo, muitas formas'],
-  ['g-manifestacao','M','Etapa 2 · 08, 09','Como o desejo se concretiza?'],
-  ['g-eco','3','Etapa 3 · 14–15','O poder tem consequências'],
-  ['g-funcionamento','4','Etapa 4 · 07, 09–13, 16','Projete o funcionamento'],
-  ['g-identidade','4','Etapa 4 · 17–20','Duas almas e uma história'],
-  ['g-nico','◆','Caso de estudo','O Mutualismo de Nico'],
-  ['g-oficina','✎','Oficina','Crie a partir de uma cena'],
-  ['g-revisao','5','Etapa 5','Valide antes de consolidar']
+  {id:'g-inicio', grupo:'Começo', nome:'Visão geral', campos:[]},
+  {id:'g-perfil', grupo:'Perfil', nome:'Perfil do portador', campos:['01','02','03']},
+  {id:'g-natureza', grupo:'NEM', nome:'Natureza', campos:['04']},
+  {id:'g-essencia', grupo:'NEM', nome:'Essência e composição', campos:['06','05']},
+  {id:'g-manifestacao', grupo:'NEM', nome:'Manifestação', campos:['08','09']},
+  {id:'g-eco', grupo:'Consequências', nome:'Eco e Mácula', campos:['14','15']},
+  {id:'g-funcionamento', grupo:'Funcionamento', nome:'Funcionamento', campos:['07','10','11','12','13','16']},
+  {id:'g-identidade', grupo:'Identidade', nome:'Duas almas e uma história', campos:['17','18','19','20']},
+  {id:'g-revisao', grupo:'Revisão e anexos', nome:'Checklist e anexos', campos:['A','B','C','D']},
+  {id:'g-nico', grupo:'Exemplos', nome:'Nico: o Mutualismo', campos:[]},
+  {id:'g-oficina', grupo:'Exemplos', nome:'Oficina: crie a partir de uma cena', campos:[]}
 ];
-const proxSecao = id => { const i=GUIA_SECOES.findIndex(s=>s[0]===id); const n=GUIA_SECOES[i+1]; return n?`<div class="prosseguir"><a href="#/guia/${n[0]}">Próximo: ${n[3]} →</a></div>`:''; };
-const cabSecao = (id, num, eb, titulo, lead, umaFrase) => `<div class="sec-cab"><span class="sec-num">${num}</span><div><p class="eyebrow">${eb}</p><h2>${titulo}</h2></div></div>${lead?`<p class="lead">${lead}</p>`:''}${umaFrase?`<p class="em-uma">${umaFrase}</p>`:''}`;
+const proxSecao = () => '';
+const cabSecao = (id, num, eb, titulo, lead, umaFrase) => {
+  const m=GUIA_SECOES.find(x=>x.id===id);
+  const sobre = m.grupo==='Exemplos' ? eb : (m.grupo===m.nome ? m.grupo : `${m.grupo} · ${m.nome}`);
+  const chips = m.campos.length ? `<div class="na-ficha"><span class="r">Na ficha:</span>${m.campos.map(c=>`<span class="ch"><b>${CAMPOS[c].anexo?'Anexo '+c:c}</b>${esc(CAMPOS[c].t)}</span>`).join('')}</div>` : '';
+  return `<div class="sec-cab"><p class="eyebrow">${sobre}</p><h2>${titulo}</h2></div>${chips}${lead?`<p class="lead">${lead}</p>`:''}${umaFrase?`<p class="em-uma">${umaFrase}</p>`:''}`;
+};
 
 const GUIA_HTML = `
 <section id="g-inicio">
@@ -1523,13 +1595,13 @@ document.addEventListener('click', e=>{
   const sb=e.target.closest('[data-sug]'); if(sb){ acaoSug(sb); return; }
   const p=estado.atual; if(!p) return;
   const se=e.target.closest('[data-sestado]');
-  if(se){ const s=p.sugestoes[se.dataset.cod]; s.estado = s.estado===se.dataset.sestado?'':se.dataset.sestado; se.parentElement.querySelectorAll('[data-sestado]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.sestado===s.estado)); agendarSalvar(); return; }
+  if(se){ const s=p.sugestoes[se.dataset.cod]; s.estado = se.dataset.sestado; se.closest('.est-menu').outerHTML=htmlEstado(se.dataset.cod, s.estado, 'sestado'); agendarSalvar(); return; }
   const so=e.target.closest('[data-sop]');
   if(so){ const cod=so.dataset.cod, s=p.sugestoes[cod], v=so.dataset.sop; s.opcoes = CAMPOS[cod].tipo==='unica' ? (s.opcoes.includes(v)?[]:[v]) : (s.opcoes.includes(v)?s.opcoes.filter(x=>x!==v):[...s.opcoes,v]); so.parentElement.querySelectorAll('[data-sop]').forEach(b=>b.setAttribute('aria-pressed', s.opcoes.includes(b.dataset.sop))); agendarSalvar(); return; }
   const ch=e.target.closest('[data-estado]');
   if(ch){
-    const c=campo(p,ch.dataset.cod); c.estado = c.estado===ch.dataset.estado ? '' : ch.dataset.estado;
-    ch.parentElement.querySelectorAll('[data-estado]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.estado===c.estado));
+    const c=campo(p,ch.dataset.cod); c.estado = ch.dataset.estado;
+    ch.closest('.est-menu').outerHTML=htmlEstado(ch.dataset.cod, c.estado, 'estado');
     agendarSalvar(); return;
   }
   const op=e.target.closest('[data-op]');
@@ -1838,10 +1910,10 @@ function htmlSug(p,cod){
     const ap=s.status==='aprovado';
     return `<section class="sug ${s.status}" id="s-${cod}"><div class="status"><span class="cod" style="color:var(--teal);font-weight:700">${cod}</span><p>${esc(def.t)} · ${ap?'aprovado e colocado na ficha':'descartado'}</p><button type="button" class="btn peq fantasma" data-sug="desfazer" data-cod="${cod}">Desfazer</button></div>${ap?`<p style="white-space:pre-wrap;margin:8px 0 0;font-size:.97rem">${s.opcoes.length?`<b>${esc(s.opcoes.join(' · '))}</b> — `:''}${esc(s.texto)}</p>`:''}</section>`;
   }
-  const estados = def.anexo ? '' : `<div class="estados" role="group" aria-label="Estado"><span class="rot">Estado:</span>${ESTADOS.map(e=>`<button type="button" class="chip ${e.v}" data-sestado="${e.v}" data-cod="${cod}" aria-pressed="${s.estado===e.v}">${e.l}</button>`).join('')}</div>`;
+  const estados = def.anexo ? '' : `<div class="estados"><span class="rot">Estado:</span>${htmlEstado(cod, s.estado, 'sestado')}</div>`;
   const ops = def.ops ? `<div class="opcoes">${def.ops.map(o=>`<button type="button" class="op ${def.tipo==='unica'?'radio':''}" data-sop="${esc(o.v)}" data-cod="${cod}" aria-pressed="${s.opcoes.includes(o.v)}"><span class="cx" aria-hidden="true"></span><span>${esc(o.v)}</span></button>`).join('')}</div>` : '';
   return `<section class="sug" id="s-${cod}">
-    <div class="campo-cab">${titulo}<span class="selo-ia">${ic('ia')} Sugestão da IA</span><button type="button" class="ajuda-btn" data-ajuda="${cod}">📖 Guia</button></div>
+    <div class="campo-cab">${titulo}<span class="selo-ia">${ic('ia')} Sugestão da IA</span><button type="button" class="ajuda-btn" data-ajuda="${cod}" aria-label="Como preencher: ${esc(def.t)}">${ic('livro')}<span>Ajuda</span></button></div>
     <p class="dica">${esc(def.d)}</p>
     ${estados}${ops}
     <label class="sr" for="st-${cod}">${esc(def.t)}</label>

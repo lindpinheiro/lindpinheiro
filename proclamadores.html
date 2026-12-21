@@ -6,38 +6,67 @@
 <title>Proclamadores · As Luzes da Guerra Estelar</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#232b3a">
+<script>try{var t=localStorage.getItem('proclamadores.tema');if(t!=='claro'&&t!=='escuro')t=matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';document.documentElement.dataset.theme=t==='escuro'?'dark':'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1f2633; --navy:#232b3a; --teal:#3c6964; --teal-2:#2f5551; --teal-bg:#eef4f2;
-  --line:#d6dadd; --line-2:#e6e8ea; --muted:#5a636d; --bg:#f6f5f1; --card:#fff;
+  --bg:#f6f5f1; --card:#fff; --card-2:#fbfbf9; --field:#fff; --hover:rgba(0,0,0,.04);
+  --ink:#1f2633; --muted:#5a636d; --line:#d6dadd; --line-2:#e6e8ea; --line-3:#b9c0c5;
+  --teal:#2f5f5a; --teal-solid:#3c6964; --teal-solid-2:#2f5551; --teal-bg:#eef4f2; --teal-line:#b5cbc7;
+  --nem-bg:#f7faf9; --topo:#232b3a; --box:#232b3a; --box-ink:#fff;
+  --chip-bg:#f1f1ef; --chip-fg:#646a70;
   --note-bg:#faf4e6; --note-line:#e6d7b6; --note-title:#80602b;
-  --warn-bg:#fdf0e6; --warn-line:#efc9a6; --warn-ink:#8a4511;
+  --warn-bg:#fdf0e6; --warn-line:#efc9a6; --warn-ink:#8a4511; --warn-dot:#e08d4c;
+  --ok-bg:#e1f0e4; --ok-ink:#25603a; --bad-bg:#fbe7e3; --bad-ink:#9b2f1e; --danger:#a2311f;
   --D-bg:#e1f0e4; --D-fg:#25603a; --E-bg:#f9ebc8; --E-fg:#6f520c; --A-bg:#e2e9f4; --A-fg:#34496f;
   --N-bg:#e9e9e9; --N-fg:#4d4d4d; --DE-bg:#eee2f4; --DE-fg:#5f3a78;
+  --tr-D:#5f9d70; --tr-E:#d9b04e; --tr-A:#7f97c2; --tr-N:#a9a9a9; --tr-DE:#9b74b5; --tr-0:#e4e6e8;
+  /* naturezas */
+  --obj:#b7791f; --cat:#2f855a; --sup:#2b6cb0; --imp:#6b46c1; --sac:#b83a2e;
+  --shadow:0 6px 20px rgba(31,38,51,.07); --shadow-2:0 10px 30px rgba(0,0,0,.14);
   --radius:12px; --serif:"Playfair Display", Georgia, "Times New Roman", serif;
   --sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#12161c; --card:#1b2129; --card-2:#171c23; --field:#141920; --hover:rgba(255,255,255,.05);
+  --ink:#e6e9ed; --muted:#9ba5b0; --line:#2e3640; --line-2:#252c35; --line-3:#45505c;
+  --teal:#86c7be; --teal-solid:#3b7b73; --teal-solid-2:#459087; --teal-bg:#1a2b2a; --teal-line:#2f5753;
+  --nem-bg:#172126; --topo:#0c1015; --box:#26324a; --box-ink:#eef2f8;
+  --chip-bg:#252c35; --chip-fg:#a7b0ba;
+  --note-bg:#262116; --note-line:#4a3e22; --note-title:#e2bb6c;
+  --warn-bg:#2e2119; --warn-line:#5a3b25; --warn-ink:#f2b98f; --warn-dot:#d9844a;
+  --ok-bg:#1c3124; --ok-ink:#93d6a7; --bad-bg:#35201d; --bad-ink:#f1a597; --danger:#f08c7a;
+  --D-bg:#1c3124; --D-fg:#93d6a7; --E-bg:#382f17; --E-fg:#ebc970; --A-bg:#1e2a3e; --A-fg:#a3bdea;
+  --N-bg:#2a2d31; --N-fg:#c2c6cb; --DE-bg:#2d2338; --DE-fg:#cfaee6;
+  --tr-D:#5aa06e; --tr-E:#c9a345; --tr-A:#7390c4; --tr-N:#7d8287; --tr-DE:#9a74b8; --tr-0:#2c333c;
+  --obj:#e2a54a; --cat:#5cc08a; --sup:#6aa8ec; --imp:#a98bf0; --sac:#ec7a6b;
+  --shadow:0 6px 20px rgba(0,0,0,.35); --shadow-2:0 10px 30px rgba(0,0,0,.5);
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{font-size:18px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
-a{color:var(--teal-2)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;transition:background .2s,color .2s}
+a{color:var(--teal)}
 button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #6fa39d;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.ic{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
 
 /* Topo */
-.topo{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:0 20px;padding-top:env(safe-area-inset-top)}
-.topo-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.topo{position:sticky;top:0;z-index:20;background:var(--topo);color:#fff;padding:0 20px;padding-top:env(safe-area-inset-top)}
+.topo-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:64px}
 .marca{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:#fff;margin-right:auto}
 .marca b{font-family:var(--serif);font-weight:500;font-size:1.45rem;letter-spacing:.2px}
 .marca small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:600}
-.topo nav{display:flex;gap:6px}
+.topo nav{display:flex;gap:6px;align-items:center}
 .topo nav a{color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;font-size:1rem;opacity:.85}
 .topo nav a[aria-current="page"]{background:rgba(255,255,255,.14);opacity:1}
 .topo nav a:hover{opacity:1;background:rgba(255,255,255,.08)}
+.tema-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.tema-btn:hover{background:rgba(255,255,255,.1)}
 
 main{max-width:1180px;margin:0 auto;padding:28px 20px 120px}
 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
@@ -45,22 +74,27 @@ h1.titulo{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:
 .sub{color:var(--muted);margin:0 0 22px;font-size:1.05rem}
 
 /* Botões */
-.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;font-weight:600;font-size:1rem;cursor:pointer;text-decoration:none;color:var(--ink);min-height:46px}
-.btn:hover{border-color:#b9c0c5;background:#fbfbfa}
-.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
-.btn.pri:hover{background:var(--teal-2)}
-.btn.escuro{background:var(--navy);border-color:var(--navy);color:#fff}
-.btn.perigo{color:#a2311f}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;font-weight:600;font-size:1rem;cursor:pointer;text-decoration:none;color:var(--ink);min-height:46px}
+.btn:hover{border-color:var(--line-3);background:var(--card-2)}
+.btn.pri{background:var(--teal-solid);border-color:var(--teal-solid);color:#fff}
+.btn.pri:hover{background:var(--teal-solid-2)}
+.btn.ia{background:linear-gradient(135deg,#5b4bb7,#3c6964);border-color:transparent;color:#fff}
+.btn.ia:hover{filter:brightness(1.08)}
+.btn.escuro{background:var(--box);border-color:var(--box);color:var(--box-ink)}
+.btn.perigo{color:var(--danger)}
 .btn.peq{padding:7px 12px;min-height:38px;font-size:.92rem}
 .btn.fantasma{border-color:transparent;background:transparent}
-.btn.fantasma:hover{background:rgba(0,0,0,.04)}
+.btn.fantasma:hover{background:var(--hover)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.giro{width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:giro .8s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
 
 /* Lista */
 .barra{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 20px}
-.busca{flex:1 1 260px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:#fff;font-size:1rem}
+.busca{flex:1 1 260px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--field);font-size:1rem}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
-.cartao{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
-.cartao:hover{border-color:#b7c3c1;box-shadow:0 6px 20px rgba(31,38,51,.07)}
+.cartao{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
+.cartao:hover{border-color:var(--teal-line);box-shadow:var(--shadow)}
 .cartao-link{display:flex;gap:16px;padding:18px;text-decoration:none;color:inherit;flex:1}
 .avatar{flex:none;width:76px;height:76px;border-radius:10px;background:var(--teal-bg) center/cover no-repeat;display:grid;place-items:center;font-family:var(--serif);font-size:2rem;color:var(--teal);border:1px solid var(--line-2)}
 .cartao h2{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0;line-height:1.2}
@@ -68,59 +102,62 @@ h1.titulo{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:
 .nem-mini{margin:0;padding:0;list-style:none;font-size:.92rem;color:var(--muted)}
 .nem-mini li{display:flex;gap:8px;line-height:1.45;margin-bottom:3px}
 .nem-mini b{color:var(--ink);min-width:16px}
-.cartao-pe{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;border-top:1px solid var(--line-2);background:#fcfcfb}
+.cartao-pe{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;border-top:1px solid var(--line-2);background:var(--card-2);border-radius:0 0 var(--radius) var(--radius)}
 .progresso{flex:1;min-width:0}
 .progresso small{color:var(--muted);font-size:.85rem}
 .trilha{display:flex;gap:2px;height:7px;margin-top:4px}
-.trilha i{flex:1;border-radius:2px;background:#e4e6e8}
-.trilha i.D{background:#5f9d70}.trilha i.E{background:#d9b04e}.trilha i.A{background:#7f97c2}.trilha i.N{background:#a9a9a9}.trilha i.DE{background:#9b74b5}
-.vazio{text-align:center;background:var(--card);border:1px dashed #c4cacd;border-radius:var(--radius);padding:48px 24px}
+.trilha i{flex:1;border-radius:2px;background:var(--tr-0)}
+.trilha i.D{background:var(--tr-D)}.trilha i.E{background:var(--tr-E)}.trilha i.A{background:var(--tr-A)}.trilha i.N{background:var(--tr-N)}.trilha i.DE{background:var(--tr-DE)}
+.selo-ia{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#5b4bb7,#3c6964);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.vazio{text-align:center;background:var(--card);border:1px dashed var(--line-3);border-radius:var(--radius);padding:48px 24px}
 .vazio h2{font-family:var(--serif);font-weight:400;font-size:1.9rem;margin:0 0 8px}
-.vazio p{color:var(--muted);max-width:560px;margin:0 auto 22px}
+.vazio p{color:var(--muted);max-width:580px;margin:0 auto 22px}
 .vazio .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.aviso-backup{margin-top:28px;font-size:.95rem;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:12px 16px}
+.aviso-backup{margin-top:28px;font-size:.95rem;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line-2);border-radius:10px;padding:12px 16px}
 .aviso-backup b{color:var(--ink)}
 
 /* Menu */
 .menu{position:relative}
-.menu-lista{position:absolute;right:0;bottom:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;min-width:200px;display:none}
+.menu-lista{position:absolute;right:0;bottom:calc(100% + 6px);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-2);padding:6px;min-width:220px;display:none}
 .menu-lista.abaixo{bottom:auto;top:calc(100% + 6px)}
 .menu.aberto .menu-lista{display:block}
 .menu-lista button,.menu-lista a{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:7px;cursor:pointer;font-size:1rem;text-decoration:none;color:var(--ink)}
 .menu-lista button:hover,.menu-lista a:hover{background:var(--teal-bg)}
-.menu-lista .perigo{color:#a2311f}
+.menu-lista .perigo{color:var(--danger)}
 
 /* Editor */
 .ed-topo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .ed-topo .voltar{text-decoration:none;font-weight:600}
 .ed-topo .esp{flex:1}
 .salvo{font-size:.9rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
-.salvo::before{content:"";width:8px;height:8px;border-radius:50%;background:#5f9d70}
-.salvo.pendente::before{background:#d9b04e}
+.salvo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tr-D)}
+.salvo.pendente::before{background:var(--tr-E)}
 .etapas{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px 18px;scrollbar-width:thin}
-.etapas a{flex:none;display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600;font-size:.97rem;line-height:1.2}
+.etapas a{flex:none;display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600;font-size:.97rem;line-height:1.2}
 .etapas a small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
-.etapas a .n{width:28px;height:28px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.85rem;flex:none}
-.etapas a.ativa{background:var(--teal-bg);border-color:var(--teal)}
-.etapas a.ativa .n{background:var(--teal)}
+.etapas a .n{width:28px;height:28px;border-radius:7px;background:var(--box);color:var(--box-ink);display:grid;place-items:center;font-size:.85rem;flex:none}
+.etapas a.ativa{background:var(--teal-bg);border-color:var(--teal-solid)}
+.etapas a.ativa .n{background:var(--teal-solid);color:#fff}
 .etapa-cab h2{font-family:var(--serif);font-weight:400;font-size:2.2rem;margin:0 0 6px;line-height:1.15}
 .etapa-cab p.desc{color:var(--muted);margin:0 0 20px}
 .secao-rot{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:26px 0 10px}
 .secao-rot.cinza{color:var(--muted)}
+.faixa-ia{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,color-mix(in srgb,#5b4bb7 12%,var(--card)),color-mix(in srgb,#3c6964 10%,var(--card)));border:1px solid color-mix(in srgb,#5b4bb7 30%,var(--line));border-radius:var(--radius);padding:14px 18px;margin:0 0 18px}
+.faixa-ia p{margin:0;flex:1;min-width:240px;font-size:.97rem}
 
 .campo{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 20px;margin-bottom:16px}
-.campo.nem{background:#f7faf9;border-color:#b5cbc7}
+.campo.nem{background:var(--nem-bg);border-color:var(--teal-line)}
 .campo-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .campo-cab .cod{font-weight:700;color:var(--teal);font-size:.95rem;min-width:24px}
-.campo-cab .letra{width:34px;height:34px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+.campo-cab .letra{width:34px;height:34px;border-radius:8px;background:var(--teal-solid);color:#fff;display:grid;place-items:center;font-weight:700}
 .campo-cab h3{margin:0;font-size:1.25rem;font-weight:700;margin-right:auto}
-.ajuda-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:.88rem;font-weight:600;color:var(--teal-2);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.ajuda-btn:hover{background:var(--teal-bg);border-color:#b5cbc7}
+.ajuda-btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-size:.88rem;font-weight:600;color:var(--teal);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.ajuda-btn:hover{background:var(--teal-bg);border-color:var(--teal-line)}
 .campo .dica{color:var(--muted);font-size:.95rem;margin:6px 0 12px}
 .estados{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .estados .rot{font-size:.85rem;color:var(--muted);align-self:center;margin-right:2px}
-.chip{border:1px solid transparent;border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:700;cursor:pointer;background:#f1f1ef;color:#6b6f73;line-height:1.2}
-.chip:hover{border-color:#c9cdd0}
+.chip{border:1px solid transparent;border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:700;cursor:pointer;background:var(--chip-bg);color:var(--chip-fg);line-height:1.2}
+.chip:hover{border-color:var(--line-3)}
 .chip[aria-pressed="true"]{box-shadow:inset 0 0 0 2px currentColor}
 .chip.D[aria-pressed="true"],.tag.D{background:var(--D-bg);color:var(--D-fg)}
 .chip.E[aria-pressed="true"],.tag.E{background:var(--E-bg);color:var(--E-fg)}
@@ -128,28 +165,27 @@ h1.titulo{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:
 .chip.N[aria-pressed="true"],.tag.N{background:var(--N-bg);color:var(--N-fg)}
 .chip.DE[aria-pressed="true"],.tag.DE{background:var(--DE-bg);color:var(--DE-fg)}
 .tag{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:700;white-space:nowrap;line-height:1.35}
-.tag.vazia{background:#f1f1ef;color:#8a8f94;font-weight:600}
+.tag.vazia{background:var(--chip-bg);color:var(--chip-fg);font-weight:600}
 .opcoes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.op{display:inline-flex;align-items:flex-start;gap:10px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;text-align:left;font-size:1rem;line-height:1.35}
-.op:hover{border-color:#a9bab8}
-.op .cx{flex:none;width:20px;height:20px;border:2px solid #8f9a9d;border-radius:5px;margin-top:1px;display:grid;place-items:center;font-size:14px;color:#fff;font-weight:700}
+.op{display:inline-flex;align-items:flex-start;gap:10px;border:1px solid var(--line);background:var(--field);border-radius:10px;padding:9px 14px;cursor:pointer;text-align:left;font-size:1rem;line-height:1.35}
+.op:hover{border-color:var(--teal-line)}
+.op .cx{flex:none;width:20px;height:20px;border:2px solid var(--line-3);border-radius:5px;margin-top:1px;display:grid;place-items:center;font-size:14px;color:#fff;font-weight:700}
 .op.radio .cx{border-radius:50%}
-.op[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-bg)}
-.op[aria-pressed="true"] .cx{background:var(--teal);border-color:var(--teal)}
+.op[aria-pressed="true"]{border-color:var(--teal-solid);background:var(--teal-bg)}
+.op[aria-pressed="true"] .cx{background:var(--teal-solid);border-color:var(--teal-solid)}
 .op[aria-pressed="true"] .cx::after{content:"✓"}
 .op.radio[aria-pressed="true"] .cx::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
 .op small{display:block;color:var(--muted);font-size:.84rem;font-style:italic}
-.tipo-sel{font-size:.85rem;color:var(--muted);margin:-4px 0 8px}
-textarea.txt,input.txt{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;font-size:1.05rem;line-height:1.6;resize:vertical}
+textarea.txt,input.txt{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--field);font-size:1.05rem;line-height:1.6;resize:vertical}
 textarea.txt{min-height:110px}
-textarea.txt:focus,input.txt:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(60,105,100,.18)}
+textarea.txt:focus,input.txt:focus{border-color:var(--teal-solid);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal-solid) 25%,transparent)}
 .lbl{display:block;font-weight:600;font-size:.95rem;margin:0 0 6px}
 .cab-perfil{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
 .cab-perfil .largo{grid-column:1/-1}
 .imagem-box{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .imagem-box img{max-width:100%;max-height:360px;border-radius:10px;border:1px solid var(--line-2);display:block}
 .imagem-box .acoes{display:flex;gap:10px;flex-wrap:wrap}
-.aviso-campo{background:var(--teal-bg);border-left:4px solid var(--teal);border-radius:8px;padding:10px 14px;font-size:.95rem;margin:0 0 12px}
+.aviso-campo{background:var(--teal-bg);border-left:4px solid var(--teal-solid);border-radius:8px;padding:10px 14px;font-size:.95rem;margin:0 0 12px}
 
 .nota{background:var(--note-bg);border:1px solid var(--note-line);border-radius:var(--radius);padding:16px 20px;margin:16px 0}
 .nota h4{margin:0 0 6px;color:var(--note-title);font-size:1.05rem}
@@ -158,27 +194,60 @@ textarea.txt:focus,input.txt:focus{border-color:var(--teal);outline:none;box-sha
 
 /* Revisão */
 .verif{list-style:none;margin:0 0 8px;padding:0}
-.verif li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+.verif li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
 .verif li.alerta{background:var(--warn-bg);border-color:var(--warn-line)}
 .verif li .ic{flex:none;font-weight:700;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;margin-top:2px}
-.verif li.alerta .ic{background:#e8a36b;color:#fff}
+.verif li.alerta .ic{background:var(--warn-dot);color:#fff}
 .verif li.dica .ic{background:var(--A-bg);color:var(--A-fg)}
 .verif li.ok .ic{background:var(--D-bg);color:var(--D-fg)}
 .verif li a{font-weight:600;white-space:nowrap}
 .checklist{list-style:none;margin:0;padding:0}
 .checklist li{margin-bottom:6px}
-.checklist button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;font-size:1rem}
-.checklist button .cx{flex:none;width:22px;height:22px;border:2px solid #8f9a9d;border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:700;margin-top:2px}
-.checklist button[aria-pressed="true"]{background:var(--teal-bg);border-color:#b5cbc7}
-.checklist button[aria-pressed="true"] .cx{background:var(--teal);border-color:var(--teal)}
+.checklist button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;font-size:1rem}
+.checklist button .cx{flex:none;width:22px;height:22px;border:2px solid var(--line-3);border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:700;margin-top:2px}
+.checklist button[aria-pressed="true"]{background:var(--teal-bg);border-color:var(--teal-line)}
+.checklist button[aria-pressed="true"] .cx{background:var(--teal-solid);border-color:var(--teal-solid)}
 .checklist button[aria-pressed="true"] .cx::after{content:"✓"}
 .resumo-estados{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-.resumo-estados a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:.97rem}
-.resumo-estados a:hover{border-color:var(--teal)}
+.resumo-estados a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:.97rem}
+.resumo-estados a:hover{border-color:var(--teal-solid)}
 .resumo-estados .c{color:var(--teal);font-weight:700;margin-right:6px}
 
+/* Sugestões da IA */
+.sug{background:var(--card);border:1px solid color-mix(in srgb,#5b4bb7 35%,var(--line));border-radius:var(--radius);padding:18px 20px 18px;margin-bottom:14px;position:relative}
+.sug::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(#5b4bb7,#3c6964)}
+.sug.aprovado{border-color:var(--teal-line);background:var(--teal-bg)}
+.sug.aprovado::before{background:var(--tr-D)}
+.sug.descartado{opacity:.65;border-style:dashed}
+.sug.descartado::before{display:none}
+.sug .acoes-sug{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sug .status{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sug .status p{margin:0;flex:1;font-weight:600}
+.sug .refazer{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sug .refazer.aberto{display:flex}
+.sug .refazer input{flex:1 1 260px}
+.contexto-nem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.contexto-nem div{background:var(--nem-bg);border:1px solid var(--teal-line);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.contexto-nem b{display:block;color:var(--teal);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.placar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:72px;z-index:10;background:var(--bg);padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--line-2)}
+.placar .esp{flex:1}
+.ia-status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.95rem;color:var(--muted);margin-top:12px}
+.ia-status .ponto{width:10px;height:10px;border-radius:50%;background:var(--tr-N)}
+.ia-status .ponto.on{background:var(--tr-D)}
+.gerar-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:8px}
+.marcas{display:flex;gap:8px 18px;flex-wrap:wrap;margin:6px 0 0;font-size:.95rem}
+.marcas label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.marcas input{width:18px;height:18px;accent-color:var(--teal-solid)}
+.erro-ia{background:var(--bad-bg);color:var(--bad-ink);border-radius:10px;padding:12px 16px;margin-top:12px;font-size:.97rem}
+details.opcional{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 20px;margin-bottom:16px}
+details.opcional summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;gap:10px;align-items:center}
+details.opcional summary::before{content:"▸";color:var(--teal);transition:transform .15s}
+details.opcional[open] summary::before{transform:rotate(90deg)}
+details.opcional summary small{font-weight:500;color:var(--muted)}
+details.opcional .campo{border-style:dashed}
+
 /* Painel de ajuda */
-.ajuda-painel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:50;box-shadow:-10px 0 40px rgba(0,0,0,.15);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .2s ease;visibility:hidden}
+.ajuda-painel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:50;box-shadow:var(--shadow-2);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .2s ease;visibility:hidden}
 .ajuda-painel.aberto{transform:none;visibility:visible}
 .ajuda-painel header{display:flex;align-items:center;gap:10px;padding:16px 18px;padding-top:calc(16px + env(safe-area-inset-top));border-bottom:1px solid var(--line-2);background:var(--teal-bg)}
 .ajuda-painel header h2{margin:0;font-size:1.15rem;flex:1}
@@ -187,19 +256,19 @@ textarea.txt:focus,input.txt:focus{border-color:var(--teal);outline:none;box-sha
 .ajuda-painel .corpo h3{font-size:1.02rem;margin:18px 0 6px;color:var(--teal)}
 .ajuda-painel dl{margin:0}
 .ajuda-painel dt{font-weight:700;margin-top:10px}
-.ajuda-painel dd{margin:2px 0 0;color:#3c444d}
+.ajuda-painel dd{margin:2px 0 0;color:var(--muted)}
 .ajuda-painel dd i{color:var(--teal)}
 .fechar{border:0;background:transparent;font-size:1.6rem;line-height:1;cursor:pointer;width:44px;height:44px;border-radius:8px}
-.fechar:hover{background:rgba(0,0,0,.06)}
-.formula{background:var(--navy);color:#fff;border-radius:10px;padding:14px 16px;font-size:1rem}
-.veu{position:fixed;inset:0;background:rgba(20,25,33,.3);z-index:45;display:none}
+.fechar:hover{background:var(--hover)}
+.formula{background:var(--box);color:var(--box-ink);border-radius:10px;padding:14px 16px;font-size:1rem}
+.veu{position:fixed;inset:0;background:rgba(10,13,18,.4);z-index:45;display:none}
 .veu.aberto{display:block}
 
 /* Ficha (leitura/impressão) */
 .ficha-topo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .ficha-topo .esp{flex:1}
-.folha{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 38px}
-.folha .fcab{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:22px;display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4a525b}
+.folha{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 38px}
+.folha .fcab{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:22px;display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .folha h1{font-family:var(--serif);font-weight:400;font-size:2.8rem;margin:0}
 .folha .fsub{color:var(--muted);margin:2px 0 18px}
 .folha .prancha{margin:0 0 20px}
@@ -208,91 +277,283 @@ textarea.txt:focus,input.txt:focus{border-color:var(--teal);outline:none;box-sha
 .folha h2.sec{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin:30px 0 4px;padding-top:6px}
 .folha .sec-eb{margin-top:26px}
 .fcampo{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;break-inside:avoid}
-.fcampo.nem{background:#f7faf9;border-color:#b5cbc7}
+.fcampo.nem{background:var(--nem-bg);border-color:var(--teal-line)}
 .fcampo .l1{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fcampo .l1 .cod{color:var(--teal);font-weight:700;font-size:.9rem}
 .fcampo .l1 h3{margin:0;font-size:1.1rem;margin-right:auto}
 .fcampo .ops{font-size:.95rem;margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:4px 16px}
-.fcampo .ops span{color:#8a9096}
-.fcampo .ops span.on{color:var(--ink);font-weight:600}
+.fcampo .ops span{color:var(--muted);opacity:.75}
+.fcampo .ops span.on{color:var(--ink);font-weight:600;opacity:1}
 .fcampo .tx{white-space:pre-wrap;margin:8px 0 0;font-size:1.02rem}
-.fcampo .tx.vz{color:#9aa0a6;font-style:italic}
+.fcampo .tx.vz{color:var(--muted);font-style:italic}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 
-/* Guia */
-.guia{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:start}
-.guia-nav{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:10px}
-.guia-nav a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.95rem;line-height:1.35}
-.guia-nav a small{display:block;color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.guia-nav a:hover{background:var(--teal-bg)}
-.guia-nav a.ativo{background:var(--teal-bg);box-shadow:inset 3px 0 0 var(--teal)}
-.guia-conteudo section{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 34px;margin-bottom:22px;scroll-margin-top:84px}
-.guia-conteudo h2{font-family:var(--serif);font-weight:400;font-size:2.3rem;margin:0 0 6px;line-height:1.15}
-.guia-conteudo h3{color:var(--teal);font-size:1.15rem;margin:24px 0 10px}
-.guia-conteudo .lead{color:var(--muted);margin:0 0 18px}
-.destaque{background:var(--navy);color:#fff;border-radius:var(--radius);padding:18px 22px;font-size:1.1rem;margin:0 0 18px}
-.passos{list-style:none;margin:0;padding:0}
-.passos li{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:8px}
-.passos li.real{background:var(--teal-bg);border-color:var(--teal)}
-.passos .n{flex:none;width:38px;height:38px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
-.passos li.real .n{background:var(--teal)}
-.passos b{display:block;font-size:1.08rem}
-.passos p{margin:2px 0 0;color:#3c444d}
-.linhas{border-collapse:separate;border-spacing:0 8px;width:100%}
-.lin{display:grid;grid-template-columns:200px 1fr;gap:14px;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+/* ============ Guia ============ */
+.guia{display:grid;grid-template-columns:270px 1fr;gap:34px;align-items:start}
+.guia-nav{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px}
+.guia-nav a{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:.95rem;line-height:1.3}
+.guia-nav a .gn{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--chip-bg);color:var(--teal);font-weight:700;font-size:.85rem}
+.guia-nav a small{display:block;color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.guia-nav a:hover{background:var(--hover)}
+.guia-nav a.ativo{background:var(--teal-bg)}
+.guia-nav a.ativo .gn{background:var(--teal-solid);color:#fff}
+.guia-conteudo section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 38px;margin-bottom:24px;scroll-margin-top:84px;overflow:hidden}
+.guia-conteudo h2{font-family:var(--serif);font-weight:400;font-size:2.4rem;margin:0 0 6px;line-height:1.12}
+.guia-conteudo h3{color:var(--teal);font-size:1.15rem;margin:30px 0 12px;display:flex;gap:10px;align-items:center}
+.guia-conteudo h3::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.guia-conteudo .lead{color:var(--muted);margin:0 0 20px;font-size:1.08rem}
+.sec-cab{display:flex;gap:18px;align-items:flex-start;margin-bottom:8px}
+.sec-num{flex:none;width:58px;height:58px;border-radius:16px;background:var(--teal-solid);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:1.6rem}
+.em-uma{display:flex;gap:12px;align-items:flex-start;background:var(--teal-bg);border-radius:12px;padding:12px 16px;margin:0 0 6px;font-weight:600}
+.em-uma::before{content:"→";color:var(--teal);font-weight:700}
+.destaque{background:var(--box);color:var(--box-ink);border-radius:14px;padding:20px 24px;font-size:1.18rem;margin:0 0 18px;font-family:var(--serif);line-height:1.45}
+.prosseguir{display:flex;justify-content:flex-end;margin-top:22px}
+.prosseguir a{text-decoration:none;font-weight:600}
+
+/* Roteiro */
+.roteiro{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:r;margin:6px 0 4px}
+.roteiro a{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:16px 14px;transition:transform .15s,border-color .15s}
+.roteiro a:hover{transform:translateY(-2px);border-color:var(--teal-solid)}
+.roteiro a.real{background:var(--teal-bg);border-color:var(--teal-solid)}
+.roteiro .n{width:34px;height:34px;border-radius:10px;background:var(--box);color:var(--box-ink);display:grid;place-items:center;font-weight:700}
+.roteiro a.real .n{background:var(--teal-solid);color:#fff}
+.roteiro b{font-size:1.02rem;line-height:1.25}
+.roteiro span{font-size:.88rem;color:var(--muted);line-height:1.4}
+.roteiro a:not(:last-child)::after{content:"";position:absolute;right:-11px;top:32px;width:12px;height:2px;background:var(--line-3)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.trio .t{border-radius:14px;padding:18px;background:var(--nem-bg);border:1px solid var(--teal-line)}
+.trio .L{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--teal)}
+.trio .q{font-weight:700;font-size:1.2rem;margin:6px 0 2px}
+.trio p{margin:0;color:var(--muted);font-size:.95rem}
+.legenda{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.legenda div{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;font-size:.95rem}
+.legenda .tag{align-self:flex-start}
+
+/* Ciclo */
+.ciclo{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin:4px 0}
+.ciclo .no{flex:1 1 150px;display:flex;align-items:stretch}
+.ciclo .no div{flex:1;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.92rem}
+.ciclo .no div b{display:block;font-size:1rem;margin-bottom:2px;color:var(--ink)}
+.ciclo .no div span{color:var(--muted)}
+.ciclo .no.real div{background:var(--teal-bg);border-color:var(--teal-solid)}
+.ciclo .no:not(:last-child)::after{content:"→";display:grid;place-items:center;width:26px;color:var(--teal);font-weight:700;font-size:1.2rem;flex:none}
+.retorno{display:flex;align-items:center;gap:8px;color:var(--teal);font-weight:600;font-size:.95rem;margin-top:10px}
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compara .col{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.compara .col h4{margin:0;padding:12px 16px;background:var(--teal-bg);color:var(--teal);font-size:1.05rem}
+.compara .col.mor h4{background:var(--chip-bg);color:var(--ink)}
+.compara dl{margin:0;padding:6px 16px 12px}
+.compara dt{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.compara dd{margin:2px 0 0}
+.tripla{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tripla div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card-2)}
+.tripla b{display:block;font-size:1.05rem}
+.tripla span{color:var(--muted);font-size:.93rem}
+
+/* Linhas e blocos */
+.lin{display:grid;grid-template-columns:210px 1fr;gap:14px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px;align-items:start}
 .lin > b{color:var(--teal)}
-.lin.realce{background:var(--teal-bg);border-color:var(--teal)}
-.bloco{border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:10px}
-.bloco.realce{background:var(--teal-bg);border-color:var(--teal)}
-.bloco.barra-esq{border-left:5px solid var(--teal)}
+.cod-b{display:inline-block;background:var(--chip-bg);color:var(--teal);border-radius:6px;padding:0 7px;font-size:.85rem;font-weight:700;margin-right:6px}
+.bloco{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.bloco.realce{background:var(--teal-bg);border-color:var(--teal-solid)}
+.bloco.barra-esq{border-left:5px solid var(--teal-solid)}
 .bloco h4{margin:0 0 4px;color:var(--teal);font-size:1.08rem}
 .bloco p{margin:0}
-.bloco .q{float:right;color:var(--muted);font-style:italic;font-size:.95rem;margin-left:12px}
-.bloco .diag{color:var(--teal);margin-top:8px;font-size:.97rem}
-.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.estados-leg{display:grid;grid-template-columns:200px 1fr;gap:8px 14px;align-items:center}
-.figura img{width:100%;border-radius:10px;display:block}
+
+/* Naturezas */
+.naturezas{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.nat{--c:var(--teal-solid);position:relative;border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));background:color-mix(in srgb,var(--c) 7%,var(--card));border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.nat .topo-nat{display:flex;gap:12px;align-items:center}
+.nat .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff}
+.nat .ico svg{width:24px;height:24px}
+.nat h4{margin:0;font-size:1.2rem;color:var(--c)}
+.nat blockquote{margin:0;font-family:var(--serif);font-size:1.22rem;line-height:1.35}
+.nat p{margin:0;font-size:.95rem}
+.nat .ex{color:var(--muted);font-size:.9rem}
+.nat .diag{border-top:1px dashed color-mix(in srgb,var(--c) 40%,var(--line));padding-top:8px;font-size:.93rem}
+.nat .diag b{color:var(--c)}
+.nat.obj{--c:var(--obj)}.nat.cat{--c:var(--cat)}.nat.sup{--c:var(--sup)}.nat.imp{--c:var(--imp)}.nat.sac{--c:var(--sac)}
+
+/* Antes/depois */
+.troca{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:8px}
+.troca .nao,.troca .sim{border-radius:12px;padding:12px 14px;font-size:.98rem}
+.troca .nao{background:var(--bad-bg);color:var(--bad-ink);text-decoration:line-through;text-decoration-thickness:1px}
+.troca .sim{background:var(--ok-bg);color:var(--ok-ink);font-weight:600}
+.troca .seta{color:var(--muted);font-weight:700}
+
+/* Árvore */
+.arvore{display:flex;flex-direction:column;align-items:center}
+.arvore .raiz{background:var(--box);color:var(--box-ink);border-radius:14px;padding:14px 20px;text-align:center;max-width:560px}
+.arvore .raiz b{display:block;font-size:1.05rem}
+.arvore .raiz span{font-size:.92rem;opacity:.85}
+.arvore .tronco{width:2px;height:22px;background:var(--line-3)}
+.arvore .galhos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;position:relative;padding-top:22px}
+.arvore .galhos::before{content:"";position:absolute;top:0;left:16.6%;right:16.6%;height:2px;background:var(--line-3)}
+.arvore .galhos div{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card-2)}
+.arvore .galhos div::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--line-3)}
+.arvore .galhos b{display:block;color:var(--teal)}
+.arvore .galhos span{font-size:.93rem;color:var(--muted)}
+
+/* Composição */
+.comp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.comp > div{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.comp .vis{height:86px;display:flex;align-items:center;justify-content:center}
+.comp .bola{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.78rem;text-align:center;line-height:1.1;mix-blend-mode:normal}
+.comp .bola svg{width:28px;height:28px}
+.comp .bola + .bola{margin-left:-24px;opacity:.9}
+.comp b{font-size:1.05rem}
+.comp p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* Fórmula */
+.formula-g{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 10px}
+.formula-g span{display:flex;flex-direction:column;justify-content:center;border-radius:12px;padding:10px 14px;font-weight:600;font-size:1rem;line-height:1.3}
+.formula-g span small{font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.formula-g .f1{background:var(--chip-bg)}
+.formula-g .f2{background:var(--E-bg);color:var(--E-fg)}
+.formula-g .f3{background:var(--A-bg);color:var(--A-fg)}
+.formula-g .f4{background:var(--D-bg);color:var(--D-fg)}
+.formula-ex{font-size:.95rem;color:var(--muted);margin:0 0 6px}
+.modelos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.modelos div{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.modelos .mi{flex:none;width:40px;height:40px;border-radius:11px;background:var(--teal-bg);color:var(--teal);display:grid;place-items:center}
+.modelos .mi svg{width:22px;height:22px}
+.modelos b{display:block}
+.modelos span{font-size:.9rem;color:var(--muted)}
+.teste-id{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.teste-id div{border-radius:12px;padding:12px 16px}
+.teste-id .ruim{background:var(--bad-bg);color:var(--bad-ink)}
+.teste-id .bom{background:var(--ok-bg);color:var(--ok-ink)}
+.teste-id b{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* Eco e Mácula */
+.quatro{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quatro div{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.quatro b{display:flex;gap:8px;align-items:center;font-size:1.05rem}
+.quatro .k{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;font-size:.85rem;color:#fff}
+.quatro p{margin:6px 0 0;font-size:.95rem}
+.quatro p i{color:var(--muted)}
+.cadeia{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.cadeia .elo{flex:1 1 200px;display:flex;align-items:stretch}
+.cadeia .elo div{flex:1;border-radius:14px;padding:16px;border:2px solid var(--teal-solid);background:var(--card-2)}
+.cadeia .elo.eco div{background:var(--teal-bg)}
+.cadeia .elo.mac div{border-style:dashed;border-color:var(--sac);background:color-mix(in srgb,var(--sac) 6%,var(--card))}
+.cadeia .elo b{display:block;font-size:1.08rem}
+.cadeia .elo span{font-size:.93rem;color:var(--muted)}
+.cadeia .elo:not(:last-child)::after{content:"→";display:grid;place-items:center;width:30px;color:var(--teal);font-weight:700;font-size:1.3rem;flex:none}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.pilulas span{background:var(--chip-bg);border-radius:999px;padding:5px 13px;font-size:.93rem;font-weight:600}
+.pilulas.teal span{background:var(--teal-bg);color:var(--teal)}
+.mitos{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mitos li{display:grid;grid-template-columns:auto 1fr;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mitos li b{color:var(--bad-ink)}
+.mitos .x{width:26px;height:26px;border-radius:50%;background:var(--bad-bg);color:var(--bad-ink);display:grid;place-items:center;font-weight:700}
+
+/* Três cenas */
+.cenas3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cenas3 div{border:1px solid var(--line);border-radius:14px;padding:16px}
+.cenas3 .ci{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.1rem;margin-bottom:8px}
+.cenas3 .c1 .ci{background:var(--ok-bg);color:var(--ok-ink)}
+.cenas3 .c2 .ci{background:var(--bad-bg);color:var(--bad-ink)}
+.cenas3 .c3 .ci{background:var(--DE-bg);color:var(--DE-fg)}
+.cenas3 p{margin:0;font-size:.95rem}
+
+/* Espectro */
+.espectro{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.espectro div{padding:14px 12px 12px;border-radius:6px;font-size:.88rem;color:var(--ink);background:color-mix(in srgb,var(--c) 14%,var(--card));border-top:6px solid var(--c)}
+.espectro div:first-child{border-radius:12px 6px 6px 12px}
+.espectro div:last-child{border-radius:6px 12px 12px 6px}
+.espectro b{display:block;font-size:1.02rem;margin-bottom:4px;color:var(--c)}
+.espectro-leg{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin:6px 2px 0}
+.saberes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.saberes div{border-radius:14px;padding:16px;border:1px solid var(--line)}
+.saberes .s1{background:var(--box);color:var(--box-ink);border-color:var(--box)}
+.saberes .s2{background:var(--teal-bg)}
+.saberes .s3{background:var(--note-bg);border-color:var(--note-line)}
+.saberes b{display:block;font-size:1.05rem}
+.saberes span{font-size:.93rem;opacity:.85}
+.linha-tempo{display:flex;gap:0;flex-wrap:wrap;margin-top:12px}
+.linha-tempo div{flex:1 1 180px;position:relative;padding:22px 12px 0 0;font-size:.93rem}
+.linha-tempo div::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--line-3)}
+.linha-tempo div::after{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--teal-solid)}
+.linha-tempo b{display:block}
+
+/* Nico e oficina */
+.figura img{width:100%;border-radius:12px;display:block}
 .figura figcaption{color:var(--muted);font-size:.92rem;margin:6px 0 14px}
 .nem-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.nem-grade .bloco p.v{margin-top:6px}
-.check-guia{list-style:none;padding:0;margin:0}
-.check-guia li{padding:6px 0 6px 32px;position:relative}
-.check-guia li::before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border:2px solid var(--teal);border-radius:4px}
+.nem-grade .bloco p.v{margin-top:6px;font-weight:600}
+.passos-v{list-style:none;margin:0;padding:0;position:relative}
+.passos-v::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:var(--line-2)}
+.passos-v li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;margin-bottom:10px}
+.passos-v .pn{width:44px;height:44px;border-radius:12px;background:var(--card);border:2px solid var(--teal-solid);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:.8rem;z-index:1}
+.passos-v .pc{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.passos-v .pc b{display:block;color:var(--teal)}
+.anexos4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.anexos4 div{border:1px solid var(--line);border-radius:14px;padding:14px}
+.anexos4 .L{font-family:var(--serif);font-size:2rem;color:var(--teal);line-height:1}
+.anexos4 b{display:block;margin:4px 0}
+.anexos4 span{font-size:.9rem;color:var(--muted)}
+.check-guia{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.check-guia button{display:flex;gap:12px;width:100%;text-align:left;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card);cursor:pointer;font-size:1rem}
+.check-guia .cx{flex:none;width:22px;height:22px;border:2px solid var(--teal-solid);border-radius:5px;display:grid;place-items:center;color:#fff;font-weight:700;margin-top:2px}
+.check-guia button[aria-pressed="true"]{background:var(--teal-bg)}
+.check-guia button[aria-pressed="true"] .cx{background:var(--teal-solid)}
+.check-guia button[aria-pressed="true"] .cx::after{content:"✓"}
 .fontes{font-size:.95rem;color:var(--muted)}
 
-/* Toast e diálogo */
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px 12px 20px;display:flex;gap:14px;align-items:center;z-index:70;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 32px);font-size:1rem}
+/* Toast e diálogos */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--box);color:var(--box-ink);border-radius:12px;padding:12px 16px 12px 20px;display:flex;gap:14px;align-items:center;z-index:70;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 32px);font-size:1rem;box-shadow:var(--shadow-2)}
 .toast.vis{opacity:1;transform:translateX(-50%);pointer-events:auto}
-.toast button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer}
-dialog{border:0;border-radius:14px;padding:24px;max-width:460px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(20,25,33,.4)}
+.toast button{background:rgba(255,255,255,.15);border:0;color:inherit;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:14px;padding:24px;max-width:520px;width:calc(100% - 32px);box-shadow:var(--shadow-2);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,13,18,.5)}
 dialog h2{margin:0 0 8px;font-size:1.3rem}
 dialog p{color:var(--muted);margin:0 0 18px}
 dialog .acoes{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+dialog .campo-d{margin-bottom:14px}
+dialog .campo-d small{display:block;color:var(--muted);font-size:.88rem;margin-top:4px}
 
 @media (max-width:860px){
   html{font-size:17px}
+  .topo{position:static;padding:0 14px}
+  .topo-in{min-height:56px;gap:8px}
+  .marca small{display:none}
+  .marca b{font-size:1.25rem}
+  .topo nav a{padding:7px 12px;font-size:.95rem}
+  .tema-btn{width:40px;height:40px}
+  .ed-topo .salvo{order:5;width:100%}
+  .placar{top:0}
   .guia{grid-template-columns:1fr}
   .guia-nav{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px}
   .guia-nav a{flex:none}
   .guia-nav a small{display:none}
-  .guia-conteudo section{padding:22px 18px}
-  .lin,.estados-leg{grid-template-columns:1fr;gap:4px}
-  .tres,.nem-grade,.duas,.cab-perfil{grid-template-columns:1fr}
+  .guia-conteudo section{padding:24px 18px;border-radius:14px}
+  .guia-conteudo h2{font-size:1.9rem}
+  .sec-num{width:46px;height:46px;font-size:1.3rem;border-radius:12px}
+  .lin{grid-template-columns:1fr;gap:4px}
+  .roteiro,.trio,.tripla,.compara,.comp,.modelos,.teste-id,.quatro,.cenas3,.saberes,.anexos4,.nem-grade,.duas,.cab-perfil,.contexto-nem{grid-template-columns:1fr}
+  .roteiro a:not(:last-child)::after{display:none}
+  .arvore .galhos{grid-template-columns:1fr;padding-top:0}
+  .arvore .galhos::before,.arvore .galhos div::before{display:none}
+  .arvore .tronco{height:12px}
+  .espectro{grid-template-columns:1fr}
+  .espectro div,.espectro div:first-child,.espectro div:last-child{border-radius:10px;border-top:0;border-left:6px solid var(--c)}
+  .ciclo{flex-direction:column}
+  .ciclo .no{flex-direction:column}
+  .ciclo .no:not(:last-child)::after{content:"↓";width:auto;height:26px}
+  .cadeia{flex-direction:column}
+  .cadeia .elo{flex-direction:column}
+  .cadeia .elo:not(:last-child)::after{content:"↓";width:auto;height:30px}
+  .troca{grid-template-columns:1fr}
+  .troca .seta{text-align:center}
   h1.titulo{font-size:2.1rem}
   .folha{padding:22px 18px}
   .folha h1{font-size:2.2rem}
   .campo{padding:16px}
   .grade{grid-template-columns:1fr}
-  .topo{position:static;padding:0 14px}
-  .topo-in{min-height:56px;gap:8px;flex-wrap:nowrap}
-  .marca small{display:none}
-  .marca b{font-size:1.25rem}
-  .topo nav a{padding:7px 12px;font-size:.95rem}
-  .ed-topo .salvo{order:5;width:100%}
-  .guia-nav{top:0}
 }
 @media print{
+  :root,:root[data-theme="dark"]{--bg:#fff;--card:#fff;--card-2:#fff;--ink:#1f2633;--muted:#5a636d;--line:#d6dadd;--line-2:#e6e8ea;--teal:#2f5f5a;--teal-bg:#eef4f2;--teal-line:#b5cbc7;--nem-bg:#f7faf9;--chip-bg:#f1f1ef;--chip-fg:#646a70;--D-bg:#e1f0e4;--D-fg:#25603a;--E-bg:#f9ebc8;--E-fg:#6f520c;--A-bg:#e2e9f4;--A-fg:#34496f;--N-bg:#e9e9e9;--N-fg:#4d4d4d;--DE-bg:#eee2f4;--DE-fg:#5f3a78}
   html{font-size:13px}
   body{background:#fff}
   .topo,.ficha-topo,.toast,.ajuda-painel,.veu,.nao-imprimir{display:none !important}
@@ -301,8 +562,7 @@ dialog .acoes{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
   .fcampo{break-inside:avoid}
   h2.sec{break-before:page}
   h2.sec.primeira{break-before:auto}
-  .tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .fcampo.nem{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tag,.fcampo.nem{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -314,6 +574,7 @@ dialog .acoes{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
       <a href="#/" data-nav="lista">Personagens</a>
       <a href="#/guia" data-nav="guia">Guia</a>
     </nav>
+    <button class="tema-btn" id="tema-btn" type="button" aria-label="Trocar tema"></button>
   </div>
 </header>
 <main id="app" tabindex="-1"></main>
@@ -325,6 +586,11 @@ dialog .acoes{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button id="toast-btn" hidden></button></div>
 <dialog id="dlg"><h2 id="dlg-t"></h2><p id="dlg-p"></p><div class="acoes"><button class="btn" value="nao" id="dlg-nao">Cancelar</button><button class="btn pri" id="dlg-sim">Confirmar</button></div></dialog>
+<dialog id="dlg-ia"><h2>Conexão com a IA</h2><p id="ia-estado"></p>
+  <div class="campo-d"><label class="lbl" for="ia-key">Chave do OpenRouter</label><input class="txt" id="ia-key" type="password" autocomplete="off" placeholder="sk-or-…"><small>Em branco: usa a do Writer Agent. <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">Criar uma chave</a></small></div>
+  <div class="campo-d"><label class="lbl" for="ia-modelo">Modelo</label><input class="txt" id="ia-modelo" autocomplete="off"><small>Em branco: usa o mesmo modelo do Writer Agent. <a href="https://openrouter.ai/models" target="_blank" rel="noopener">Ver modelos</a></small></div>
+  <p class="fontes" style="margin:0 0 16px">Ao gerar, o Perfil e o NEM do personagem são enviados ao modelo escolhido. A chave fica só neste navegador.</p>
+  <div class="acoes"><button class="btn" type="button" id="ia-cancelar">Cancelar</button><button class="btn pri" type="button" id="ia-salvar">Salvar</button></div></dialog>
 <input type="file" id="arq-import" accept=".json,application/json" hidden>
 
 <script>
@@ -581,6 +847,8 @@ function rota(){
   document.querySelector('[data-nav=lista]').setAttribute('aria-current','page');
   if(v==='p' && estado.mapa[partes[1]]) return verEditor(estado.mapa[partes[1]], partes[2]);
   if(v==='ficha' && estado.mapa[partes[1]]) return verFicha(estado.mapa[partes[1]]);
+  if(v==='rapida' && estado.mapa[partes[1]]) return verRapida(estado.mapa[partes[1]]);
+  if(v==='sugestoes' && estado.mapa[partes[1]]) return verSugestoes(estado.mapa[partes[1]]);
   estado.atual=null; verLista();
 }
 window.addEventListener('hashchange', rota);
@@ -598,9 +866,10 @@ function verLista(){
     <h1 class="titulo">Seus Proclamadores</h1>
     <div class="vazio">
       <h2>Nenhum personagem ainda</h2>
-      <p>Cada personagem segue a ficha universal de manifestações: Perfil, NEM, Composição, Eco e Mácula, Complementares e Anexos. O guia de criação fica sempre à mão, ao lado de cada campo.</p>
+      <p>Cada personagem segue a ficha universal de manifestações: Perfil, NEM, Composição, Eco e Mácula, Complementares e Anexos. Na criação rápida, você escreve o Perfil e o NEM e a IA propõe o resto para você aprovar.</p>
       <div class="acoes">
-        <button class="btn pri" data-acao="novo">＋ Criar personagem</button>
+        <button class="btn ia" data-acao="rapida">${ic('ia')} Criação rápida com IA</button>
+        <button class="btn pri" data-acao="novo">＋ Ficha completa</button>
         <button class="btn" data-acao="nico">Adicionar a ficha do Nico</button>
         <button class="btn" data-acao="importar">Importar backup</button>
       </div>
@@ -616,6 +885,7 @@ function verLista(){
   <p class="sub">${todos.length} ${todos.length===1?'personagem':'personagens'} · guardados neste navegador</p>
   <div class="barra">
     <input class="busca" type="search" id="busca" placeholder="Buscar por nome, manifestação, natureza…" value="${esc(estado.busca)}" aria-label="Buscar personagens">
+    <button class="btn ia" data-acao="rapida">${ic('ia')} Criação rápida</button>
     <button class="btn pri" data-acao="novo">＋ Novo personagem</button>
     <div class="menu"><button class="btn" data-menu aria-haspopup="true" aria-expanded="false">Backup ▾</button>
       <div class="menu-lista abaixo">
@@ -643,6 +913,7 @@ function cartao(p){
       <div style="min-width:0">
         <h2>${esc(nomeExib(p))}</h2>
         <div class="manif">${esc(p.manifestacao||'Manifestação sem nome')}${campo(p,'02').opcoes?.[0]?` · <span style="color:var(--muted);font-weight:500">${esc(campo(p,'02').opcoes[0])}</span>`:''}</div>
+        ${contarPendentes(p)?`<p style="margin:0 0 8px"><span class="selo-ia">${ic('ia')} ${contarPendentes(p)} para revisar</span></p>`:''}
         <ul class="nem-mini">
           <li><b>N</b><span>${esc(n.length?n.join(' + '):'—')}</span></li>
           <li><b>E</b><span>${esc(resumir(campo(p,'06').texto,60)||'—')}</span></li>
@@ -655,6 +926,7 @@ function cartao(p){
       <div class="menu"><button class="btn peq fantasma" data-menu aria-haspopup="true" aria-expanded="false" aria-label="Mais ações para ${esc(nomeExib(p))}">⋯</button>
         <div class="menu-lista">
           <a href="#/p/${p.id}">Editar</a>
+          ${contarPendentes(p)?`<a href="#/sugestoes/${p.id}">Revisar sugestões da IA</a>`:`<a href="#/rapida/${p.id}">Criação rápida com IA</a>`}
           <a href="#/ficha/${p.id}">Ver ficha / imprimir</a>
           <button data-acao="duplicar" data-id="${p.id}">Duplicar</button>
           <button data-acao="exportar" data-id="${p.id}">Exportar este personagem</button>
@@ -675,6 +947,11 @@ function verEditor(p, etapaId){
   if(et.id==='revisao') corpo=htmlRevisao(p);
   else{
     if(et.id==='perfil') corpo+=htmlCabPerfil(p);
+    if(['origem','funcionamento','conhecimento','anexos'].includes(et.id)){
+      const pend=contarPendentes(p);
+      corpo+= pend ? `<div class="faixa-ia"><p>Há <b>${pend} ${pend===1?'sugestão':'sugestões'}</b> da IA esperando a sua revisão.</p><a class="btn pri" href="#/sugestoes/${p.id}">Revisar →</a></div>`
+        : `<div class="faixa-ia"><p>${ic('ia')} A IA pode propor os campos vazios a partir do Perfil e do NEM. Nada entra na ficha sem a sua aprovação.</p><button type="button" class="btn ia peq" data-acao="gerar">${ic('ia')} Sugerir campos vazios</button><div id="ia-erro" style="flex-basis:100%"></div></div>`;
+    }
     et.grupos.forEach(g=>{
       if(g.rot) corpo+=`<p class="secao-rot ${g.rot==='NEM'?'':'cinza'}">${esc(g.rot)}</p>`;
       corpo+=g.campos.map(c=>htmlCampo(p,c)).join('');
@@ -704,13 +981,13 @@ function verEditor(p, etapaId){
   if(estado.rolarPara){ const el=document.getElementById('f-'+estado.rolarPara); estado.rolarPara=null; if(el){ el.scrollIntoView({block:'start'}); window.scrollBy(0,-80); el.querySelector('textarea')?.focus({preventScroll:true}); return; } }
   topoDaPagina();
 }
-function htmlCabPerfil(p){
+function htmlCabPerfil(p, semImagem){
   return `<section class="campo">
     <div class="cab-perfil">
       <div><label class="lbl" for="m-nome">Nome do personagem</label><input class="txt" id="m-nome" data-meta="nome" value="${esc(p.nome)}" placeholder="Ex.: Nico" autocomplete="off"></div>
       <div><label class="lbl" for="m-manif">Nome da manifestação</label><input class="txt" id="m-manif" data-meta="manifestacao" value="${esc(p.manifestacao)}" placeholder="Ex.: Mutualismo" autocomplete="off"></div>
       <div class="largo"><label class="lbl" for="m-resumo">Linha de apresentação</label><input class="txt" id="m-resumo" data-meta="resumo" value="${esc(p.resumo)}" placeholder="Ex.: Nicolau Oliveira da Silva, 26 anos. Humano: 1,83 m." autocomplete="off"></div>
-      <div class="largo"><span class="lbl">Prancha de referência visual</span>
+      ${semImagem?'':`<div class="largo"><span class="lbl">Prancha de referência visual</span>
         <div class="imagem-box">
           ${p.imagem?`<img src="${esc(p.imagem)}" alt="Referência visual de ${esc(nomeExib(p))}">`:''}
           <div style="flex:1;min-width:240px">
@@ -718,7 +995,7 @@ function htmlCabPerfil(p){
             ${p.imagem?`<label class="lbl" for="m-leg" style="margin-top:12px">Legenda</label><input class="txt" id="m-leg" data-meta="imagemLegenda" value="${esc(p.imagemLegenda)}" placeholder="Ex.: Prancha aprovada temporariamente…">`:'<p class="dica" style="margin:8px 0 0;color:var(--muted);font-size:.93rem">Use o Anexo B para descrever a expressão visual em texto.</p>'}
           </div>
         </div>
-      </div>
+      </div>`}
     </div>
   </section>`;
 }
@@ -740,7 +1017,7 @@ function htmlCampo(p,cod){
   }
   const ph = {'08':'[o portador] realiza [a Essência] por meio de [um mecanismo específico] que produz [um efeito observável].','06':'Ex.: preservar alguém diante de uma ameaça.'}[cod]||'';
   return `<section class="campo ${def.nem?'nem':''}" id="f-${cod}">
-    <div class="campo-cab">${cab}<button type="button" class="ajuda-btn" data-ajuda="${cod}" aria-label="Ver no guia: ${esc(def.t)}">📖 Guia</button></div>
+    <div class="campo-cab">${cab}${p.iaCampos?.[cod]?`<span class="selo-ia" title="Sugerido pela IA e aprovado por você">${ic('ia')} IA</span>`:''}<button type="button" class="ajuda-btn" data-ajuda="${cod}" aria-label="Ver no guia: ${esc(def.t)}">📖 Guia</button></div>
     <p class="dica">${esc(def.d)}</p>
     ${extra}${estados}${ops}
     <label class="sr" for="t-${cod}">${esc(def.t)}</label>
@@ -802,7 +1079,7 @@ function verFicha(p){
     const tag = def.anexo ? '' : `<span class="tag ${v.estado||'vazia'}">${v.estado?esc(ESTADO_LBL[v.estado]):'sem estado'}</span>`;
     const ops = def.ops ? `<div class="ops">${def.ops.map(o=>{const on=(v.opcoes||[]).includes(o.v);return `<span class="${on?'on':''}">${on?'☑':'☐'} ${esc(o.v)}</span>`}).join('')}</div>` : '';
     const tx = (v.texto||'').trim() ? `<p class="tx">${esc(v.texto)}</p>` : `<p class="tx vz">Não preenchido.</p>`;
-    return `<div class="fcampo ${def.nem?'nem':''}"><div class="l1"><span class="cod">${def.letra?def.letra+' · ':''}${cod}</span><h3>${esc(def.t)}</h3>${tag}</div>${ops}${tx}</div>`;
+    return `<div class="fcampo ${def.nem?'nem':''}"><div class="l1"><span class="cod">${def.letra?def.letra+' · ':''}${cod}</span><h3>${esc(def.t)}</h3>${p.iaCampos?.[cod]?`<span class="selo-ia">${ic('ia')} IA</span>`:''}${tag}</div>${ops}${tx}</div>`;
   };
   const sec=(eb,t,cods,primeira)=>`<p class="eyebrow sec-eb">${esc(eb)}</p><h2 class="sec ${primeira?'primeira':''}">${esc(t)}</h2>${cods.map(fc).join('')}`;
   const cenas=(p.cenas||[]).some(x=>x&&x.trim());
@@ -835,24 +1112,11 @@ function verFicha(p){
 }
 
 /* ---------- Guia ---------- */
-const GUIA_SECOES=[
-  ['g-inicio','Método de criação','O roteiro em cinco etapas'],
-  ['g-perfil','Etapa 1 · 01–03','Antes de existir um poder'],
-  ['g-natureza','Etapa 2 · N · 04','Por que o desejo existe?'],
-  ['g-essencia','Etapa 2–3 · E · 06, 05','Um desejo, muitas formas'],
-  ['g-manifestacao','Etapa 2 · M · 08, 09','Como o desejo se concretiza?'],
-  ['g-eco','Etapa 3 · 14–15','O poder tem consequências'],
-  ['g-funcionamento','Etapa 4 · 07, 09–13, 16','Projete o funcionamento'],
-  ['g-identidade','Etapa 4 · 17–20','Duas almas e uma história'],
-  ['g-nico','Caso de estudo','O Mutualismo de Nico'],
-  ['g-oficina','Oficina','Crie a partir de uma cena'],
-  ['g-revisao','Etapa 5','Valide antes de consolidar']
-];
 function verGuia(secao){
   estado.atual=null;
   document.title='Guia de criação de Proclamadores';
   app.innerHTML=`<p class="eyebrow">Método de criação</p><h1 class="titulo">Guia de criação de Proclamadores</h1><p class="sub">Da identidade da Centelha à ficha universal de manifestações. Um roteiro de design narrativo e verificação de coerência.</p>
-  <div class="guia"><nav class="guia-nav" aria-label="Seções do guia">${GUIA_SECOES.map(([id,eb,t])=>`<a href="#/guia/${id}" data-g="${id}"><small>${esc(eb)}</small>${esc(t)}</a>`).join('')}</nav>
+  <div class="guia"><nav class="guia-nav" aria-label="Seções do guia">${GUIA_SECOES.map(([id,n,eb,t])=>`<a href="#/guia/${id}" data-g="${id}"><span class="gn">${n}</span><span><small>${esc(eb)}</small>${esc(t)}</span></a>`).join('')}</nav>
   <div class="guia-conteudo">${GUIA_HTML}</div></div>`;
   const alvo=secao && document.getElementById(secao);
   if(alvo){ alvo.scrollIntoView({block:'start'}); } else topoDaPagina();
@@ -862,156 +1126,259 @@ function verGuia(secao){
     window.addEventListener('scroll',()=>{
       if(!document.querySelector('.guia-conteudo')) return;
       let atual='g-inicio';
-      document.querySelectorAll('.guia-conteudo section').forEach(s=>{ if(s.getBoundingClientRect().top<140) atual=s.id; });
+      document.querySelectorAll('.guia-conteudo section').forEach(s=>{ if(s.getBoundingClientRect().top<160) atual=s.id; });
       marcarSecaoGuia(atual);
     },{passive:true});
   }
 }
-function marcarSecaoGuia(id){ document.querySelectorAll('.guia-nav a').forEach(a=>a.classList.toggle('ativo', a.dataset.g===id)); }
+function marcarSecaoGuia(id){ document.querySelectorAll('.guia-nav a').forEach(a=>{ const on=a.dataset.g===id; a.classList.toggle('ativo', on); if(on){ const nav=a.parentElement; if(nav.scrollWidth>nav.clientWidth) nav.scrollLeft=a.offsetLeft-nav.offsetLeft-12; } }); }
+
+const ICONES = {
+  alvo:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  raio:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  escudo:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  infinito:'<path d="M12 12c-2-2.7-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.3 6-4Zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4Z"/>',
+  balanca:'<path d="M12 3v18M7 21h10M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="m2 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/>',
+  corpo:'<circle cx="12" cy="6" r="3.2"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/>',
+  caixa:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  brilho:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/>',
+  montanha:'<path d="m8 4 4 7 4-4 6 13H2z"/>',
+  troca:'<path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/>',
+  olho:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  lua:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  ia:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/>'
+};
+const ic = (n, cls='ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]||''}</svg>`;
+
+const GUIA_SECOES=[
+  ['g-inicio','✦','Método de criação','O roteiro em cinco etapas'],
+  ['g-perfil','1','Etapa 1 · 01–03','Antes de existir um poder'],
+  ['g-natureza','N','Etapa 2 · 04','Por que o desejo existe?'],
+  ['g-essencia','E','Etapa 2–3 · 06, 05','Um desejo, muitas formas'],
+  ['g-manifestacao','M','Etapa 2 · 08, 09','Como o desejo se concretiza?'],
+  ['g-eco','3','Etapa 3 · 14–15','O poder tem consequências'],
+  ['g-funcionamento','4','Etapa 4 · 07, 09–13, 16','Projete o funcionamento'],
+  ['g-identidade','4','Etapa 4 · 17–20','Duas almas e uma história'],
+  ['g-nico','◆','Caso de estudo','O Mutualismo de Nico'],
+  ['g-oficina','✎','Oficina','Crie a partir de uma cena'],
+  ['g-revisao','5','Etapa 5','Valide antes de consolidar']
+];
+const proxSecao = id => { const i=GUIA_SECOES.findIndex(s=>s[0]===id); const n=GUIA_SECOES[i+1]; return n?`<div class="prosseguir"><a href="#/guia/${n[0]}">Próximo: ${n[3]} →</a></div>`:''; };
+const cabSecao = (id, num, eb, titulo, lead, umaFrase) => `<div class="sec-cab"><span class="sec-num">${num}</span><div><p class="eyebrow">${eb}</p><h2>${titulo}</h2></div></div>${lead?`<p class="lead">${lead}</p>`:''}${umaFrase?`<p class="em-uma">${umaFrase}</p>`:''}`;
 
 const GUIA_HTML = `
 <section id="g-inicio">
-  <p class="eyebrow">Método de criação</p>
-  <h2>O roteiro em cinco etapas</h2>
-  <div class="destaque">O poder não começa pelo efeito espetacular. Começa pelo significado de um desejo e termina nas consequências de realizá-lo.</div>
-  <ol class="passos">
-    <li><span class="n">01</span><div><b>Perfil</b><p>Defina o humano antes da magia; identifique a Centelha como uma alma distinta.</p></div></li>
-    <li class="real"><span class="n">02</span><div><b>Núcleo NEM</b><p>Natureza: por quê? Essência: o quê? Manifestação: como?</p></div></li>
-    <li><span class="n">03</span><div><b>Composição, Eco e Mácula</b><p>Determine a estrutura da Centelha, as consequências naturais e a eventual degeneração.</p></div></li>
-    <li><span class="n">04</span><div><b>Complementares</b><p>Estabeleça origem, aplicação, condições, limites, controle, evolução e descoberta.</p></div></li>
-    <li><span class="n">05</span><div><b>Anexos e revisão</b><p>Documente técnicas, visual, exceções, cenários de teste e decisões.</p></div></li>
-  </ol>
+  ${cabSecao('g-inicio','✦','Método de criação','O roteiro em cinco etapas','Da identidade da Centelha à ficha universal de manifestações.')}
+  <div class="destaque">“O poder não começa pelo efeito espetacular. Começa pelo significado de um desejo e termina nas consequências de realizá-lo.”</div>
+  <div class="roteiro">
+    <a href="#/guia/g-perfil"><span class="n">1</span><b>Perfil</b><span>O humano antes da magia; a Centelha como alma distinta.</span></a>
+    <a href="#/guia/g-natureza" class="real"><span class="n">2</span><b>Núcleo NEM</b><span>Por quê? O quê? Como?</span></a>
+    <a href="#/guia/g-eco"><span class="n">3</span><b>Composição, Eco e Mácula</b><span>Estrutura, consequências e degeneração.</span></a>
+    <a href="#/guia/g-funcionamento"><span class="n">4</span><b>Complementares</b><span>Origem, aplicação, condições, limites, controle, evolução.</span></a>
+    <a href="#/guia/g-revisao"><span class="n">5</span><b>Anexos e revisão</b><span>Técnicas, visual, exceções, testes e decisões.</span></a>
+  </div>
+  <h3>O coração da ficha: NEM</h3>
+  <div class="trio">
+    <a class="t" href="#/guia/g-natureza" style="text-decoration:none;color:inherit"><div class="L">N</div><div class="q">Por quê?</div><p><b>Natureza</b> · a lógica do desejo.</p></a>
+    <a class="t" href="#/guia/g-essencia" style="text-decoration:none;color:inherit"><div class="L">E</div><div class="q">O quê?</div><p><b>Essência</b> · o que a Prece busca realizar.</p></a>
+    <a class="t" href="#/guia/g-manifestacao" style="text-decoration:none;color:inherit"><div class="L">M</div><div class="q">Como?</div><p><b>Manifestação</b> · como o desejo se concretiza neste portador.</p></a>
+  </div>
   <h3>Como interpretar os estados</h3>
-  <div class="estados-leg">
-    <span><span class="tag D">D · Definido</span></span><span>Confirmado pelo autor.</span>
-    <span><span class="tag E">E · Em estudo</span></span><span>Em desenvolvimento; hipótese a testar.</span>
-    <span><span class="tag A">A · Em aberto</span></span><span>Ainda sem resposta.</span>
-    <span><span class="tag N">N · Não se aplica</span></span><span>Inaplicável, com justificativa.</span>
-    <span><span class="tag DE">D/E · Def. em parte</span></span><span>Direção confirmada; mecanismos ainda em estudo.</span>
+  <div class="legenda">
+    <div><span class="tag D">D · Definido</span>Confirmado pelo autor.</div>
+    <div><span class="tag E">E · Em estudo</span>Em desenvolvimento; hipótese a testar.</div>
+    <div><span class="tag A">A · Em aberto</span>Ainda sem resposta.</div>
+    <div><span class="tag N">N · Não se aplica</span>Inaplicável, com justificativa.</div>
+    <div><span class="tag DE">D/E · Def. em parte</span>Direção confirmada; mecanismos ainda em estudo.</div>
   </div>
   <p class="fontes" style="margin-top:10px">As etiquetas indicam o grau de definição editorial de cada campo, não o conhecimento do portador.</p>
   <div class="nota"><h4>Como usar este guia</h4><p>Siga a ordem da ficha (perfil, NEM, composição, Eco e Mácula, complementares). O percurso criativo é iterativo: você pode partir de uma imagem ou cena e reconstruir o NEM, sem forçar uma regra inédita.</p></div>
+  ${proxSecao('g-inicio')}
 </section>
 
 <section id="g-perfil">
-  <p class="eyebrow">Etapa 1 / Perfil · 01–03</p>
-  <h2>Antes de existir um poder</h2>
-  <p class="lead">Princípios de origem espiritual e o personagem que vai conviver com a Centelha.</p>
+  ${cabSecao('g-perfil','1','Etapa 1 / Perfil · 01–03','Antes de existir um poder','Princípios de origem espiritual e o personagem que vai conviver com a Centelha.','Defina o humano antes da magia.')}
   <h3>O ciclo que torna um Proclamador possível</h3>
-  <div class="bloco"><h4>Morte humana</h4><p>Libera Preces, desejos espiritualizados; não exige religião.</p></div>
-  <div class="bloco"><h4>Mó e Ninhos</h4><p>Preces compatíveis convergem e formam uma Centelha com alma própria.</p></div>
-  <div class="bloco"><h4>Hospedagem</h4><p>A Centelha encontra um humano; o vínculo e seus critérios continuam em aberto.</p></div>
-  <div class="bloco realce"><h4>Proclamação única</h4><p>A Centelha fala por meio do humano e passa a existir materialmente.</p></div>
-  <div class="bloco"><h4>Convivência e retorno</h4><p>As duas almas se adaptam; na morte do hospedeiro, retornam Preces entrelaçadas, mais fortes.</p></div>
+  <div class="ciclo">
+    <div class="no"><div><b>Morte humana</b><span>Libera Preces, desejos espiritualizados; não exige religião.</span></div></div>
+    <div class="no"><div><b>Mó e Ninhos</b><span>Preces compatíveis convergem e formam uma Centelha com alma própria.</span></div></div>
+    <div class="no"><div><b>Hospedagem</b><span>A Centelha encontra um humano; vínculo e critérios em aberto.</span></div></div>
+    <div class="no real"><div><b>Proclamação única</b><span>A Centelha fala por meio do humano e passa a existir materialmente.</span></div></div>
+    <div class="no"><div><b>Convivência e retorno</b><span>As almas se adaptam; na morte do hospedeiro, retornam Preces entrelaçadas, mais fortes.</span></div></div>
+  </div>
+  <p class="retorno">↻ As Preces entrelaçadas voltam ao ciclo.</p>
+  <h3>Dois tipos de portador (campo 02)</h3>
+  <div class="compara">
+    <div class="col"><h4>Proclamador humano</h4><dl><dt>Alma</dt><dd>Centelha hospedada: duas almas.</dd><dt>Surgimento (07)</dt><dd>Uma única Proclamação: frase, circunstância e primeiro efeito.</dd><dt>Observação</dt><dd>Humanos nas Bolhas são Proclamadores em potencial; nem todos precisam proclamar.</dd></dl></div>
+    <div class="col mor"><h4>Móriano</h4><dl><dt>Alma</dt><dd>Alma própria naturalmente desbloqueada.</dd><dt>Surgimento (07)</dt><dd>Capacidade inata, sem hospedagem nem Proclamação: primeiro efeito conhecido.</dd><dt>Observação</dt><dd>Use a ficha universal, mas não presuma equivalências ainda abertas.</dd></dl></div>
+  </div>
   <h3>Preencha o perfil primeiro</h3>
-  <div class="lin"><b>01 · Identificação</b><span>Nome, idade se pertinente, designação provisória. Qual é o desejo, o medo e a contradição do humano?</span></div>
-  <div class="lin"><b>02 · Portador</b><span>Proclamador humano. Na ficha universal, Móriano é a outra opção.</span></div>
-  <div class="lin"><b>03 · Origem espiritual</b><span>Centelha hospedada; duas almas. Identidade e origem específicas das Preces, somente se conhecidas.</span></div>
-  <div class="nota"><h4>Não confunda as origens</h4><p>O desejo da Centelha não precisa coincidir com o do humano. Humanos nas Bolhas são Proclamadores em potencial; nem todos precisam proclamar. Mórianos nascem com alma própria desbloqueada, sem hospedagem nem Proclamação; use a ficha universal, mas não presuma equivalências ainda abertas.</p></div>
+  <p style="margin-top:0"><span class="cod-b">01</span><b>Identificação:</b> nome, idade se pertinente, designação provisória. Pergunte:</p>
+  <div class="tripla">
+    <div><b>Desejo</b><span>O que o humano quer?</span></div>
+    <div><b>Medo</b><span>O que ele teme?</span></div>
+    <div><b>Contradição</b><span>Onde ele se divide?</span></div>
+  </div>
+  <div class="lin" style="margin-top:12px"><b><span class="cod-b">02</span>Portador</b><span>Proclamador humano. Na ficha universal, Móriano é a outra opção.</span></div>
+  <div class="lin"><b><span class="cod-b">03</span>Origem espiritual</b><span>Centelha hospedada; duas almas. Identidade e origem específicas das Preces, somente se conhecidas.</span></div>
+  <div class="nota"><h4>Não confunda as origens</h4><p>O desejo da Centelha não precisa coincidir com o do humano.</p></div>
+  ${proxSecao('g-perfil')}
 </section>
 
 <section id="g-natureza">
-  <p class="eyebrow">Etapa 2 / N · Natureza · 04</p>
-  <h2>Por que o desejo existe?</h2>
-  <p class="lead">Escolha a lógica da Prece, não a forma ou o elemento da magia. As cinco naturezas não são classes de combate.</p>
-  <div class="bloco"><span class="q">“Eu quero alcançar.”</span><h4>Objetivos</h4><p>Alcançar, conquistar, realizar.</p><p style="margin-top:4px;font-size:.95rem">Exemplo: O Caminho: linhas conduzem a um objetivo profundo.</p><p class="diag">Pergunta de diagnóstico: Quer chegar a algum lugar ou atingir uma meta?</p></div>
-  <div class="bloco"><span class="q">“Eu quero que algo mude.”</span><h4>Catalisadores</h4><p>Mudar um estado ou potencial existente.</p><p style="margin-top:4px;font-size:.95rem">Exemplo: Germinação: estimula possibilidades latentes.</p><p class="diag">Pergunta de diagnóstico: O alvo do desejo é uma transformação?</p></div>
-  <div class="bloco"><span class="q">“Por favor, que isso não aconteça.”</span><h4>Suplicantes</h4><p>Receber proteção, amparo ou intervenção.</p><p style="margin-top:4px;font-size:.95rem">Exemplo: Mãos Ausentes: mãos espectrais respondem à necessidade.</p><p class="diag">Pergunta de diagnóstico: O desejo nasce de necessidade de amparo?</p></div>
-  <div class="bloco"><span class="q">“Mesmo que não possa acontecer.”</span><h4>Impossíveis</h4><p>Superar algo incompatível com uma condição da existência.</p><p style="margin-top:4px;font-size:.95rem">Exemplo: Casa que Não Existe: materializa lugar perdido pela memória.</p><p class="diag">Pergunta de diagnóstico: Que impossibilidade o desejo tenta transpor?</p></div>
-  <div class="bloco"><span class="q">“Que aconteça, ainda que me custe algo.”</span><h4>Sacrificadores</h4><p>Realizar algo por uma oferta ou troca.</p><p style="margin-top:4px;font-size:.95rem">Exemplo: Mutualismo: troca de alimento e restauração.</p><p class="diag">Pergunta de diagnóstico: A oferta ou troca é parte da lógica, não só preço externo?</p></div>
+  ${cabSecao('g-natureza','N','Etapa 2 / Natureza · 04','Por que o desejo existe?','Escolha a lógica da Prece, não a forma ou o elemento da magia.','As cinco naturezas não são classes de combate.')}
+  <div class="naturezas">
+    <div class="nat obj"><div class="topo-nat"><span class="ico">${ic('alvo')}</span><h4>Objetivos</h4></div><blockquote>“Eu quero alcançar.”</blockquote><p>Alcançar, conquistar, realizar.</p><p class="ex">Ex.: O Caminho: linhas conduzem a um objetivo profundo.</p><p class="diag"><b>Diagnóstico:</b> quer chegar a algum lugar ou atingir uma meta?</p></div>
+    <div class="nat cat"><div class="topo-nat"><span class="ico">${ic('raio')}</span><h4>Catalisadores</h4></div><blockquote>“Eu quero que algo mude.”</blockquote><p>Mudar um estado ou potencial existente.</p><p class="ex">Ex.: Germinação: estimula possibilidades latentes.</p><p class="diag"><b>Diagnóstico:</b> o alvo do desejo é uma transformação?</p></div>
+    <div class="nat sup"><div class="topo-nat"><span class="ico">${ic('escudo')}</span><h4>Suplicantes</h4></div><blockquote>“Por favor, que isso não aconteça.”</blockquote><p>Receber proteção, amparo ou intervenção.</p><p class="ex">Ex.: Mãos Ausentes: mãos espectrais respondem à necessidade.</p><p class="diag"><b>Diagnóstico:</b> o desejo nasce de necessidade de amparo?</p></div>
+    <div class="nat imp"><div class="topo-nat"><span class="ico">${ic('infinito')}</span><h4>Impossíveis</h4></div><blockquote>“Mesmo que não possa acontecer.”</blockquote><p>Superar algo incompatível com uma condição da existência.</p><p class="ex">Ex.: Casa que Não Existe: materializa lugar perdido pela memória.</p><p class="diag"><b>Diagnóstico:</b> que impossibilidade o desejo tenta transpor?</p></div>
+    <div class="nat sac"><div class="topo-nat"><span class="ico">${ic('balanca')}</span><h4>Sacrificadores</h4></div><blockquote>“Que aconteça, ainda que me custe algo.”</blockquote><p>Realizar algo por uma oferta ou troca.</p><p class="ex">Ex.: Mutualismo: troca de alimento e restauração.</p><p class="diag"><b>Diagnóstico:</b> a oferta ou troca é parte da lógica, não só preço externo?</p></div>
+  </div>
   <div class="nota"><h4>Critério</h4><p>Os exemplos são estudos, exceto o núcleo de Mutualismo definido para Nico. Símbolos e diferenças mecânicas entre naturezas continuam em desenvolvimento. Transformar o corpo não torna uma Centelha necessariamente Catalisadora.</p></div>
+  ${proxSecao('g-natureza')}
 </section>
 
 <section id="g-essencia">
-  <p class="eyebrow">Etapa 2–3 / E · Essência e composição · 06, 05</p>
-  <h2>Um desejo, muitas formas</h2>
-  <p class="lead">A Essência dá identidade compartilhável à Centelha; a composição explica de quais naturezas ela é formada.</p>
-  <div class="bloco realce barra-esq"><h4>Essência: o que a Prece busca realizar?</h4><p>Escreva uma intenção precisa, independente da habilidade. Em vez de “barreira de energia”, tente “preservar alguém diante de uma ameaça”. Em vez de um termo amplo como “amor”, descreva o resultado desejado. O nome da Essência é uma ferramenta de catalogação, ainda em desenvolvimento.</p></div>
-  <h3>Exemplo de base compartilhada · estudo conceitual</h3>
-  <div class="bloco realce barra-esq"><h4>N: Suplicantes &nbsp;/&nbsp; E: proteção de alguém</h4><p>Centelhas distintas podem ter a mesma natureza e Essência sem serem a mesma alma. A convivência com humanos diferentes pode produzir expressões radicalmente distintas.</p></div>
-  <div class="tres">
-    <div class="bloco"><h4>Barreira</h4><p>Impede a aproximação de ameaças.</p></div>
-    <div class="bloco"><h4>Transferência</h4><p>Recebe no próprio corpo o ferimento de outra pessoa.</p></div>
-    <div class="bloco"><h4>Ocultação</h4><p>Retira alguém da percepção de ameaças.</p></div>
+  ${cabSecao('g-essencia','E','Etapa 2–3 / Essência e composição · 06, 05','Um desejo, muitas formas','A Essência dá identidade compartilhável à Centelha; a composição explica de quais naturezas ela é formada.','Essência: o que a Prece busca realizar?')}
+  <p>Escreva uma intenção precisa, independente da habilidade.</p>
+  <div class="troca"><div class="nao">barreira de energia</div><span class="seta">→</span><div class="sim">preservar alguém diante de uma ameaça</div></div>
+  <div class="troca"><div class="nao">amor</div><span class="seta">→</span><div class="sim">descreva o resultado desejado</div></div>
+  <p class="fontes">O nome da Essência é uma ferramenta de catalogação, ainda em desenvolvimento.</p>
+  <h3>Mesma base, expressões diferentes · estudo conceitual</h3>
+  <div class="arvore">
+    <div class="raiz"><b>N: Suplicantes · E: proteção de alguém</b><span>Centelhas distintas podem ter a mesma natureza e Essência sem serem a mesma alma.</span></div>
+    <div class="tronco"></div>
+    <div class="galhos">
+      <div><b>Barreira</b><span>Impede a aproximação de ameaças.</span></div>
+      <div><b>Transferência</b><span>Recebe no próprio corpo o ferimento de outra pessoa.</span></div>
+      <div><b>Ocultação</b><span>Retira alguém da percepção de ameaças.</span></div>
+    </div>
   </div>
+  <p class="fontes" style="text-align:center;margin-top:10px">A convivência com humanos diferentes pode produzir expressões radicalmente distintas.</p>
   <h3>Composição: uma ou várias naturezas?</h3>
-  <div class="lin"><b>Pura</b><span>Uma única natureza constitui a Centelha. Ela ainda pode ter muitas aplicações.</span></div>
-  <div class="lin"><b>Composta</b><span>Duas ou mais naturezas convergem na mesma alma. Pode haver predominância ou equilíbrio; proporções e limites ainda em estudo.</span></div>
-  <div class="lin"><b>Exemplo hipotético</b><span>Objetivos + Sacrificadores: alcançar um lugar mediante uma oferta. Uma expressão integrada, não dois poderes independentes.</span></div>
-  <div class="nota"><h4>Não confunda os termos</h4><p>Prece composta é o retorno mais forte das Preces entrelaçadas após a morte do hospedeiro. Centelha composta é uma única alma formada por Preces de naturezas diferentes. Composição não implica maior força, nem hospedagem de várias Centelhas.</p></div>
+  <div class="comp">
+    <div><div class="vis"><span class="bola" style="background:var(--sup)">${ic('escudo')}</span></div><b>Pura</b><p>Uma única natureza constitui a Centelha. Ela ainda pode ter muitas aplicações.</p></div>
+    <div><div class="vis"><span class="bola" style="background:var(--cat)"></span><span class="bola" style="background:var(--imp)"></span></div><b>Composta</b><p>Duas ou mais naturezas convergem na mesma alma. Pode haver predominância ou equilíbrio; proporções e limites em estudo.</p></div>
+    <div><div class="vis"><span class="bola" style="background:var(--obj)">${ic('alvo')}</span><span class="bola" style="background:var(--sac)">${ic('balanca')}</span></div><b>Exemplo hipotético</b><span class="fontes" style="margin-top:-6px">Objetivos + Sacrificadores</span><p>Alcançar um lugar mediante uma oferta. Uma expressão integrada, não dois poderes independentes.</p></div>
+  </div>
+  <div class="nota"><h4>Não confunda os termos</h4><p><b>Prece composta</b> é o retorno mais forte das Preces entrelaçadas após a morte do hospedeiro. <b>Centelha composta</b> é uma única alma formada por Preces de naturezas diferentes. Composição não implica maior força, nem hospedagem de várias Centelhas.</p></div>
+  ${proxSecao('g-essencia')}
 </section>
 
 <section id="g-manifestacao">
-  <p class="eyebrow">Etapa 2 / M · Manifestação · 08 e 09</p>
-  <h2>Como o desejo se concretiza?</h2>
-  <p class="lead">Escreva a capacidade central em uma frase, depois defina a forma funcional e visual.</p>
-  <div class="destaque">Fórmula de criação: [o portador] realiza [a Essência] por meio de [um mecanismo específico] que produz [um efeito observável].</div>
-  <p>A frase deve explicar o que a manifestação faz e distinguir capacidade central de aparência. Uma nova aplicação deve ser uma consequência inteligível da mesma lógica, não a adição de um poder independente. O campo 08 é a manifestação; o 09 descreve como ela se expressa.</p>
+  ${cabSecao('g-manifestacao','M','Etapa 2 / Manifestação · 08 e 09','Como o desejo se concretiza?','Escreva a capacidade central em uma frase, depois defina a forma funcional e visual.','O campo 08 é a manifestação; o 09 descreve como ela se expressa.')}
+  <h3>Fórmula de criação</h3>
+  <div class="formula-g">
+    <span class="f1"><small>quem</small>[o portador]</span>
+    <span class="f2"><small>o quê</small>realiza [a Essência]</span>
+    <span class="f3"><small>como</small>por meio de [um mecanismo específico]</span>
+    <span class="f4"><small>resultado</small>que produz [um efeito observável]</span>
+  </div>
+  <p class="formula-ex">Ex. (Nico): Nico obtém alimento por mordida e restaura simultaneamente o organismo mordido.</p>
+  <p>A frase deve explicar o que a manifestação faz e distinguir capacidade central de aparência. Uma nova aplicação deve ser consequência inteligível da mesma lógica, não a adição de um poder independente.</p>
   <h3>Modelos de manifestação · taxonomia em estudo</h3>
-  <div class="lin"><b>Somática</b><span>Corpo ou fisiologia. Ex.: desenvolver órgãos especializados.</span></div>
-  <div class="lin"><b>Material</b><span>Objetos, substâncias ou instrumentos. Ex.: objeto que materializa um desejo.</span></div>
-  <div class="lin"><b>Exteriorizada</b><span>Presença ou fenômeno aparentemente separado. Ex.: mãos espectrais.</span></div>
-  <div class="lin"><b>Ambiental</b><span>Espaço, matéria ou condições externas. Ex.: lugar que se reconfigura.</span></div>
-  <div class="lin"><b>Relacional</b><span>Interação entre indivíduos ou entidades. Ex.: troca recíproca.</span></div>
-  <div class="lin"><b>Perceptiva</b><span>Percepção ou acesso a fenômenos. Ex.: perceber uma conexão até então invisível.</span></div>
-  <div class="bloco realce barra-esq"><h4>Teste de identidade</h4><p>Seu poder poderia ser descrito sem nomear o elemento, a criatura ou a arma? Se só restar “controla fogo” ou “vira monstro”, a identidade ainda está superficial. Volte à Essência e explicite o mecanismo. O resultado pode utilizar múltiplos modelos.</p></div>
+  <div class="modelos">
+    <div><span class="mi">${ic('corpo')}</span><span><b>Somática</b><span>Corpo ou fisiologia. Ex.: desenvolver órgãos especializados.</span></span></div>
+    <div><span class="mi">${ic('caixa')}</span><span><b>Material</b><span>Objetos, substâncias ou instrumentos. Ex.: objeto que materializa um desejo.</span></span></div>
+    <div><span class="mi">${ic('brilho')}</span><span><b>Exteriorizada</b><span>Presença ou fenômeno aparentemente separado. Ex.: mãos espectrais.</span></span></div>
+    <div><span class="mi">${ic('montanha')}</span><span><b>Ambiental</b><span>Espaço, matéria ou condições externas. Ex.: lugar que se reconfigura.</span></span></div>
+    <div><span class="mi">${ic('troca')}</span><span><b>Relacional</b><span>Interação entre indivíduos ou entidades. Ex.: troca recíproca.</span></span></div>
+    <div><span class="mi">${ic('olho')}</span><span><b>Perceptiva</b><span>Percepção ou acesso a fenômenos. Ex.: perceber uma conexão invisível.</span></span></div>
+  </div>
+  <p class="fontes" style="margin-top:8px">O resultado pode utilizar múltiplos modelos.</p>
+  <h3>Teste de identidade</h3>
+  <p style="margin-top:0">Seu poder poderia ser descrito sem nomear o elemento, a criatura ou a arma?</p>
+  <div class="teste-id">
+    <div class="ruim"><b>Superficial</b>“controla fogo” · “vira monstro”</div>
+    <div class="bom"><b>Identidade</b>Volte à Essência e explicite o mecanismo.</div>
+  </div>
   <div class="nota"><h4>Uma única manifestação central</h4><p>Se a ideia exige capacidades sem vínculo explicável, mantenha-as como hipóteses ou separe estudos. A existência de poderes independentes num único indivíduo não está estabelecida. Cada unidade tem uma ficha.</p></div>
+  ${proxSecao('g-manifestacao')}
 </section>
 
 <section id="g-eco">
-  <p class="eyebrow">Etapa 3 / Eco e Mácula · 14–15</p>
-  <h2>O poder tem consequências</h2>
-  <p class="lead">O Eco nasce da própria manifestação. A Mácula é uma possibilidade de deterioração, não um preço obrigatório.</p>
+  ${cabSecao('g-eco','3','Etapa 3 / Eco e Mácula · 14–15','O poder tem consequências','O Eco nasce da própria manifestação. A Mácula é uma possibilidade de deterioração, não um preço obrigatório.')}
   <h3>Separe quatro perguntas</h3>
-  <div class="lin"><b>12 · Condição</b><span>O que precisa ocorrer para funcionar? Ex.: a restauração exige uma mordida.</span></div>
-  <div class="lin"><b>13 · Limite</b><span>O que não consegue fazer? Ex.: restaurar tecido existente, mas não ressuscitar mortos (hipótese).</span></div>
-  <div class="lin"><b>14 · Eco</b><span>O que muda naturalmente devido à existência/exercício do poder? Ex.: o corpo se adapta às necessidades da troca.</span></div>
-  <div class="lin"><b>15 · Mácula</b><span>Que deterioração poderia decorrer de determinado Eco? Ex.: uma dependência compromete a autonomia (hipótese).</span></div>
+  <div class="quatro">
+    <div><b><span class="k" style="background:var(--sup)">12</span>Condição</b><p>O que precisa ocorrer para funcionar?<br><i>Ex.: a restauração exige uma mordida.</i></p></div>
+    <div><b><span class="k" style="background:var(--imp)">13</span>Limite</b><p>O que não consegue fazer?<br><i>Ex.: restaurar tecido existente, mas não ressuscitar mortos (hipótese).</i></p></div>
+    <div><b><span class="k" style="background:var(--cat)">14</span>Eco</b><p>O que muda naturalmente devido à existência/exercício do poder?<br><i>Ex.: o corpo se adapta às necessidades da troca.</i></p></div>
+    <div><b><span class="k" style="background:var(--sac)">15</span>Mácula</b><p>Que deterioração poderia decorrer de determinado Eco?<br><i>Ex.: uma dependência compromete a autonomia (hipótese).</i></p></div>
+  </div>
   <h3>Construa a cadeia causal</h3>
-  <div class="bloco barra-esq"><h4>Manifestação</h4><p>Qual processo a capacidade desencadeia?</p></div>
-  <div class="bloco realce barra-esq"><h4>Eco</h4><p>O que esse processo modifica? Em quem? Com qual duração ou reversibilidade?</p></div>
-  <div class="bloco barra-esq"><h4>Possível Mácula</h4><p>O Eco pode se tornar degenerativo? Em quais circunstâncias? Se não há decisão, marque Em aberto.</p></div>
-  <p>Ecos podem afetar o portador, a Centelha, terceiros, o ambiente e os planos; ser imediatos, cumulativos, tardios ou irreversíveis. Podem ser adaptativos, e não precisam ser proporcionais, moralmente justos ou ativados voluntariamente.</p>
-  <div class="nota"><h4>Atenção ao diagnóstico</h4><p>Eco não é punição nem sinônimo de custo de ativação. Nem todo Eco causa Mácula. Mácula não é possessão: esta é transformação profunda da identidade pela influência da Centelha. Critérios, progressão e tratamento ainda estão em aberto.</p></div>
+  <div class="cadeia">
+    <div class="elo"><div><b>Manifestação</b><span>Qual processo a capacidade desencadeia?</span></div></div>
+    <div class="elo eco"><div><b>Eco</b><span>O que esse processo modifica? Em quem? Com qual duração ou reversibilidade?</span></div></div>
+    <div class="elo mac"><div><b>Possível Mácula</b><span>O Eco pode se tornar degenerativo? Em quais circunstâncias? Sem decisão: Em aberto.</span></div></div>
+  </div>
+  <p style="margin:16px 0 4px"><b>Ecos podem afetar:</b></p>
+  <div class="pilulas teal"><span>o portador</span><span>a Centelha</span><span>terceiros</span><span>o ambiente</span><span>os planos</span></div>
+  <p style="margin:6px 0 4px"><b>E podem ser:</b></p>
+  <div class="pilulas"><span>imediatos</span><span>cumulativos</span><span>tardios</span><span>irreversíveis</span><span>adaptativos</span></div>
+  <p class="fontes">Não precisam ser proporcionais, moralmente justos ou ativados voluntariamente.</p>
+  <h3>Atenção ao diagnóstico</h3>
+  <ul class="mitos">
+    <li><span class="x">✕</span><span><b>Eco não é punição</b> nem sinônimo de custo de ativação.</span></li>
+    <li><span class="x">✕</span><span><b>Nem todo Eco causa Mácula.</b></span></li>
+    <li><span class="x">✕</span><span><b>Mácula não é possessão:</b> possessão é transformação profunda da identidade pela influência da Centelha.</span></li>
+  </ul>
+  <p class="fontes" style="margin-top:10px">Critérios, progressão e tratamento da Mácula ainda estão em aberto.</p>
+  ${proxSecao('g-eco')}
 </section>
 
 <section id="g-funcionamento">
-  <p class="eyebrow">Etapa 4 / Complementares · 07, 09–13, 16</p>
-  <h2>Projete o funcionamento</h2>
-  <p class="lead">Transforme o conceito em uma capacidade utilizável sem inventar um sistema de níveis fixos.</p>
-  <div class="lin"><b>07 · Origem da manifestação</b><span>Uma única Proclamação; descreva frase, contexto e primeiro efeito quando decididos. A voz e a cadência mudam. A Centelha fala, não o humano por escolha consciente.</span></div>
-  <div class="lin"><b>09 · Modelo</b><span>Marque um ou mais modelos de expressão pertinentes; justifique e registre a taxonomia como em desenvolvimento.</span></div>
-  <div class="lin"><b>10 · Aplicações</b><span>Liste usos que preservem a lógica do NEM. Detalhes no Anexo A: o que muda, quem é afetado, como termina e quais condições se aplicam.</span></div>
-  <div class="lin"><b>11 · Ativação e controle</b><span>É voluntária, involuntária ou contínua? O que dispara e encerra o efeito? O que o humano consegue controlar? Não assinale opções sem decisão.</span></div>
-  <div class="lin"><b>12 · Condições</b><span>Contato, estado, objeto, troca, contexto ou outro requisito. Não confunda condição com o ato único da Proclamação.</span></div>
-  <div class="lin"><b>13 · Limites</b><span>Alcance, duração, número de alvos, objetos elegíveis e impossibilidades. Não invente medidas exatas quando a regra ainda estiver em aberto.</span></div>
-  <div class="lin"><b>16 · Evolução</b><span>Como a convivência das almas aprofunda ou transforma a mesma expressão? O que pode se intensificar, surgir ou se tornar mais perigoso?</span></div>
-  <div class="bloco realce barra-esq"><h4>Teste de três cenas</h4><ol style="margin:4px 0 0;padding-left:22px"><li>Uma situação simples em que a manifestação funciona.</li><li>Uma situação adversa em que sua condição ou limite impede o resultado desejado.</li><li>Uma situação em que o Eco muda a escolha ou o risco envolvido.</li></ol></div>
+  ${cabSecao('g-funcionamento','4','Etapa 4 / Complementares · 07, 09–13, 16','Projete o funcionamento','Transforme o conceito em uma capacidade utilizável sem inventar um sistema de níveis fixos.')}
+  <div class="lin"><b><span class="cod-b">07</span>Origem</b><span>Uma única Proclamação; descreva frase, contexto e primeiro efeito quando decididos. A voz e a cadência mudam. A Centelha fala, não o humano por escolha consciente.</span></div>
+  <div class="lin"><b><span class="cod-b">09</span>Modelo</b><span>Marque um ou mais modelos de expressão pertinentes; justifique e registre a taxonomia como em desenvolvimento.</span></div>
+  <div class="lin"><b><span class="cod-b">10</span>Aplicações</b><span>Liste usos que preservem a lógica do NEM. Detalhes no Anexo A: o que muda, quem é afetado, como termina e quais condições se aplicam.</span></div>
+  <div class="lin"><b><span class="cod-b">11</span>Ativação e controle</b><span>Voluntária, involuntária ou contínua? O que dispara e encerra o efeito? O que o humano consegue controlar? Não assinale opções sem decisão.</span></div>
+  <div class="lin"><b><span class="cod-b">12</span>Condições</b><span>Contato, estado, objeto, troca, contexto ou outro requisito. Não confunda condição com o ato único da Proclamação.</span></div>
+  <div class="lin"><b><span class="cod-b">13</span>Limites</b><span>Alcance, duração, número de alvos, objetos elegíveis e impossibilidades. Não invente medidas exatas quando a regra ainda estiver em aberto.</span></div>
+  <div class="lin"><b><span class="cod-b">16</span>Evolução</b><span>Como a convivência das almas aprofunda ou transforma a mesma expressão? O que pode se intensificar, surgir ou se tornar mais perigoso?</span></div>
+  <h3>Teste de três cenas</h3>
+  <div class="cenas3">
+    <div class="c1"><div class="ci">✓</div><p>Uma situação simples em que a manifestação <b>funciona</b>.</p></div>
+    <div class="c2"><div class="ci">✕</div><p>Uma situação adversa em que a <b>condição ou o limite</b> impede o resultado.</p></div>
+    <div class="c3"><div class="ci">↯</div><p>Uma situação em que o <b>Eco muda</b> a escolha ou o risco.</p></div>
+  </div>
   <div class="nota"><h4>Evolução não é uma segunda Proclamação</h4><p>A relação das almas pode abrir novas aplicações e efeitos complexos, sem novas falas da Centelha. Potência, maturação e critérios de evolução continuam em estudo; não presuma gradações universais nem onipotência.</p></div>
+  ${proxSecao('g-funcionamento')}
 </section>
 
 <section id="g-identidade">
-  <p class="eyebrow">Etapa 4 / Complementares · 17–20</p>
-  <h2>Duas almas e uma história</h2>
-  <p class="lead">O sistema ganha força quando o leitor descobre a magia na experiência do personagem, não num manual entregue a ele.</p>
-  <h3>17 · Relação com a identidade</h3>
-  <div class="lin"><b>Cooperação</b><span>Vontades e impulsos podem se alinhar sem perda necessária de individualidade.</span></div>
-  <div class="lin"><b>Simbiose</b><span>Dependência ou adaptação recíproca; novas expressões podem emergir.</span></div>
-  <div class="lin"><b>Conflito</b><span>Resistência, impulsos contraditórios e expressão involuntária.</span></div>
-  <div class="lin"><b>Subjugação</b><span>A influência condiciona emoções, pensamentos e decisões.</span></div>
-  <div class="lin"><b>Possessão</b><span>A identidade humana é profundamente modificada; a pessoa continua sendo ela mesma, porém transformada em seus desejos e escolhas.</span></div>
-  <p>Esses estados são relações possíveis, não uma progressão obrigatória. Depois da fala única, a Centelha não conversa: sua influência aparece em sonhos, sensações, emoções, alterações físicas e pensamentos que parecem alheios.</p>
-  <h3>18 · Conhecimento, 19 · Histórico, 20 · Consistência</h3>
-  <div class="lin"><b>18 · Descoberta</b><span>Separe o que o autor sabe, o que o humano acredita e o que o leitor já viu. Planeje uma manifestação inicial, interpretação errada ou incompleta e descoberta posterior.</span></div>
+  ${cabSecao('g-identidade','4','Etapa 4 / Complementares · 17–20','Duas almas e uma história','O sistema ganha força quando o leitor descobre a magia na experiência do personagem, não num manual entregue a ele.')}
+  <h3><span class="cod-b">17</span> Relação com a identidade</h3>
+  <div class="espectro">
+    <div style="--c:var(--cat)"><b>Cooperação</b>Vontades e impulsos se alinham sem perda necessária de individualidade.</div>
+    <div style="--c:var(--sup)"><b>Simbiose</b>Dependência ou adaptação recíproca; novas expressões podem emergir.</div>
+    <div style="--c:var(--obj)"><b>Conflito</b>Resistência, impulsos contraditórios e expressão involuntária.</div>
+    <div style="--c:var(--imp)"><b>Subjugação</b>A influência condiciona emoções, pensamentos e decisões.</div>
+    <div style="--c:var(--sac)"><b>Possessão</b>A identidade humana é profundamente modificada; a pessoa continua sendo ela mesma, porém transformada.</div>
+  </div>
+  <p class="em-uma" style="margin-top:12px">São relações possíveis, não uma progressão obrigatória.</p>
+  <p style="margin:12px 0 4px">Depois da fala única, a Centelha <b>não conversa</b>. Sua influência aparece em:</p>
+  <div class="pilulas teal"><span>sonhos</span><span>sensações</span><span>emoções</span><span>alterações físicas</span><span>pensamentos que parecem alheios</span></div>
+  <h3><span class="cod-b">18</span> Conhecimento e descoberta</h3>
+  <div class="saberes">
+    <div class="s1"><b>O que o autor sabe</b><span>A regra completa, na ficha.</span></div>
+    <div class="s2"><b>O que o humano acredita</b><span>Interpretação parcial, às vezes errada.</span></div>
+    <div class="s3"><b>O que o leitor já viu</b><span>Só o que a história mostrou.</span></div>
+  </div>
+  <div class="linha-tempo">
+    <div><b>Manifestação inicial</b></div>
+    <div><b>Interpretação errada ou incompleta</b></div>
+    <div><b>Descoberta posterior</b></div>
+  </div>
+  <h3><span class="cod-b">19</span><span class="cod-b">20</span> Histórico e consistência</h3>
   <div class="lin"><b>19 · Histórico</b><span>A história de Mó e da Terra admite precedentes de naturezas e Essências semelhantes. Nem todo poder tem um precedente identificado; registre como aberto. Os Anfitriões podem avaliar riscos, conter ou enfrentar Proclamadores.</span></div>
   <div class="lin"><b>20 · Exceções</b><span>Identifique a regra afetada. Se a divergência for deliberada, justifique e documente as consequências; se não, trate como pendência de ajuste.</span></div>
   <div class="nota"><h4>Ariel: direção narrativa existente</h4><p>Ariel se tornará perigoso sob subjugação/possessão, apesar de o grupo ainda reconhecê-lo. Sua morte por um Anfitrião é a direção do arco final. Sua natureza, manifestação e mecanismos dessa mudança não foram definidos. Não transforme essa direção em regra universal.</p></div>
+  ${proxSecao('g-identidade')}
 </section>
 
 <section id="g-nico">
-  <p class="eyebrow">Caso de estudo / Nico</p>
-  <h2>O Mutualismo de Nico</h2>
-  <p class="lead">Exemplo de como uma manifestação pode explicar a anatomia sem reduzir o personagem a uma espécie.</p>
+  ${cabSecao('g-nico','◆','Caso de estudo / Nico','O Mutualismo de Nico','Exemplo de como uma manifestação pode explicar a anatomia sem reduzir o personagem a uma espécie.')}
   ${NICO_IMG.startsWith('data:')?`<figure class="figura"><img src="${NICO_IMG}" alt="Prancha de referência visual de Nico: humano com 1,83 m e Eco adaptativo com 2,50 m"><figcaption>Prancha de referência visual aprovada temporariamente; a cauda mais fina e uniforme ainda não está consolidada nesta imagem.</figcaption></figure>`:''}
   <div class="nem-grade">
     <div class="bloco realce"><h4>N · Natureza</h4><span class="tag D">D · Definido</span><p class="v">Sacrificadores</p></div>
@@ -1022,42 +1389,45 @@ const GUIA_HTML = `
     <div class="bloco"><h4>Mácula</h4><span class="tag A">A · Em aberto</span><p class="v">Ainda não estabelecida</p></div>
   </div>
   <div class="nota"><h4>O que ainda falta resolver</h4><p>Origem específica da Centelha, frase e primeiro efeito; gatilhos, controle e reversibilidade; limites da cura, aquisição de traços de organismos mutualistas, função das membranas e dos tubos das mãos; troca por toque/abraço e eventual Mácula. Nenhum desses mecanismos é assumido como definido.</p></div>
+  ${proxSecao('g-nico')}
 </section>
 
 <section id="g-oficina">
-  <p class="eyebrow">Oficina / Exercício não canônico</p>
-  <h2>Crie a partir de uma cena</h2>
-  <p class="lead">Demonstração de raciocínio autoral. Este portador é fictício e não pertence ao elenco definido; todas as decisões abaixo são experimentais.</p>
+  ${cabSecao('g-oficina','✎','Oficina / Exercício não canônico','Crie a partir de uma cena','Demonstração de raciocínio autoral. Este portador é fictício e não pertence ao elenco definido; todas as decisões abaixo são experimentais.')}
   <div class="destaque">Cena de partida: uma pessoa se coloca entre alguém querido e uma ameaça, sem que seu corpo mude de forma.</div>
-  <div class="lin"><b>Perfil (01–03)</b><span>Portador hipotético humano. Deseja impedir que outra pessoa seja ferida; a Centelha pode buscar isso por razões diferentes.</span></div>
-  <div class="lin"><b>N (04)</b><span>Suplicantes. O desejo se organiza ao redor de amparo diante do perigo.</span></div>
-  <div class="lin"><b>E (06)</b><span>Resguardo: evitar que uma ameaça alcance alguém. Nome experimental.</span></div>
-  <div class="lin"><b>M (08)</b><span>Um limiar invisível interpõe uma distância entre o protegido e uma ameaça que se aproxima.</span></div>
-  <div class="lin"><b>Composição (05)</b><span>Pura, por hipótese. Não se adiciona Objetivos apenas porque existe intenção de proteger.</span></div>
-  <div class="lin"><b>Eco (14)</b><span>Se a manifestação distorce distância, o portador pode perder a percepção de proximidade e ter dificuldade de se orientar perto do limiar.</span></div>
-  <div class="lin"><b>Mácula (15)</b><span>Possível hipótese: desorientação persistente fora do limiar. Não presumida como obrigatória.</span></div>
+  <ol class="passos-v">
+    <li><span class="pn">01–03</span><div class="pc"><b>Perfil</b>Portador hipotético humano. Deseja impedir que outra pessoa seja ferida; a Centelha pode buscar isso por razões diferentes.</div></li>
+    <li><span class="pn">N</span><div class="pc"><b>Natureza (04)</b>Suplicantes. O desejo se organiza ao redor de amparo diante do perigo.</div></li>
+    <li><span class="pn">E</span><div class="pc"><b>Essência (06)</b>Resguardo: evitar que uma ameaça alcance alguém. Nome experimental.</div></li>
+    <li><span class="pn">M</span><div class="pc"><b>Manifestação (08)</b>Um limiar invisível interpõe uma distância entre o protegido e uma ameaça que se aproxima.</div></li>
+    <li><span class="pn">05</span><div class="pc"><b>Composição</b>Pura, por hipótese. Não se adiciona Objetivos apenas porque existe intenção de proteger.</div></li>
+    <li><span class="pn">14</span><div class="pc"><b>Eco</b>Se a manifestação distorce distância, o portador pode perder a percepção de proximidade e ter dificuldade de se orientar perto do limiar.</div></li>
+    <li><span class="pn">15</span><div class="pc"><b>Mácula</b>Possível hipótese: desorientação persistente fora do limiar. Não presumida como obrigatória.</div></li>
+  </ol>
   <h3>Dê coerência às cenas, não uma lista infinita de poderes</h3>
   <div class="lin"><b>Condição e limite</b><span>Proposta: precisa identificar o indivíduo protegido e manter-se perto; não afeta perigos já presentes dentro do limiar.</span></div>
   <div class="lin"><b>Aplicação e controle</b><span>Teste proteger um alvo ou uma passagem. Não atribua teletransporte só porque a capacidade afeta distância.</span></div>
   <div class="lin"><b>Descoberta e evolução</b><span>O primeiro efeito pode parecer uma barreira; a percepção da distância alterada revela o mecanismo depois. A evolução precisa preservar o resguardo.</span></div>
   <div class="nota"><h4>Não é uma decisão de personagem</h4><p>O exemplo ajuda a explorar uma manifestação sem transformação física, algo pertinente ao caso de Theo. Não define seu poder, natureza ou Eco. O escudo alado e as demais hipóteses de Theo continuam em aberto.</p></div>
+  ${proxSecao('g-oficina')}
 </section>
 
 <section id="g-revisao">
-  <p class="eyebrow">Etapa 5 / Anexos e revisão</p>
-  <h2>Valide antes de consolidar</h2>
-  <p class="lead">Use este checklist ao terminar o rascunho e em cada revisão. Um campo em aberto é preferível a uma regra inventada só para preencher espaço.</p>
+  ${cabSecao('g-revisao','5','Etapa 5 / Anexos e revisão','Valide antes de consolidar','Use este checklist ao terminar o rascunho e em cada revisão.','Um campo em aberto é preferível a uma regra inventada só para preencher espaço.')}
   <h3>Checklist de coerência</h3>
-  <ul class="check-guia">${CHECKLIST.map(t=>`<li>${t}</li>`).join('')}</ul>
+  <ul class="check-guia">${CHECKLIST.map(t=>`<li><button type="button" data-gcheck aria-pressed="false"><span class="cx" aria-hidden="true"></span><span>${t}</span></button></li>`).join('')}</ul>
   <h3>Distribua o material nos anexos</h3>
-  <div class="lin"><b>A · Aplicações</b><span>Técnicas, mecanismo, condições, limites, efeitos e exemplos.</span></div>
-  <div class="lin"><b>B · Expressão</b><span>Anatomia, objetos, sinais, aparência, formas, permanências e referências.</span></div>
-  <div class="lin"><b>C · Verificações</b><span>Casos de fronteira, contradições, exceções justificadas e perguntas pendentes.</span></div>
-  <div class="lin"><b>D · Revisões</b><span>Data, decisão, motivo e documentos impactados.</span></div>
+  <div class="anexos4">
+    <div><span class="L">A</span><b>Aplicações</b><span>Técnicas, mecanismo, condições, limites, efeitos e exemplos.</span></div>
+    <div><span class="L">B</span><b>Expressão</b><span>Anatomia, objetos, sinais, aparência, formas, permanências e referências.</span></div>
+    <div><span class="L">C</span><b>Verificações</b><span>Casos de fronteira, contradições, exceções justificadas e perguntas pendentes.</span></div>
+    <div><span class="L">D</span><b>Revisões</b><span>Data, decisão, motivo e documentos impactados.</span></div>
+  </div>
   <h3>Documentos de referência</h3>
   <p class="fontes">Bíblia das Centelhas - Sistema de poderes (v0.7); Bíblia do mundo - As luzes da Guerra Estelar (revisão de 20/12/2026); Ficha-padrão de manifestações (modelo 1.1); Ficha universal de manifestações - preenchível (revisão 3); Ficha de manifestação - Nico (PDF, revisão 3, mais recente que a ficha textual v0.2).</p>
   <div class="nota"><h4>Nota editorial</h4><p>O guia é complementar; usa Eco e Mácula conforme a Bíblia das Centelhas, em lugar do termo antigo da Bíblia do Mundo. Adota a ordem e os estados da ficha PDF mais recente. Exemplos didáticos e o método de criação não acrescentam regras canônicas aos documentos-fonte.</p></div>
 </section>`;
+
 
 /* ---------- Painel de ajuda ---------- */
 function abrirAjuda(cod){
@@ -1110,6 +1480,12 @@ async function acao(nome, id){
     localStorage.setItem('proclamadores:backup', Date.now()); toast(`Backup com ${todos.length} ${todos.length===1?'personagem':'personagens'} baixado.`);
     if((location.hash||'#/')==='#/') setTimeout(verLista, 50);
   }
+  else if(nome==='rapida'){ const n=estado.mapa[id]||novoPersonagem(); if(!estado.mapa[n.id]) await adicionar(n); location.hash='#/rapida/'+n.id; setTimeout(()=>document.getElementById('m-nome')?.focus(),50); }
+  else if(nome==='gerar'){ acaoGerar(document.querySelector('[data-acao="gerar"]')); }
+  else if(nome==='config-ia'){ abrirConfigIA(); }
+  else if(nome==='aprovar-todas' && estado.atual){ const q=estado.atual; Object.keys(q.sugestoes||{}).forEach(c=>aprovarSug(q,c)); agendarSalvar(); const y=scrollY; verSugestoes(q); scrollTo(0,y); toast('Todas as pendentes foram aprovadas.'); }
+  else if(nome==='descartar-todas' && estado.atual){ const q=estado.atual; if(!(await confirmar('Descartar as pendentes?','As sugestões ainda não aprovadas serão marcadas como descartadas. Dá para desfazer uma a uma.','Descartar',true))) return; Object.values(q.sugestoes||{}).forEach(s=>{ if(s.status==='pendente') s.status='descartado'; }); agendarSalvar(); const y=scrollY; verSugestoes(q); scrollTo(0,y); }
+  else if(nome==='concluir-sug'){ concluirSugestoes(); }
   else if(nome==='importar'){ document.getElementById('arq-import').click(); }
   else if(nome==='imprimir'){ window.print(); }
   else if(nome==='tirar-imagem' && estado.atual){ estado.atual.imagem=''; agendarSalvar(); await salvarAgora(); verEditor(estado.atual,'perfil'); }
@@ -1143,7 +1519,13 @@ document.addEventListener('click', e=>{
   const ir=e.target.closest('[data-ir]');
   if(ir && estado.atual){ e.preventDefault(); estado.rolarPara=ir.dataset.ir; const et=ETAPA_DO_CAMPO[ir.dataset.ir]; const h='#/p/'+estado.atual.id+'/'+et; if(location.hash===h) rota(); else location.hash=h; return; }
 
+  const gc=e.target.closest('[data-gcheck]'); if(gc){ gc.setAttribute('aria-pressed', gc.getAttribute('aria-pressed')!=='true'); return; }
+  const sb=e.target.closest('[data-sug]'); if(sb){ acaoSug(sb); return; }
   const p=estado.atual; if(!p) return;
+  const se=e.target.closest('[data-sestado]');
+  if(se){ const s=p.sugestoes[se.dataset.cod]; s.estado = s.estado===se.dataset.sestado?'':se.dataset.sestado; se.parentElement.querySelectorAll('[data-sestado]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.sestado===s.estado)); agendarSalvar(); return; }
+  const so=e.target.closest('[data-sop]');
+  if(so){ const cod=so.dataset.cod, s=p.sugestoes[cod], v=so.dataset.sop; s.opcoes = CAMPOS[cod].tipo==='unica' ? (s.opcoes.includes(v)?[]:[v]) : (s.opcoes.includes(v)?s.opcoes.filter(x=>x!==v):[...s.opcoes,v]); so.parentElement.querySelectorAll('[data-sop]').forEach(b=>b.setAttribute('aria-pressed', s.opcoes.includes(b.dataset.sop))); agendarSalvar(); return; }
   const ch=e.target.closest('[data-estado]');
   if(ch){
     const c=campo(p,ch.dataset.cod); c.estado = c.estado===ch.dataset.estado ? '' : ch.dataset.estado;
@@ -1158,7 +1540,7 @@ document.addEventListener('click', e=>{
     else c.opcoes = c.opcoes.includes(v) ? c.opcoes.filter(x=>x!==v) : [...c.opcoes, v];
     op.parentElement.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed', c.opcoes.includes(b.dataset.op)));
     agendarSalvar();
-    if(cod==='02'){ salvarAgora(); const y=window.scrollY; verEditor(p,'perfil'); window.scrollTo(0,y); }
+    if(cod==='02'){ salvarAgora(); const y=window.scrollY; rota(); window.scrollTo(0,y); }
     return;
   }
   const ck=e.target.closest('[data-check]');
@@ -1171,6 +1553,8 @@ app.addEventListener('input', e=>{
   const t=e.target;
   if(t.matches('textarea[data-cod]')){ campo(p,t.dataset.cod).texto=t.value; autoAltura(t); agendarSalvar(); }
   else if(t.matches('[data-meta]')){ p[t.dataset.meta]=t.value; agendarSalvar(); }
+  else if(t.matches('[data-stxt]')){ p.sugestoes[t.dataset.stxt].texto=t.value; autoAltura(t); agendarSalvar(); }
+  else if(t.matches('[data-orient]')){ p.orientacaoIA=t.value; agendarSalvar(); }
   else if(t.matches('[data-cena]')){ p.cenas ||= ['','','']; p.cenas[+t.dataset.cena]=t.value; autoAltura(t); agendarSalvar(); }
 });
 app.addEventListener('change', async e=>{
@@ -1179,6 +1563,369 @@ app.addEventListener('change', async e=>{
   try{ estado.atual.imagem=await reduzirImagem(f); agendarSalvar(); await salvarAgora(); verEditor(estado.atual,'perfil'); toast('Imagem adicionada.'); }
   catch(err){ toast('Não consegui abrir essa imagem.'); }
 });
+
+/* ---------- Tema claro/escuro ---------- */
+const TEMA_KEY='proclamadores.tema';
+const mqEscuro = matchMedia('(prefers-color-scheme: dark)');
+function temaAtual(){ const t=localStorage.getItem(TEMA_KEY); if(t==='escuro'||t==='claro') return t; return mqEscuro.matches?'escuro':'claro'; }
+function aplicarTema(){
+  const t=temaAtual();
+  document.documentElement.dataset.theme = t==='escuro'?'dark':'light';
+  const b=document.getElementById('tema-btn');
+  if(b){ b.innerHTML=ic(t==='escuro'?'sol':'lua'); const r=t==='escuro'?'Usar tema claro':'Usar tema escuro'; b.setAttribute('aria-label',r); b.title=r; }
+  document.querySelector('meta[name=theme-color]').content = t==='escuro'?'#0c1015':'#232b3a';
+}
+document.getElementById('tema-btn').addEventListener('click',()=>{ localStorage.setItem(TEMA_KEY, temaAtual()==='escuro'?'claro':'escuro'); aplicarTema(); });
+mqEscuro.addEventListener?.('change', ()=>{ if(!localStorage.getItem(TEMA_KEY)) aplicarTema(); });
+aplicarTema();
+
+/* ---------- Conexão com a IA (OpenRouter; reaproveita a do Writer Agent) ---------- */
+const OPENROUTER='https://openrouter.ai/api/v1/chat/completions';
+const IA_KEY='proclamadores.ia';
+function lsJSON(k){ try{ return JSON.parse(localStorage.getItem(k)||'null')||{}; }catch(e){ return {}; } }
+function iaConfig(){
+  const pr=lsJSON(IA_KEY), wa=lsJSON('fanfic.settings');
+  const propria=!!pr.key;
+  return {
+    key: pr.key || wa.key || '',
+    endpoint: propria ? (pr.endpoint||OPENROUTER) : (wa.endpoint||OPENROUTER),
+    model: pr.model || wa.model || '',
+    nomeModelo: pr.model || wa.modelName || wa.model || '',
+    origem: propria ? 'propria' : (wa.key ? 'writer' : ''),
+    pr, wa
+  };
+}
+const iaPronta = () => { const c=iaConfig(); return !!(c.key && c.model); };
+function htmlStatusIA(){
+  const c=iaConfig(), ok=!!(c.key&&c.model);
+  const txt = ok ? `IA conectada${c.origem==='writer'?' pelo Writer Agent':''} · modelo <b>${esc(c.nomeModelo)}</b>`
+    : (c.key ? 'Falta escolher o modelo da IA.' : 'Nenhuma IA conectada ainda.');
+  return `<div class="ia-status"><span class="ponto ${ok?'on':''}"></span><span>${txt}</span><button type="button" class="btn peq fantasma" data-acao="config-ia">Configurar IA</button></div>`;
+}
+function abrirConfigIA(){
+  const c=iaConfig(), d=document.getElementById('dlg-ia');
+  document.getElementById('ia-estado').innerHTML = c.origem==='writer'
+    ? `Usando a conexão do <b>Writer Agent</b> (modelo ${esc(c.nomeModelo||'—')}). Você pode trocar só o modelo aqui, ou colar outra chave.`
+    : c.origem==='propria' ? 'Usando a chave do OpenRouter salva aqui no Proclamadores.'
+    : 'Cole uma chave do OpenRouter e escolha o modelo. Se você conectar a IA no Writer Agent (neste mesmo navegador), o Proclamadores usa a mesma conexão.';
+  document.getElementById('ia-key').value=c.pr.key||'';
+  document.getElementById('ia-modelo').value=c.pr.model||'';
+  document.getElementById('ia-modelo').placeholder = c.wa.model ? `${c.wa.model} (do Writer Agent)` : 'ex.: anthropic/claude-…';
+  d.showModal();
+}
+document.getElementById('ia-cancelar').onclick=()=>document.getElementById('dlg-ia').close();
+document.getElementById('ia-salvar').onclick=()=>{
+  const key=document.getElementById('ia-key').value.trim(), model=document.getElementById('ia-modelo').value.trim();
+  if(key||model) localStorage.setItem(IA_KEY, JSON.stringify({key, model})); else localStorage.removeItem(IA_KEY);
+  document.getElementById('dlg-ia').close();
+  toast(iaPronta()?'IA configurada.':'Configuração salva. Ainda falta a chave ou o modelo.');
+  const y=window.scrollY; rota(); window.scrollTo(0,y);
+};
+
+const IA_SISTEMA = `Você ajuda o autor do livro "As Luzes da Guerra Estelar" a preencher a Ficha universal de manifestações (Bíblia das Centelhas, modelo 1.1). Escreva sempre em português do Brasil, com clareza e concisão.
+
+REGRAS DO SISTEMA DE PODERES (canônicas; nunca contradiga):
+- Proclamador humano: hospeda uma Centelha (duas almas). A Centelha fala uma única vez por meio do humano (a Proclamação); a voz e a cadência mudam; não requer compreensão do poder. Depois disso a Centelha não conversa: a influência aparece em sonhos, sensações, emoções, alterações físicas e pensamentos que parecem alheios.
+- Móriano: alma própria naturalmente desbloqueada; capacidade inata, sem hospedagem nem Proclamação. Equivalências das demais classificações não estão estabelecidas.
+- Natureza = a lógica do desejo (Objetivos: alcançar; Catalisadores: mudar; Suplicantes: receber amparo; Impossíveis: superar uma condição da existência; Sacrificadores: oferta/troca). Não se classifica pelo elemento nem pela aparência.
+- Essência = o que a Prece busca realizar. Manifestação central = como a Essência se realiza neste portador.
+- Composição: Pura = uma natureza; Composta = duas ou mais na mesma alma (com predominância ou equilíbrio). Composição não implica maior força.
+- Toda aplicação deve ser consequência inteligível da manifestação central. Nunca adicione poderes independentes nem novas Proclamações.
+- Eco = consequência natural da existência/exercício do poder; não é punição nem custo de ativação. Pode afetar portador, Centelha, terceiros, ambiente e planos; ser imediato, cumulativo, tardio, irreversível ou adaptativo.
+- Mácula = deterioração que determinado Eco pode causar; nunca obrigatória; não é possessão.
+- Relação com a identidade: Cooperação, Simbiose, Conflito, Subjugação, Possessão — relações possíveis, não uma progressão obrigatória.
+- Evolução: aprofunda a mesma expressão pela convivência das almas; sem nova Proclamação, sem níveis fixos, sem onipotência.
+- Condição é requisito de funcionamento; não confunda com a Proclamação. Não invente medidas exatas.
+- Conhecimento: separe o que o autor sabe, o que o portador acredita e o que o leitor já viu.
+- Histórico: não invente precedentes concretos. Exceções: não invente exceções para eliminar conflitos.
+- Um campo em aberto é preferível a uma regra inventada só para preencher espaço.
+
+SUA TAREFA: a partir do Perfil e do NEM definidos pelo autor, proponha os campos pedidos. Tudo o que você propõe é hipótese para o autor aprovar: seja útil para a escrita, coerente com o NEM, específico e conciso (2 a 5 frases por campo; anexos podem ser maiores). Não reescreva nem contradiga o que o autor já definiu.
+
+Responda APENAS com um objeto JSON, sem texto fora dele, neste formato:
+{"campos": {"07": {"texto": "...", "opcoes": ["..."], "estado": "E"}}}
+- "estado": "E" (em estudo / hipótese) na maioria dos casos; "A" (em aberto) quando não houver base no NEM para propor algo — nesse caso o texto diz o que falta decidir. Nunca use "D".
+- "opcoes": use somente as opções permitidas listadas para o campo, escritas exatamente igual; [] quando o campo não tem opções.`;
+
+const IA_DICAS = {
+  '05':'Deduza da Natureza: uma natureza = Pura; duas ou mais = Composta (diga se há predominância ou equilíbrio).',
+  '14':'Proponha um Eco que decorra do próprio mecanismo da manifestação: o que muda, em quem, com que duração ou reversibilidade. Opção "Em estudo" por ser hipótese; para Móriano use "Equivalência Móriana não estabelecida / N.A.".',
+  '15':'A Mácula não é obrigatória. Proponha no máximo um risco possível que decorra do Eco, com a opção "Risco identificado, não manifestada", ou use "Em aberto".',
+  '07':'Humano: proponha frase da Proclamação, circunstância e primeiro efeito como hipótese (a fala é da Centelha, não do humano). Móriano: primeiro efeito conhecido, sem Proclamação.',
+  '09':'Marque os modelos pertinentes e justifique em uma frase cada.',
+  '10':'Liste 2 a 4 aplicações curtas, todas derivadas da manifestação central.',
+  '11':'Marque opções só se o NEM permitir decidir; caso contrário marque "Em aberto" e diga o que falta decidir (gatilho, término, controle).',
+  '12':'Requisitos de funcionamento derivados do mecanismo.',
+  '13':'Restrições e impossibilidades plausíveis, sem números exatos inventados.',
+  '16':'Como a convivência das almas pode aprofundar a mesma expressão; o que pode se intensificar ou ficar mais perigoso.',
+  '17':'Diga qual relação (Cooperação, Simbiose, Conflito, Subjugação ou Possessão) parece mais provável e por quê, como hipótese ligada ao desejo, medo e contradição do humano.',
+  '18':'Proponha: manifestação inicial, interpretação errada ou incompleta do portador e descoberta posterior.',
+  '19':'Não invente precedentes concretos: diga o que investigar e uma avaliação de risco como hipótese.',
+  '20':'Aponte pontos de coerência a verificar. Marque "Pendência de ajuste / consistência em estudo" se houver; nunca invente exceções.',
+  'A':'Detalhe cada aplicação como A1, A2…: designação, vínculo com a manifestação central, funcionamento, condições e limites, Eco associado e um exemplo. Separe os itens com linha em branco.',
+  'C':'Liste pendências prioritárias numeradas e proponha o teste de três cenas: (1) funciona, (2) condição ou limite impede, (3) o Eco muda a escolha ou o risco.'
+};
+const ORDEM_FICHA = ['01','02','03','04','06','08','05','14','15','07','09','10','11','12','13','16','17','18','19','20','A','B','C','D'];
+const COMPLEMENTARES_IA = ['05','14','15','07','09','10','11','12','13','16','17','18','19','20'];
+function campoVazio(p,c){ const v=campo(p,c); return !(v.texto||'').trim() && !(v.opcoes||[]).length; }
+function camposParaIA(p, anexos){
+  const pend = p.sugestoes || {};
+  return [...COMPLEMENTARES_IA, ...(anexos?['A','C']:[])].filter(c=>campoVazio(p,c) && !(pend[c] && pend[c].status==='pendente'));
+}
+function descreverPersonagem(p, excluir){
+  const L=[], o=c=>(campo(p,c).opcoes||[]), t=c=>(campo(p,c).texto||'').trim();
+  L.push(`Nome: ${p.nome||'(sem nome)'}`);
+  if(p.manifestacao) L.push(`Manifestação (designação): ${p.manifestacao}`);
+  if(p.resumo) L.push(`Apresentação: ${p.resumo}`);
+  ORDEM_FICHA.forEach(c=>{
+    if(excluir.includes(c) || campoVazio(p,c)) return;
+    const e=campo(p,c).estado; const def=CAMPOS[c];
+    L.push(`[${c}] ${def.t}${e?` (${ESTADO_LBL[e]})`:''}: ${o(c).length?'['+o(c).join(', ')+'] ':''}${t(c)}`);
+  });
+  return L.join('\n');
+}
+function pedidoCampos(cods){
+  return cods.map(c=>{
+    const d=CAMPOS[c];
+    const ops = d.ops ? ` Opções permitidas (${d.tipo==='unica'?'escolha uma':'uma ou mais'}): ${d.ops.map(x=>`"${x.v}"`).join(', ')}.` : '';
+    return `- "${c}" ${d.t}: ${d.d}${ops} ${IA_DICAS[c]||''}`;
+  }).join('\n');
+}
+async function chamarIA(mensagens, signal, comFormato=true){
+  const c=iaConfig();
+  if(!c.key||!c.model) throw Object.assign(new Error('Conecte a IA primeiro (botão Configurar IA).'),{semIA:true});
+  const headers={'Content-Type':'application/json','Authorization':'Bearer '+c.key};
+  if(/openrouter\.ai/.test(c.endpoint)){ headers['HTTP-Referer']=location.origin; headers['X-Title']='Proclamadores'; }
+  const corpo={model:c.model, messages:mensagens, temperature:0.7, max_tokens:6000};
+  if(comFormato) corpo.response_format={type:'json_object'};
+  let r;
+  try{ r=await fetch(c.endpoint,{method:'POST',headers,signal,body:JSON.stringify(corpo)}); }
+  catch(e){ if(e.name==='AbortError') throw e; throw new Error('Não consegui falar com a IA. Verifique a internet e tente de novo.'); }
+  if(!r.ok){
+    let t=await r.text(); try{ const j=JSON.parse(t); t=j.error?.metadata?.raw||j.error?.message||t; }catch(e){}
+    if(comFormato && r.status===400 && /response_format|json_object|structured/i.test(t)) return chamarIA(mensagens, signal, false);
+    throw new Error(erroIA(r.status,t));
+  }
+  const j=await r.json();
+  if(j.error) throw new Error(erroIA(j.error.code, j.error.message));
+  const m=j.choices?.[0]?.message?.content;
+  return typeof m==='string' ? m : Array.isArray(m) ? m.map(x=>x.text||'').join('') : '';
+}
+function erroIA(st,t){
+  if(st==401||st==403) return 'A chave da IA foi recusada. Confira em Configurar IA.';
+  if(st==402) return 'Faltam créditos no OpenRouter para este modelo. Escolha um modelo grátis ou adicione créditos.';
+  if(st==429) return 'Muitos pedidos seguidos para este modelo. Espere um pouco e tente de novo.';
+  return `A IA respondeu com erro${st?` (${st})`:''}: ${String(t||'').slice(0,220)}`;
+}
+function lerJSON(s){
+  s=String(s||'').trim().replace(/^```(?:json)?/i,'').replace(/```$/,'');
+  const i=s.indexOf('{'), f=s.lastIndexOf('}');
+  if(i<0||f<i) throw new Error('A IA não devolveu a resposta no formato esperado. Tente de novo ou troque o modelo.');
+  try{ return JSON.parse(s.slice(i,f+1)); }catch(e){ throw new Error('A resposta da IA veio incompleta. Tente de novo ou troque o modelo.'); }
+}
+function normalizarSug(cod, v){
+  const def=CAMPOS[cod]; if(!def || v==null) return null;
+  if(typeof v==='string') v={texto:v};
+  const texto=String(v.texto??v.text??'').trim();
+  let opcoes=Array.isArray(v.opcoes)?v.opcoes:(Array.isArray(v.options)?v.options:[]);
+  if(def.ops){
+    const ok=def.ops.map(o=>o.v);
+    opcoes=[...new Set(opcoes.map(x=>ok.find(o=>o.toLowerCase()===String(x).toLowerCase().trim())).filter(Boolean))];
+    if(def.tipo==='unica') opcoes=opcoes.slice(0,1);
+  } else opcoes=[];
+  let est=String(v.estado||'E').toUpperCase().replace(/[^A-Z]/g,'');
+  if(!['E','A','DE','N'].includes(est)) est='E';
+  if(def.anexo) est='';
+  if(!texto && !opcoes.length) return null;
+  return {texto, opcoes, estado:est};
+}
+async function gerarSugestoes(p, cods, signal){
+  const msgs=[{role:'system',content:IA_SISTEMA},{role:'user',content:
+`PERSONAGEM (definido pelo autor):
+${descreverPersonagem(p, cods)}
+${(p.orientacaoIA||'').trim()?`\nORIENTAÇÃO DO AUTOR PARA ESTA PROPOSTA:\n${p.orientacaoIA.trim()}\n`:''}
+CAMPOS A PROPOR (proponha todos, nesta ordem):
+${pedidoCampos(cods)}`}];
+  const dados=lerJSON(await chamarIA(msgs, signal));
+  const campos=dados.campos||dados;
+  p.sugestoes ||= {};
+  let n=0;
+  cods.forEach(c=>{ const s=normalizarSug(c, campos[c]); if(s){ p.sugestoes[c]={...s, status:'pendente', em:Date.now()}; n++; } });
+  if(!n) throw new Error('A IA não propôs nenhum campo. Tente de novo ou troque o modelo.');
+  return n;
+}
+async function refazerSugestao(p, cod, pedido, signal){
+  const ant=p.sugestoes[cod];
+  const msgs=[{role:'system',content:IA_SISTEMA},{role:'user',content:
+`PERSONAGEM (definido pelo autor):
+${descreverPersonagem(p, [cod])}
+
+Proponha uma NOVA versão apenas para este campo:
+${pedidoCampos([cod])}
+
+Versão anterior, que o autor quer substituir:
+${ant?.opcoes?.length?'['+ant.opcoes.join(', ')+'] ':''}${ant?.texto||''}
+${pedido?`\nO que o autor pediu para mudar: ${pedido}`:'\nFaça uma alternativa diferente da anterior.'}`}];
+  const dados=lerJSON(await chamarIA(msgs, signal));
+  const s=normalizarSug(cod, (dados.campos||dados)[cod] ?? Object.values(dados.campos||dados)[0]);
+  if(!s) throw new Error('A IA não devolveu uma nova versão. Tente de novo.');
+  p.sugestoes[cod]={...s, status:'pendente', em:Date.now()};
+}
+const contarPendentes = p => Object.values(p.sugestoes||{}).filter(s=>s.status==='pendente').length;
+
+/* ---------- Criação rápida ---------- */
+function verRapida(p){
+  estado.atual=p;
+  document.title='Criação rápida · '+nomeExib(p);
+  const pend=contarPendentes(p);
+  app.innerHTML=`
+  <div class="ed-topo"><a class="voltar" href="#/">← Personagens</a><span class="esp"></span><span class="salvo" id="salvo"></span><a class="btn peq" href="#/p/${p.id}">Editor completo</a></div>
+  <p class="eyebrow">${ic('ia')} Criação rápida</p>
+  <h1 class="titulo">Perfil e NEM primeiro</h1>
+  <p class="sub">Você define quem é o portador e o núcleo do poder. Depois a IA propõe Composição, Eco, Mácula, as complementares e os anexos, e você aprova um por um.</p>
+  ${pend?`<div class="faixa-ia"><p>Há <b>${pend} ${pend===1?'sugestão':'sugestões'}</b> da IA esperando a sua revisão.</p><a class="btn pri" href="#/sugestoes/${p.id}">Revisar sugestões →</a></div>`:''}
+  <p class="secao-rot">1 · Perfil</p>
+  ${htmlCabPerfil(p, true)}
+  ${['02','01','03'].map(c=>htmlCampo(p,c)).join('')}
+  <p class="secao-rot">2 · NEM</p>
+  ${['04','06','08'].map(c=>htmlCampo(p,c)).join('')}
+  <details class="opcional" ${['05','14','15'].some(c=>!campoVazio(p,c))?'open':''}><summary>Já sabe a Composição, o Eco ou a Mácula? <small>Opcional: em branco, a IA sugere.</small></summary>${['05','14','15'].map(c=>htmlCampo(p,c)).join('')}</details>
+  <p class="secao-rot">3 · Gerar com IA</p>
+  <div class="gerar-box">
+    <label class="lbl" for="ia-orient">Orientação para a IA <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
+    <textarea class="txt" id="ia-orient" data-orient placeholder="Ex.: quero um Eco que afete terceiros; o tom é sombrio; a descoberta deve ser lenta." style="min-height:90px">${esc(p.orientacaoIA||'')}</textarea>
+    <div class="marcas"><label><input type="checkbox" id="ia-anexos" checked> Incluir anexos A (aplicações detalhadas) e C (pendências e teste de três cenas)</label></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center"><button type="button" class="btn ia" data-acao="gerar" id="btn-gerar">${ic('ia')} Gerar complementares com IA</button><span class="fontes">Campos que você já preencheu não são alterados.</span></div>
+    ${htmlStatusIA()}
+    <div id="ia-erro"></div>
+  </div>`;
+  marcarSalvo();
+  app.querySelectorAll('textarea.txt').forEach(autoAltura);
+  topoDaPagina();
+}
+async function acaoGerar(btn){
+  const p=estado.atual; if(!p) return;
+  const err=document.getElementById('ia-erro'); const mostrar=m=>{ if(err) err.innerHTML=`<div class="erro-ia">${esc(m)}</div>`; else toast(m); };
+  if(err) err.innerHTML='';
+  if(estado.iaCtrl){ estado.iaCtrl.abort(); return; }
+  const ops=c=>campo(p,c).opcoes||[], tx=c=>(campo(p,c).texto||'').trim();
+  if(!ops('02').length) return mostrar('Escolha o tipo de portador (02) antes de gerar.');
+  if(!ops('04').length) return mostrar('Marque ao menos uma natureza (04), ou “Em aberto”.');
+  if(!tx('06') && !tx('08')) return mostrar('Escreva a Essência (06) ou a Manifestação central (08): a IA parte delas.');
+  if(!iaPronta()){ abrirConfigIA(); return; }
+  const anexos=document.getElementById('ia-anexos')?.checked ?? true;
+  const cods=camposParaIA(p, anexos);
+  if(!cods.length){ if(contarPendentes(p)) location.hash='#/sugestoes/'+p.id; else mostrar('Todos os campos que a IA preencheria já estão preenchidos.'); return; }
+  await salvarAgora();
+  const html0=btn.innerHTML; estado.iaCtrl=new AbortController();
+  btn.innerHTML='<span class="giro"></span> Gerando… toque para cancelar';
+  try{
+    const n=await gerarSugestoes(p, cods, estado.iaCtrl.signal);
+    p.atualizadoEm=Date.now(); await banco.salvar(p);
+    toast(`A IA propôs ${n} ${n===1?'campo':'campos'}. Revise e aprove.`);
+    location.hash='#/sugestoes/'+p.id;
+  }catch(e){
+    if(e.name!=='AbortError') mostrar(e.message);
+    if(e.semIA) abrirConfigIA();
+  }finally{ estado.iaCtrl=null; if(btn.isConnected) btn.innerHTML=html0; }
+}
+
+/* ---------- Revisão das sugestões ---------- */
+function htmlSug(p,cod){
+  const s=p.sugestoes[cod], def=CAMPOS[cod];
+  const titulo=`<span class="cod">${cod}</span><h3>${esc(def.t)}</h3>`;
+  if(s.status==='aprovado' || s.status==='descartado'){
+    const ap=s.status==='aprovado';
+    return `<section class="sug ${s.status}" id="s-${cod}"><div class="status"><span class="cod" style="color:var(--teal);font-weight:700">${cod}</span><p>${esc(def.t)} · ${ap?'aprovado e colocado na ficha':'descartado'}</p><button type="button" class="btn peq fantasma" data-sug="desfazer" data-cod="${cod}">Desfazer</button></div>${ap?`<p style="white-space:pre-wrap;margin:8px 0 0;font-size:.97rem">${s.opcoes.length?`<b>${esc(s.opcoes.join(' · '))}</b> — `:''}${esc(s.texto)}</p>`:''}</section>`;
+  }
+  const estados = def.anexo ? '' : `<div class="estados" role="group" aria-label="Estado"><span class="rot">Estado:</span>${ESTADOS.map(e=>`<button type="button" class="chip ${e.v}" data-sestado="${e.v}" data-cod="${cod}" aria-pressed="${s.estado===e.v}">${e.l}</button>`).join('')}</div>`;
+  const ops = def.ops ? `<div class="opcoes">${def.ops.map(o=>`<button type="button" class="op ${def.tipo==='unica'?'radio':''}" data-sop="${esc(o.v)}" data-cod="${cod}" aria-pressed="${s.opcoes.includes(o.v)}"><span class="cx" aria-hidden="true"></span><span>${esc(o.v)}</span></button>`).join('')}</div>` : '';
+  return `<section class="sug" id="s-${cod}">
+    <div class="campo-cab">${titulo}<span class="selo-ia">${ic('ia')} Sugestão da IA</span><button type="button" class="ajuda-btn" data-ajuda="${cod}">📖 Guia</button></div>
+    <p class="dica">${esc(def.d)}</p>
+    ${estados}${ops}
+    <label class="sr" for="st-${cod}">${esc(def.t)}</label>
+    <textarea class="txt" id="st-${cod}" data-stxt="${cod}">${esc(s.texto)}</textarea>
+    <div class="acoes-sug">
+      <button type="button" class="btn pri peq" data-sug="aprovar" data-cod="${cod}">✓ Aprovar</button>
+      <button type="button" class="btn peq" data-sug="refazer-abrir" data-cod="${cod}">↻ Outra versão</button>
+      <button type="button" class="btn peq perigo" data-sug="descartar" data-cod="${cod}">✕ Descartar</button>
+    </div>
+    <div class="refazer" id="rf-${cod}"><input class="txt" data-spedido="${cod}" placeholder="O que mudar? (opcional) Ex.: mais sutil, afetar terceiros…"><button type="button" class="btn ia peq" data-sug="refazer" data-cod="${cod}">${ic('ia')} Gerar</button></div>
+    <div id="se-${cod}"></div>
+  </section>`;
+}
+function verSugestoes(p){
+  estado.atual=p;
+  document.title='Sugestões da IA · '+nomeExib(p);
+  const cods=ORDEM_FICHA.filter(c=>p.sugestoes && p.sugestoes[c]);
+  const t=c=>resumir(campo(p,c).texto, 160) || '—';
+  const n4=(campo(p,'04').opcoes||[]).join(' + ');
+  app.innerHTML=`
+  <div class="ed-topo"><a class="voltar" href="#/rapida/${p.id}">← Perfil e NEM</a><span class="esp"></span><span class="salvo" id="salvo"></span><a class="btn peq" href="#/p/${p.id}">Editor completo</a></div>
+  <p class="eyebrow">${ic('ia')} Sugestões da IA · ${esc(nomeExib(p))}</p>
+  <h1 class="titulo">Revise as propostas</h1>
+  <p class="sub">Nada entra na ficha sem a sua aprovação. Você pode editar o texto e o estado antes de aprovar, pedir outra versão ou descartar.</p>
+  ${cods.length?`
+  <div class="contexto-nem"><div><b>N · Natureza</b>${esc(n4||'—')}</div><div><b>E · Essência</b>${esc(t('06'))}</div><div><b>M · Manifestação</b>${esc(t('08'))}</div></div>
+  <div class="placar"><span id="placar-txt"></span><span class="esp"></span><button type="button" class="btn peq" data-acao="aprovar-todas">✓ Aprovar todas as pendentes</button><button type="button" class="btn peq perigo" data-acao="descartar-todas">Descartar pendentes</button></div>
+  <div id="lista-sug">${cods.map(c=>htmlSug(p,c)).join('')}</div>
+  <div class="etapa-nav"><a class="btn" href="#/rapida/${p.id}">← Voltar ao Perfil e NEM</a><button type="button" class="btn pri" data-acao="concluir-sug">Concluir revisão →</button></div>`
+  : `<div class="vazio"><h2>Nenhuma sugestão por aqui</h2><p>Gere as complementares a partir do Perfil e do NEM.</p><div class="acoes"><a class="btn ia" href="#/rapida/${p.id}">${ic('ia')} Ir para a criação rápida</a></div></div>`}`;
+  marcarSalvo(); atualizarPlacar();
+  app.querySelectorAll('textarea.txt').forEach(autoAltura);
+  topoDaPagina();
+}
+function atualizarPlacar(){
+  const p=estado.atual, el=document.getElementById('placar-txt'); if(!p||!el) return;
+  const v=Object.values(p.sugestoes||{}), feitas=v.filter(s=>s.status!=='pendente').length;
+  el.innerHTML=`<b>${feitas} de ${v.length}</b> revisadas`;
+}
+function redesenharSug(cod){ const p=estado.atual, el=document.getElementById('s-'+cod); if(!el) return; el.outerHTML=htmlSug(p,cod); const n=document.getElementById('s-'+cod); n.querySelectorAll('textarea.txt').forEach(autoAltura); atualizarPlacar(); }
+function aprovarSug(p,cod){
+  const s=p.sugestoes[cod]; if(!s||s.status!=='pendente') return;
+  s.anterior=JSON.parse(JSON.stringify(campo(p,cod)));
+  p.campos[cod]={estado:s.estado||'', texto:s.texto, opcoes:[...s.opcoes]};
+  (p.iaCampos ||= {})[cod]=Date.now();
+  s.status='aprovado';
+}
+function desfazerSug(p,cod){
+  const s=p.sugestoes[cod]; if(!s) return;
+  if(s.status==='aprovado'){ p.campos[cod]=s.anterior||{estado:'',texto:'',opcoes:[]}; if(p.iaCampos) delete p.iaCampos[cod]; }
+  s.status='pendente';
+}
+async function acaoSug(btn){
+  const p=estado.atual, cod=btn.dataset.cod, tipo=btn.dataset.sug; if(!p||!p.sugestoes?.[cod]) return;
+  if(tipo==='aprovar'){ aprovarSug(p,cod); agendarSalvar(); redesenharSug(cod); }
+  else if(tipo==='descartar'){ p.sugestoes[cod].status='descartado'; agendarSalvar(); redesenharSug(cod); }
+  else if(tipo==='desfazer'){ desfazerSug(p,cod); agendarSalvar(); redesenharSug(cod); }
+  else if(tipo==='refazer-abrir'){ const r=document.getElementById('rf-'+cod); r.classList.toggle('aberto'); if(r.classList.contains('aberto')) r.querySelector('input').focus(); }
+  else if(tipo==='refazer'){
+    if(estado.iaCtrl){ estado.iaCtrl.abort(); return; }
+    if(!iaPronta()){ abrirConfigIA(); return; }
+    const pedido=document.querySelector(`[data-spedido="${cod}"]`)?.value.trim()||'';
+    const html0=btn.innerHTML; estado.iaCtrl=new AbortController(); btn.innerHTML='<span class="giro"></span> Gerando…';
+    const er=document.getElementById('se-'+cod); er.innerHTML='';
+    try{ await refazerSugestao(p,cod,pedido,estado.iaCtrl.signal); agendarSalvar(); redesenharSug(cod); toast('Nova versão pronta.'); }
+    catch(e){ if(e.name!=='AbortError') er.innerHTML=`<div class="erro-ia">${esc(e.message)}</div>`; }
+    finally{ estado.iaCtrl=null; if(btn.isConnected) btn.innerHTML=html0; }
+  }
+}
+async function concluirSugestoes(){
+  const p=estado.atual; if(!p) return;
+  const sug=p.sugestoes||{};
+  const aprov=ORDEM_FICHA.filter(c=>sug[c]?.status==='aprovado');
+  const pend=contarPendentes(p);
+  if(pend && !(await confirmar('Concluir com pendentes?', `${pend} ${pend===1?'sugestão continua guardada':'sugestões continuam guardadas'} para revisar depois.`, 'Concluir'))) return;
+  if(aprov.length){
+    const d=campo(p,'D'); const linha=`${new Date().toLocaleDateString('pt-BR')} — Sugestões da IA aprovadas como hipóteses: ${aprov.map(c=>c+' '+CAMPOS[c].t).join('; ')}.`;
+    d.texto=(d.texto||'').trim()?d.texto.trim()+'\n\n'+linha:linha;
+  }
+  Object.keys(sug).forEach(c=>{ if(sug[c].status!=='pendente') delete sug[c]; });
+  agendarSalvar(); await salvarAgora();
+  toast(aprov.length?`${aprov.length} ${aprov.length===1?'campo entrou':'campos entraram'} na ficha.`:'Revisão concluída.');
+  location.hash='#/p/'+p.id+'/revisao';
+}
 
 /* ---------- Início ---------- */
 (async function iniciar(){

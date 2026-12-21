@@ -207,6 +207,16 @@ textarea.txt:focus,input.txt:focus{border-color:var(--teal-solid);outline:none;b
 .imagem-box{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .imagem-box img{max-width:100%;max-height:360px;border-radius:10px;border:1px solid var(--line-2);display:block}
 .imagem-box .acoes{display:flex;gap:10px;flex-wrap:wrap}
+.derivados{margin-top:14px;border-left:3px solid var(--roxo);padding-left:16px;display:flex;flex-direction:column;gap:12px}
+.derivados.vazio{border-left-style:dashed;color:var(--muted)}
+.derivados.vazio p{margin:0}
+.deriv-tit{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo)}
+.deriv{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.deriv h4{margin:0;font-size:1.12rem;margin-right:auto}
+.deriv .base{margin:8px 0 10px;font-weight:600}
+.deriv textarea.txt{min-height:90px}
+.nome-manif{margin-top:14px}
+.nome-manif .opc{font-weight:400;color:var(--muted);font-size:.9rem}
 .aviso-campo{background:var(--teal-bg);border-left:4px solid var(--teal-solid);border-radius:8px;padding:10px 14px;font-size:.95rem;margin:0 0 12px}
 
 .nota{background:var(--note-bg);border:1px solid var(--note-line);border-radius:var(--radius);padding:16px 20px;margin:16px 0}
@@ -791,18 +801,17 @@ const CAMPOS = {
 const CODIGOS_BASE = ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20'];
 
 const ETAPAS = [
-  {id:'perfil', nome:'Perfil', g:'g-perfil', eb:'Etapa 1', h:'Quem é o portador', desc:'Comece pela pessoa, não pelo poder: nome, tipo de portador e origem espiritual.', grupos:[{campos:['01','02','03']}],
-   nota:{t:'O campo 02 muda os campos 03 e 07', p:'Humano: Centelha hospedada (duas almas); Proclamação única. Móriano: alma própria naturalmente desbloqueada; capacidade inata, sem Proclamação. A equivalência das demais classificações está em estudo.'}},
+  {id:'perfil', nome:'Perfil', g:'g-perfil', eb:'Etapa 1', h:'Quem é o portador', desc:'Comece pela pessoa, não pelo poder: nome e tipo de portador. A origem espiritual e a origem da manifestação acompanham essa escolha.', grupos:[{campos:['01','02']}], sub:['03','07']},
   {id:'nem', nome:'NEM', g:'g-natureza', eb:'Etapa 2', h:'O núcleo do poder (NEM)', desc:'Três perguntas que definem a Centelha: por que o desejo existe (Natureza), o que ele busca (Essência) e como se realiza (Manifestação).', grupos:[{campos:['04','06','08']}]},
   {id:'consequencias', nome:'Consequências', g:'g-eco', eb:'Etapa 3', h:'Composição, Eco e Mácula', desc:'De quais naturezas o poder é feito, que consequência ele deixa (Eco) e se pode deteriorar (Mácula).', grupos:[{campos:['05','14','15']}]},
-  {id:'funcionamento', nome:'Funcionamento', g:'g-funcionamento', eb:'Etapa 4', h:'Como o poder funciona', desc:'Transforme a ideia em algo utilizável: como surgiu, que forma tem, o que faz, quando funciona e onde para.', grupos:[{rot:'Como surgiu e que forma tem', campos:['07','09']},{rot:'Como se usa', campos:['10','11','12','13']},{rot:'Como muda com o tempo', campos:['16']}]},
+  {id:'funcionamento', nome:'Funcionamento', g:'g-funcionamento', eb:'Etapa 4', h:'Como o poder funciona', desc:'Transforme a ideia em algo utilizável: que forma tem, o que faz, quando funciona e onde para.', grupos:[{rot:'Que forma tem', campos:['09']},{rot:'Como se usa', campos:['10','11','12','13']},{rot:'Como muda com o tempo', campos:['16']}]},
   {id:'identidade', nome:'Identidade', g:'g-identidade', eb:'Etapa 4', h:'Identidade e história', desc:'Como o poder afeta quem o carrega, o que o portador sabe dele, o que já se registrou e as exceções.', grupos:[{campos:['17','18','19','20']}]},
   {id:'anexos', nome:'Anexos', g:'g-revisao', eb:'Etapa 5', h:'Anexos', desc:'Espaço livre para expandir a manifestação sem mexer na ficha-base.', grupos:[{rot:'Aplicações e expressão', campos:['A','B']},{rot:'Verificações e revisões', campos:['C','D']}]},
   {id:'revisao', nome:'Revisão', g:'g-revisao', eb:'Etapa 5', h:'Revise antes de consolidar', desc:'Um campo em aberto é preferível a uma regra inventada só para preencher espaço.'}
 ];
 const ETAPA_ANTIGA = {origem:'funcionamento', conhecimento:'identidade'};
 const ETAPA_DO_CAMPO = {};
-ETAPAS.forEach(e=>(e.grupos||[]).forEach(g=>g.campos.forEach(c=>ETAPA_DO_CAMPO[c]=e.id)));
+ETAPAS.forEach(e=>(e.grupos||[]).flatMap(g=>g.campos).concat(e.sub||[]).forEach(c=>ETAPA_DO_CAMPO[c]=e.id));
 
 const CHECKLIST = [
   'O NEM é distinguível: por quê, o quê, como?',
@@ -1132,7 +1141,7 @@ function verEditor(p, etapaId){
   topoDaPagina();
 }
 function preenchido(p,cod){ const v=campo(p,cod); return !!((v.texto||'').trim() || (v.opcoes||[]).length); }
-function progressoEtapa(p,e){ if(!e.grupos) return null; const cs=e.grupos.flatMap(g=>g.campos); return {f:cs.filter(c=>preenchido(p,c)).length, t:cs.length}; }
+function progressoEtapa(p,e){ if(!e.grupos) return null; const cs=e.grupos.flatMap(g=>g.campos).concat(e.sub||[]); return {f:cs.filter(c=>preenchido(p,c)).length, t:cs.length}; }
 function rotEstado(v){ return v==='DE'?'D/E':v; }
 function htmlEstado(cod, val, attr){
   const e=ESTADOS.find(x=>x.v===val);
@@ -1142,8 +1151,7 @@ function htmlEstado(cod, val, attr){
 function htmlCabPerfil(p, semImagem){
   return `<section class="campo">
     <div class="cab-perfil">
-      <div><label class="lbl" for="m-nome">Nome do personagem</label><input class="txt" id="m-nome" data-meta="nome" value="${esc(p.nome)}" placeholder="Ex.: Nico" autocomplete="off"></div>
-      <div><label class="lbl" for="m-manif">Nome da manifestação</label><input class="txt" id="m-manif" data-meta="manifestacao" value="${esc(p.manifestacao)}" placeholder="Ex.: Mutualismo" autocomplete="off"></div>
+      <div class="largo"><label class="lbl" for="m-nome">Nome do personagem</label><input class="txt" id="m-nome" data-meta="nome" value="${esc(p.nome)}" placeholder="Ex.: Nico" autocomplete="off"></div>
       <div class="largo"><label class="lbl" for="m-resumo">Linha de apresentação</label><input class="txt" id="m-resumo" data-meta="resumo" value="${esc(p.resumo)}" placeholder="Ex.: Nicolau Oliveira da Silva, 26 anos. Humano: 1,83 m." autocomplete="off"></div>
       ${semImagem?'':`<div class="largo"><span class="lbl">Prancha de referência visual</span>
         <div class="imagem-box">
@@ -1166,21 +1174,42 @@ function htmlCampo(p,cod){
     const radio=def.tipo==='unica';
     ops=`<div class="opcoes" role="group" aria-label="${esc(def.t)}">${def.ops.map(o=>`<button type="button" class="op ${radio?'radio':''}" data-op="${esc(o.v)}" data-cod="${cod}" aria-pressed="${(v.opcoes||[]).includes(o.v)}"><span class="cx" aria-hidden="true"></span><span>${esc(o.v)}${o.s?`<small>${esc(o.s)}</small>`:''}</span></button>`).join('')}</div>`;
   }
-  let extra='';
-  if((cod==='03'||cod==='07') && (campo(p,'02').opcoes||[]).length){
-    const mor=campo(p,'02').opcoes.includes('Móriano');
-    extra = cod==='03'
-      ? `<div class="aviso-campo">${mor?'Móriano: alma própria naturalmente desbloqueada. Sem Centelha hospedada.':'Humano: Centelha hospedada; duas almas.'}</div>`
-      : `<div class="aviso-campo">${mor?'Móriano: registre o primeiro efeito conhecido. Sem Proclamação.':'Humano: uma única Proclamação — frase, circunstância e primeiro efeito.'}</div>`;
-  }
-  const ph = {'08':'[o portador] realiza [a Essência] por meio de [um mecanismo específico] que produz [um efeito observável].','06':'Ex.: preservar alguém diante de uma ameaça.'}[cod]||'';
+  const ph = {'08':'[o portador] realiza [a Essência] por meio de [um mecanismo específico] que produz [um efeito observável].','06':'Ex.: preservar alguém diante de uma ameaça.','02':'Espécie ou povo, se pertinente (opcional).'}[cod]||'';
+  const depois = cod==='08' ? `<div class="nome-manif"><label class="lbl" for="m-manif">Nome da manifestação <span class="opc">opcional · pode decidir depois</span></label><input class="txt" id="m-manif" data-meta="manifestacao" value="${esc(p.manifestacao)}" placeholder="Ex.: Mutualismo" autocomplete="off"></div>`
+    : cod==='02' ? htmlDerivados(p) : '';
   return `<section class="campo ${def.nem?'nem':''}" id="f-${cod}">
     <div class="campo-cab">${cab}${p.iaCampos?.[cod]?`<span class="selo-ia" title="Sugerido pela IA e aprovado por você">${ic('ia')} IA</span>`:''}<span class="cab-acoes">${estados}<button type="button" class="ajuda-btn" data-ajuda="${cod}" aria-label="Como preencher: ${esc(def.t)}">${ic('livro')}<span>Ajuda</span></button></span></div>
     <p class="dica">${esc(def.d)}</p>
-    ${extra}${ops}
+    ${ops}
     <label class="sr" for="t-${cod}">${esc(def.t)}</label>
     <textarea class="txt" id="t-${cod}" data-cod="${cod}" placeholder="${esc(ph)}" ${def.anexo?'style="min-height:180px"':''}>${esc(v.texto)}</textarea>
+    ${depois}
   </section>`;
+}
+/* 03 e 07 dependem do tipo de portador (02) */
+const DERIVA = {
+  '03': {h:{base:'Centelha hospedada; duas almas.', ph:'Detalhes da Centelha ou das Preces que a formaram, se conhecidos.'},
+         m:{base:'Alma própria naturalmente desbloqueada; sem Centelha hospedada.', ph:'Povo, nascimento ou particularidades da alma, se conhecidos.'}},
+  '07': {h:{base:'Proclamação única: a Centelha fala uma vez através do portador.', ph:'Frase da Proclamação:\nCircunstância:\nPrimeiro efeito:'},
+         m:{base:'Capacidade inata, sem hospedagem nem Proclamação.', ph:'Primeiro efeito conhecido:'}}
+};
+function tipoPortador(p){ const o=campo(p,'02').opcoes||[]; return o.includes('Móriano')?'m':o.includes('Proclamador humano')?'h':''; }
+function aplicarPortador(p){
+  const t=tipoPortador(p), v=campo(p,'03'), atual=(v.texto||'').trim();
+  const bases=Object.values(DERIVA['03']).map(x=>x.base);
+  if(!atual || bases.includes(atual)){ v.texto = t?DERIVA['03'][t].base:''; if(t && !v.estado) v.estado='D'; if(!t && v.estado==='D' && !atual) v.estado=''; }
+}
+function htmlDerivados(p){
+  const t=tipoPortador(p);
+  if(!t) return `<div class="derivados vazio"><p>Escolha o tipo de portador para abrir a <b>origem espiritual (03)</b> e a <b>origem da manifestação (07)</b>. Elas dependem dessa escolha.</p></div>`;
+  const sub=cod=>{ const def=CAMPOS[cod], v=campo(p,cod), d=DERIVA[cod][t];
+    return `<div class="deriv" id="f-${cod}">
+      <div class="campo-cab"><span class="cod">${cod}</span><h4>${esc(def.t)}</h4>${p.iaCampos?.[cod]?`<span class="selo-ia">${ic('ia')} IA</span>`:''}<span class="cab-acoes">${htmlEstado(cod, v.estado, 'estado')}<button type="button" class="ajuda-btn" data-ajuda="${cod}" aria-label="Como preencher: ${esc(def.t)}">${ic('livro')}<span>Ajuda</span></button></span></div>
+      ${cod==='07'?`<p class="base">${esc(d.base)}</p>`:`<p class="dica">Preenchido pelo tipo de portador. Acrescente detalhes se souber.</p>`}
+      <label class="sr" for="t-${cod}">${esc(def.t)}</label>
+      <textarea class="txt" id="t-${cod}" data-cod="${cod}" placeholder="${esc(d.ph)}">${esc(v.texto)}</textarea>
+    </div>`; };
+  return `<div class="derivados"><p class="deriv-tit">${t==='m'?'Para um Móriano':'Para um Proclamador humano'}</p>${sub('03')}${sub('07')}</div>`;
 }
 function autoAltura(t){ t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+2, def0(t))+'px'; }
 function def0(t){ return t.closest('.campo')?.querySelector('[data-cod="A"],[data-cod="B"],[data-cod="C"],[data-cod="D"]')===t?180:110; }
@@ -1769,7 +1798,7 @@ document.addEventListener('click', e=>{
     else c.opcoes = c.opcoes.includes(v) ? c.opcoes.filter(x=>x!==v) : [...c.opcoes, v];
     op.parentElement.querySelectorAll('[data-op]').forEach(b=>b.setAttribute('aria-pressed', c.opcoes.includes(b.dataset.op)));
     agendarSalvar();
-    if(cod==='02'){ salvarAgora(); const y=window.scrollY; rota(); window.scrollTo(0,y); }
+    if(cod==='02'){ aplicarPortador(p); salvarAgora(); const y=window.scrollY; rota(); window.scrollTo(0,y); }
     return;
   }
   const ck=e.target.closest('[data-check]');
@@ -2015,7 +2044,7 @@ function verRapida(p){
   ${pend?`<div class="faixa-ia"><p>Há <b>${pend} ${pend===1?'sugestão':'sugestões'}</b> da IA esperando a sua revisão.</p><a class="btn pri" href="#/sugestoes/${p.id}">Revisar sugestões →</a></div>`:''}
   <p class="secao-rot">1 · Perfil</p>
   ${htmlCabPerfil(p, true)}
-  ${['02','01','03'].map(c=>htmlCampo(p,c)).join('')}
+  ${['01','02'].map(c=>htmlCampo(p,c)).join('')}
   <p class="secao-rot">2 · NEM</p>
   ${['04','06','08'].map(c=>htmlCampo(p,c)).join('')}
   <details class="opcional" ${['05','14','15'].some(c=>!campoVazio(p,c))?'open':''}><summary>Já sabe a Composição, o Eco ou a Mácula? <small>Opcional: em branco, a IA sugere.</small></summary>${['05','14','15'].map(c=>htmlCampo(p,c)).join('')}</details>

@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Proclamadores · As Luzes da Guerra Estelar</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#232b3a">
+<meta name="theme-color" content="#262a45">
 <script>try{var t=localStorage.getItem('proclamadores.tema');if(t!=='claro'&&t!=='escuro')t=matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';document.documentElement.dataset.theme=t==='escuro'?'dark':'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f5f1; --card:#fff; --card-2:#fbfbf9; --field:#fff; --hover:rgba(0,0,0,.04);
-  --ink:#1f2633; --muted:#5a636d; --line:#d6dadd; --line-2:#e6e8ea; --line-3:#b9c0c5;
-  --teal:#2f5f5a; --teal-solid:#3c6964; --teal-solid-2:#2f5551; --teal-bg:#eef4f2; --teal-line:#b5cbc7;
-  --nem-bg:#f7faf9; --topo:#232b3a; --box:#232b3a; --box-ink:#fff;
-  --chip-bg:#f1f1ef; --chip-fg:#646a70;
+  --bg:#f3efe6; --card:#fdfaf3; --card-2:#f8f4ea; --field:#fffdf8; --hover:rgba(38,42,69,.05);
+  --ink:#262a45; --muted:#62657a; --line:#e0d9c9; --line-2:#ebe5d8; --line-3:#c5bda9;
+  --teal:#3d6e6c; --teal-solid:#3f6f72; --teal-solid-2:#335c5f; --teal-bg:#e8eee8; --teal-line:#b9cdc6;
+  --nem-bg:#f9f6ee; --topo:#262a45; --box:#262a45; --box-ink:#f4efe4;
+  --chip-bg:#efe9dc; --chip-fg:#5f6070;
+  --ouro:#b0893e; --roxo:#6e5f96; --lilas:#e8e3f0; --verde-bg:#e4ebe3; --rosa-bg:#f2e3df; --estrela:#e7c98a;
   --note-bg:#faf4e6; --note-line:#e6d7b6; --note-title:#80602b;
   --warn-bg:#fdf0e6; --warn-line:#efc9a6; --warn-ink:#8a4511; --warn-dot:#e08d4c;
   --ok-bg:#e1f0e4; --ok-ink:#25603a; --bad-bg:#fbe7e3; --bad-ink:#9b2f1e; --danger:#a2311f;
@@ -24,25 +25,26 @@
   --N-bg:#e9e9e9; --N-fg:#4d4d4d; --DE-bg:#eee2f4; --DE-fg:#5f3a78;
   --tr-D:#5f9d70; --tr-E:#d9b04e; --tr-A:#7f97c2; --tr-N:#a9a9a9; --tr-DE:#9b74b5; --tr-0:#e4e6e8;
   /* naturezas */
-  --obj:#b7791f; --cat:#2f855a; --sup:#2b6cb0; --imp:#6b46c1; --sac:#b83a2e;
+  --obj:#b0893e; --cat:#5a87a8; --sup:#4f8a6a; --imp:#7a64a3; --sac:#a65f57;
   --shadow:0 6px 20px rgba(31,38,51,.07); --shadow-2:0 10px 30px rgba(0,0,0,.14);
   --radius:12px; --serif:"Playfair Display", Georgia, "Times New Roman", serif;
   --sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#12161c; --card:#1b2129; --card-2:#171c23; --field:#141920; --hover:rgba(255,255,255,.05);
-  --ink:#e6e9ed; --muted:#9ba5b0; --line:#2e3640; --line-2:#252c35; --line-3:#45505c;
-  --teal:#86c7be; --teal-solid:#3b7b73; --teal-solid-2:#459087; --teal-bg:#1a2b2a; --teal-line:#2f5753;
-  --nem-bg:#172126; --topo:#0c1015; --box:#26324a; --box-ink:#eef2f8;
-  --chip-bg:#252c35; --chip-fg:#a7b0ba;
+  --bg:#1b1e32; --card:#252942; --card-2:#21243b; --field:#191c2e; --hover:rgba(255,255,255,.05);
+  --ink:#f1ece1; --muted:#a9a9bd; --line:#383d5c; --line-2:#2e3250; --line-3:#4c5276;
+  --teal:#8fc4bd; --teal-solid:#3f7a78; --teal-solid-2:#4a8a87; --teal-bg:#233a44; --teal-line:#36606a;
+  --nem-bg:#232842; --topo:#14162a; --box:#14162a; --box-ink:#f1ece1;
+  --chip-bg:#30344f; --chip-fg:#b9b9cc;
+  --ouro:#dcb262; --roxo:#a995d8; --lilas:#34304f; --verde-bg:#26382f; --rosa-bg:#3d2a30; --estrela:#e7c98a;
   --note-bg:#262116; --note-line:#4a3e22; --note-title:#e2bb6c;
   --warn-bg:#2e2119; --warn-line:#5a3b25; --warn-ink:#f2b98f; --warn-dot:#d9844a;
   --ok-bg:#1c3124; --ok-ink:#93d6a7; --bad-bg:#35201d; --bad-ink:#f1a597; --danger:#f08c7a;
   --D-bg:#1c3124; --D-fg:#93d6a7; --E-bg:#382f17; --E-fg:#ebc970; --A-bg:#1e2a3e; --A-fg:#a3bdea;
   --N-bg:#2a2d31; --N-fg:#c2c6cb; --DE-bg:#2d2338; --DE-fg:#cfaee6;
   --tr-D:#5aa06e; --tr-E:#c9a345; --tr-A:#7390c4; --tr-N:#7d8287; --tr-DE:#9a74b8; --tr-0:#2c333c;
-  --obj:#e2a54a; --cat:#5cc08a; --sup:#6aa8ec; --imp:#a98bf0; --sac:#ec7a6b;
+  --obj:#dcb262; --cat:#86b3d4; --sup:#7fbf97; --imp:#a993d6; --sac:#d98b80;
   --shadow:0 6px 20px rgba(0,0,0,.35); --shadow-2:0 10px 30px rgba(0,0,0,.5);
   color-scheme:dark;
 }
@@ -544,6 +546,87 @@ dialog .acoes{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 dialog .campo-d{margin-bottom:14px}
 dialog .campo-d small{display:block;color:var(--muted);font-size:.88rem;margin-top:4px}
 
+
+/* ===== Identidade da Bíblia do mundo ===== */
+h1.titulo,.etapa-cab h2,.folha h1{font-weight:700;letter-spacing:-.01em}
+.guia{display:block;max-width:860px;margin:0 auto}
+.guia-barra{display:flex;align-items:center;gap:16px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sumario-btn{gap:8px}
+.sumario-btn[aria-expanded="true"]{background:var(--teal-bg);border-color:var(--teal-solid)}
+.guia-prog{flex:1;margin:0}
+.guia-prog span{font-variant-numeric:tabular-nums;color:var(--ouro);font-weight:700}
+.guia-prog .barra i{background:var(--ouro)}
+.sumario{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:-4px 0 22px;box-shadow:var(--shadow)}
+.sumario[hidden]{display:none}
+.sumario .gg{font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:4px 0 2px}
+.sumario a{display:flex;gap:12px;align-items:baseline;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--ink);line-height:1.3}
+.sumario a .sn{color:var(--ouro);font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums}
+.sumario a small{display:block;color:var(--muted);font-size:.82rem}
+.sumario a:hover{background:var(--hover)}
+.sumario a.ativo{background:var(--teal-bg);font-weight:700}
+.guia-conteudo section{background:none;border:0;border-radius:0;padding:0;margin:0 0 10px;overflow:visible}
+.guia-conteudo h2{font-weight:800;font-size:2.9rem;letter-spacing:-.015em;line-height:1.08;margin:2px 0 8px}
+.guia-conteudo .sec-cab .eyebrow{color:var(--teal)}
+.guia-conteudo h3{color:var(--ink);font-size:1.25rem;margin:34px 0 12px}
+.guia-conteudo h3::after{display:none}
+.guia-conteudo .lead{font-size:1.1rem}
+.guia-pager{border-top:1px solid var(--line);padding-top:18px;margin-top:28px}
+.destaque{font-family:var(--sans);font-size:1.15rem;text-align:center;border-radius:12px;padding:24px 28px}
+.nota{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ouro);border-radius:12px}
+.nota h4{color:var(--ink)}
+/* capa */
+.capa-guia{position:relative;background:var(--box);color:#fff;border-radius:16px;overflow:hidden;margin:0 0 30px;min-height:300px;display:flex;align-items:center}
+.capa-ceu{position:absolute;inset:0;width:100%;height:100%}
+.capa-txt{position:relative;padding:34px 36px;max-width:62%}
+.capa-autor{margin:0 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d8d3e8}
+.capa-guia h1{font-family:var(--sans);font-weight:700;font-size:2.5rem;line-height:1.1;margin:0 0 10px;color:#fbf6ea;letter-spacing:-.01em}
+.capa-sub{margin:0 0 14px;color:#d8d3e8}
+.capa-tags{margin:0;color:var(--estrela);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+/* fluxograma */
+.fluxo{display:flex;flex-direction:column;align-items:center;margin:8px 0 10px}
+.fx-no{width:min(380px,100%);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:center}
+.fx-no b{display:block;font-size:1.05rem;color:var(--roxo)}
+.fx-no span{display:block;font-size:.93rem}
+.fx-no.ouro b{color:var(--ouro)}
+.fx-no.ruim{background:var(--rosa-bg)} .fx-no.ruim b{color:var(--sac)}
+.fx-no.bom{background:var(--verde-bg)} .fx-no.bom b{color:var(--sup)}
+.fx-no.lilas{background:var(--lilas)}
+.fx-seta{width:2px;height:22px;background:var(--ouro);position:relative}
+.fx-seta::after{content:"";position:absolute;left:-5px;bottom:-1px;border:6px solid transparent;border-top:7px solid var(--ouro);border-bottom:0}
+.fx-bif{position:relative;width:50%;height:22px;border:2px solid var(--ouro);border-bottom:0;margin-top:18px}
+.fx-bif::before{content:"";position:absolute;left:50%;top:-20px;height:18px;border-left:2px solid var(--ouro)}
+.fx-ramos{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.fx-col{display:flex;flex-direction:column;align-items:center}
+.fx-col .fx-no{width:100%}
+/* três barras */
+.barras3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.barras3 div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:14px 16px}
+.barras3 b{display:block;font-size:1.08rem;margin-bottom:4px}
+.barras3 span{font-size:.95rem}
+/* naturezas */
+.naturezas2{display:flex;flex-direction:column;gap:12px}
+.nat2{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:16px 18px}
+.nat2 .simb{width:88px;height:88px;border-radius:50%;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--card));display:grid;place-items:center;color:var(--c)}
+.simb-svg{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.simb-svg .ch{fill:currentColor;stroke:none} .simb-svg .vz{fill:var(--card)}
+.nat2 h4{margin:0;font-size:1.3rem;color:var(--c)}
+.nat2 q{display:block;color:var(--muted);quotes:none;margin:0 0 6px}
+.nat2 p{margin:0 0 4px}
+.nat2 .ex,.nat2 .diag{font-size:.94rem}
+.nat2 .diag b{color:var(--c)}
+/* modelos */
+.modelos2{grid-template-columns:repeat(3,1fr);gap:12px}
+.modelos2>div{flex-direction:column;align-items:center;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 14px}
+.modelos2 .mi{width:auto;height:auto;background:none;border:0}
+.mod-svg{width:84px;height:62px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mod-svg .fino{stroke-width:1}
+.mod-svg.teal{stroke:var(--teal-solid)} .mod-svg.ouro{stroke:var(--ouro)} .mod-svg.roxo{stroke:var(--roxo)} .mod-svg.sac{stroke:var(--sac)} .mod-svg.cat{stroke:var(--cat)}
+.modelos2 .mi svg.mod-svg{width:84px;height:62px}
+.modelos2 b{display:block;font-size:1.08rem;margin-top:8px;color:var(--ink)}
+.modelos2 span span{color:var(--muted);font-size:.93rem}
+/* ressonância */
+.ressonancia{background:var(--box);border-radius:14px;padding:14px 18px 6px;margin:10px 0 14px}
+.ressonancia svg{display:block;width:100%;height:auto}
 @media (max-width:860px){
   html{font-size:17px}
   .topo{position:static;padding:0 14px}
@@ -569,6 +652,19 @@ dialog .campo-d small{display:block;color:var(--muted);font-size:.88rem;margin-t
   .guia-movel label{font-size:.85rem;font-weight:700;color:var(--muted)}
   .guia-movel select{font:inherit;font-size:1.05rem;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
   .guia-pager .btn{max-width:none;flex:1}
+  .guia-conteudo h2{font-size:2.2rem}
+  .capa-txt{max-width:none;padding:26px 22px}
+  .capa-guia{min-height:0}
+  .capa-guia h1{font-size:2rem}
+  .capa-ceu g{opacity:.35}
+  .fx-ramos,.barras3,.modelos2{grid-template-columns:1fr}
+  .fx-bif{display:none}
+  .fx-ramos .fx-col:first-child{order:2;margin-top:12px}
+  .fx-ramos{margin-top:22px;position:relative}
+  .fx-ramos::before{content:"";position:absolute;left:50%;top:-22px;height:22px;border-left:2px solid var(--ouro)}
+  .nat2{grid-template-columns:1fr;gap:10px}
+  .nat2 .simb{width:64px;height:64px}
+  .simb-svg{width:42px;height:42px}
   .guia-conteudo section{padding:24px 18px;border-radius:14px}
   .guia-conteudo h2{font-size:1.9rem}
   .lin{grid-template-columns:1fr;gap:4px}
@@ -1181,20 +1277,23 @@ function verGuia(secao){
   const m=GUIA_SECOES[i], ant=GUIA_SECOES[i-1], prox=GUIA_SECOES[i+1], n=GUIA_SECOES.length;
   document.title=m.nome+' · Guia de criação de Proclamadores';
   const grupos=[...new Set(GUIA_SECOES.map(x=>x.grupo))];
-  const nav=grupos.map(g=>`<p class="gg">${esc(g)}</p>`+GUIA_SECOES.filter(x=>x.grupo===g).map(x=>`<a href="#/guia/${x.id}" class="${x.id===m.id?'ativo':''}" ${x.id===m.id?'aria-current="page"':''}>${esc(x.nome)}${x.campos.length?`<small>${faixaCampos(x.campos)}</small>`:''}</a>`).join('')).join('');
-  const sel=grupos.map(g=>`<optgroup label="${esc(g)}">`+GUIA_SECOES.filter(x=>x.grupo===g).map(x=>`<option value="${x.id}" ${x.id===m.id?'selected':''}>${esc(x.nome)}</option>`).join('')+'</optgroup>').join('');
-  app.innerHTML=`${i===0?`<p class="eyebrow">Método de criação</p><h1 class="titulo">Guia de criação de Proclamadores</h1><p class="sub">Leia na ordem, uma página por vez, ou pule direto para a etapa que está preenchendo.</p>`:''}
-  <div class="guia"><nav class="guia-nav" aria-label="Seções do guia">${nav}</nav>
-  <div class="guia-conteudo">
-    <div class="guia-movel"><label for="guia-sel">Seção do guia</label><select id="guia-sel">${sel}</select></div>
-    <div class="guia-prog" aria-hidden="true"><span>${i+1} de ${n}</span><div class="barra"><i style="width:${Math.round((i+1)/n*100)}%"></i></div></div>
-    ${verGuia.html[m.id]||''}
+  let k=0;
+  const sumario=grupos.map(g=>`<div class="sum-grupo"><p class="gg">${esc(g)}</p>`+GUIA_SECOES.filter(x=>x.grupo===g).map(x=>{ k=GUIA_SECOES.indexOf(x)+1; return `<a href="#/guia/${x.id}" class="${x.id===m.id?'ativo':''}" ${x.id===m.id?'aria-current="page"':''}><span class="sn">${String(k).padStart(2,'0')}</span><span>${esc(x.nome)}${x.campos.length?`<small>Campos ${faixaCampos(x.campos)}</small>`:''}</span></a>`; }).join('')+'</div>').join('');
+  app.innerHTML=`<div class="guia">
+    <div class="guia-barra">
+      <button type="button" class="btn peq sumario-btn" id="sumario-btn" aria-expanded="false" aria-controls="sumario">${ic('lista')} Sumário</button>
+      <div class="guia-prog" aria-label="Seção ${i+1} de ${n}"><span>${String(i+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span><div class="barra"><i style="width:${Math.round((i+1)/n*100)}%"></i></div></div>
+    </div>
+    <nav class="sumario" id="sumario" aria-label="Sumário do guia" hidden>${sumario}</nav>
+    ${i===0?capaGuia():''}
+    <div class="guia-conteudo">${verGuia.html[m.id]||''}</div>
     <nav class="guia-pager" aria-label="Navegar entre seções">
       ${ant?`<a class="btn" href="#/guia/${ant.id}"><small>Anterior</small>← ${esc(ant.nome)}</a>`:'<span></span>'}
       ${prox?`<a class="btn pri" href="#/guia/${prox.id}"><small>Próxima</small>${esc(prox.nome)} →</a>`:`<a class="btn pri" href="#/guia/${GUIA_SECOES[0].id}"><small>Fim do guia</small>Voltar ao começo</a>`}
     </nav>
-  </div></div>`;
-  document.getElementById('guia-sel').addEventListener('change', e=>{ location.hash='#/guia/'+e.target.value; });
+  </div>`;
+  const bt=document.getElementById('sumario-btn'), sm=document.getElementById('sumario');
+  bt.addEventListener('click', ()=>{ const ab=sm.hidden; sm.hidden=!ab; bt.setAttribute('aria-expanded', ab); if(ab) sm.querySelector('a.ativo')?.focus(); });
   topoDaPagina();
 }
 function faixaCampos(cs){ return cs.length>2 && cs.every(c=>/^\d+$/.test(c)) && (+cs[cs.length-1]-+cs[0]===cs.length-1) ? `${cs[0]}–${cs[cs.length-1]}` : cs.join(', '); }
@@ -1214,9 +1313,41 @@ const ICONES = {
   sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   lua:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   livro:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
+  lista:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',
   ia:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/>'
 };
 const ic = (n, cls='ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]||''}</svg>`;
+
+const SIMBOLOS = {
+  obj:'<circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3.5"/><path d="M12 36 36 12M28 12h8v8"/>',
+  cat:'<path d="M24 41V27M24 27 14 16M24 27V11M24 27l10-11"/><circle cx="14" cy="15" r="2.4" class="ch"/><circle cx="24" cy="10" r="2.4" class="ch"/><circle cx="34" cy="15" r="2.4" class="ch"/><circle cx="24" cy="28" r="2.8" class="vz"/>',
+  sup:'<path d="M24 8v5"/><circle cx="24" cy="20" r="3.5"/><path d="M12 17c0 14 5 21 12 21s12-7 12-21"/>',
+  imp:'<rect x="11" y="11" width="26" height="26"/><path d="M24 12 14 36h20z"/>',
+  sac:'<circle cx="15" cy="27" r="7"/><circle cx="33" cy="27" r="7"/><circle cx="24" cy="27" r="1.8" class="ch"/><path d="M18 15h12M27 12l3 3-3 3M30 39H18M21 36l-3 3 3 3"/>'
+};
+const simb = k => `<svg class="simb-svg" viewBox="0 0 48 48" aria-hidden="true">${SIMBOLOS[k]}</svg>`;
+const MOD_ICONES = {
+  somatica:['teal','<circle cx="32" cy="9" r="5"/><path d="M32 14v16M21 21h22M32 30l-9 10M32 30l9 10"/>'],
+  material:['ouro','<circle cx="32" cy="26" r="11"/><circle cx="32" cy="26" r="4.5"/><path d="M22 21 12 10M42 21l10-11"/>'],
+  exteriorizada:['roxo','<circle cx="24" cy="30" r="8"/><circle cx="43" cy="17" r="6"/><path d="M31 25l6-4" stroke-dasharray="2 3"/>'],
+  ambiental:['teal','<path d="M8 16h48M8 26h48M8 36h48M20 6v38M32 4v42M44 6v38" class="fino"/><circle cx="32" cy="26" r="9"/>'],
+  relacional:['sac','<circle cx="17" cy="24" r="9"/><circle cx="47" cy="24" r="9"/><path d="M27 20h11M35 17l3 3-3 3M37 28H27M30 25l-3 3 3 3"/>'],
+  perceptiva:['cat','<path d="M8 24s10-12 24-12 24 12 24 12-10 12-24 12S8 24 8 24z"/><circle cx="32" cy="24" r="6"/>']
+};
+const modIc = k => `<svg class="mod-svg ${MOD_ICONES[k][0]}" viewBox="0 0 64 48" aria-hidden="true">${MOD_ICONES[k][1]}</svg>`;
+function capaGuia(){
+  let r=7, est='';
+  const rnd=()=>{ r=(r*9301+49297)%233280; return r/233280; };
+  for(let i=0;i<70;i++){ const x=(rnd()*800).toFixed(0), y=(rnd()*300).toFixed(0), z=(rnd()*1.6+.4).toFixed(1), c=rnd()<.35?'var(--estrela)':rnd()<.5?'#a99fd0':'#fff'; est+=`<circle cx="${x}" cy="${y}" r="${z}" fill="${c}" opacity="${(rnd()*.6+.35).toFixed(2)}"/>`; }
+  const pts=[[0,-95],[62,-62],[-72,-42],[80,8],[-58,58],[14,80],[-98,8]];
+  const raios=pts.map(([x,y])=>`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="#8f86b8" stroke-width="1"/><circle cx="${x}" cy="${y}" r="4" fill="var(--estrela)"/>`).join('');
+  const orb=[[150,'#8f86b8'],[136,'#8f86b8'],[118,'var(--estrela)']].map(([rr,c])=>`<circle r="${rr}" fill="none" stroke="${c}" stroke-width="1" opacity=".8"/>`).join('');
+  const contas=[0,30,60,95,130,160,200,235,270,300,330].map(a=>{ const t=a*Math.PI/180; return `<circle cx="${(136*Math.cos(t)).toFixed(1)}" cy="${(136*Math.sin(t)).toFixed(1)}" r="3.2" fill="var(--estrela)"/>`; }).join('');
+  return `<div class="capa-guia">
+    <svg class="capa-ceu" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${est}<g transform="translate(610 150) scale(.92)">${orb}${contas}${raios}<circle r="34" fill="#7b6d9c"/><circle r="16" fill="#f1dca6"/><circle r="8" fill="#fff3cf"/></g></svg>
+    <div class="capa-txt"><p class="capa-autor">L. P. Statt · As Luzes da Guerra Estelar</p><h1>Guia de criação de Proclamadores</h1><p class="capa-sub">Da identidade da Centelha à ficha universal de manifestações.</p><p class="capa-tags">Preces · Centelhas · Proclamações</p></div>
+  </div>`;
+}
 
 const GUIA_SECOES=[
   {id:'g-inicio', grupo:'Começo', nome:'Visão geral', campos:[]},
@@ -1271,15 +1402,32 @@ const GUIA_HTML = `
 
 <section id="g-perfil">
   ${cabSecao('g-perfil','1','Etapa 1 / Perfil · 01–03','Antes de existir um poder','Princípios de origem espiritual e o personagem que vai conviver com a Centelha.','Defina o humano antes da magia.')}
-  <h3>O ciclo que torna um Proclamador possível</h3>
-  <div class="ciclo">
-    <div class="no"><div><b>Morte humana</b><span>Libera Preces, desejos espiritualizados; não exige religião.</span></div></div>
-    <div class="no"><div><b>Mó e Ninhos</b><span>Preces compatíveis convergem e formam uma Centelha com alma própria.</span></div></div>
-    <div class="no"><div><b>Hospedagem</b><span>A Centelha encontra um humano; vínculo e critérios em aberto.</span></div></div>
-    <div class="no real"><div><b>Proclamação única</b><span>A Centelha fala por meio do humano e passa a existir materialmente.</span></div></div>
-    <div class="no"><div><b>Convivência e retorno</b><span>As almas se adaptam; na morte do hospedeiro, retornam Preces entrelaçadas, mais fortes.</span></div></div>
+  <h3>O ciclo de vida das Preces</h3>
+  <div class="fluxo">
+    <div class="fx-no ouro"><b>Preces primárias</b><span>Liberadas após a morte humana, chegam a Mó.</span></div>
+    <div class="fx-seta"></div>
+    <div class="fx-no roxo"><b>Ninho → Centelha</b><span>A convergência de Preces compatíveis dá origem a uma alma própria.</span></div>
+    <div class="fx-seta"></div>
+    <div class="fx-no roxo"><b>Maturação</b><span>A Centelha deseja instintivamente ser proclamada.</span></div>
+    <div class="fx-bif" aria-hidden="true"></div>
+    <div class="fx-ramos">
+      <div class="fx-col"><div class="fx-no ruim"><b>Sem hospedeiro</b><span>Morte da Centelha com o tempo; destino residual em aberto.</span></div></div>
+      <div class="fx-col">
+        <div class="fx-no bom"><b>Com hospedeiro</b><span>Proclamação única: existência material e relação entre as almas.</span></div>
+        <div class="fx-seta"></div>
+        <div class="fx-no roxo"><b>Morte do hospedeiro</b><span>As Preces da alma humana e da própria Centelha se amarram.</span></div>
+        <div class="fx-seta"></div>
+        <div class="fx-no lilas"><b>Prece composta ↻</b><span>Retorna ao plano espiritual mais forte e pode voltar a convergir.</span></div>
+      </div>
+    </div>
   </div>
-  <p class="retorno">↻ As Preces entrelaçadas voltam ao ciclo.</p>
+  <p class="fontes"><b>Ainda em aberto:</b> destino individual das almas, número de Preces compostas, resíduos de Centelhas não proclamadas e memória preservada após o retorno.</p>
+  <h3>Três condições da alma</h3>
+  <div class="barras3">
+    <div style="--c:var(--teal-solid)"><b>Humano comum</b><span>Alma sem manifestação sobrenatural inata.</span></div>
+    <div style="--c:var(--roxo)"><b>Proclamador</b><span>Alma humana + alma de uma Centelha.</span></div>
+    <div style="--c:var(--ouro)"><b>Móriano</b><span>A própria alma nasce desbloqueada.</span></div>
+  </div>
   <h3>Dois tipos de portador (campo 02)</h3>
   <div class="compara">
     <div class="col"><h4>Proclamador humano</h4><dl><dt>Alma</dt><dd>Centelha hospedada: duas almas.</dd><dt>Surgimento (07)</dt><dd>Uma única Proclamação: frase, circunstância e primeiro efeito.</dd><dt>Observação</dt><dd>Humanos nas Bolhas são Proclamadores em potencial; nem todos precisam proclamar.</dd></dl></div>
@@ -1300,12 +1448,12 @@ const GUIA_HTML = `
 
 <section id="g-natureza">
   ${cabSecao('g-natureza','N','Etapa 2 / Natureza · 04','Por que o desejo existe?','Escolha a lógica da Prece, não a forma ou o elemento da magia.','As cinco naturezas não são classes de combate.')}
-  <div class="naturezas">
-    <div class="nat obj"><div class="topo-nat"><span class="ico">${ic('alvo')}</span><h4>Objetivos</h4></div><blockquote>“Eu quero alcançar.”</blockquote><p>Alcançar, conquistar, realizar.</p><p class="ex">Ex.: O Caminho: linhas conduzem a um objetivo profundo.</p><p class="diag"><b>Diagnóstico:</b> quer chegar a algum lugar ou atingir uma meta?</p></div>
-    <div class="nat cat"><div class="topo-nat"><span class="ico">${ic('raio')}</span><h4>Catalisadores</h4></div><blockquote>“Eu quero que algo mude.”</blockquote><p>Mudar um estado ou potencial existente.</p><p class="ex">Ex.: Germinação: estimula possibilidades latentes.</p><p class="diag"><b>Diagnóstico:</b> o alvo do desejo é uma transformação?</p></div>
-    <div class="nat sup"><div class="topo-nat"><span class="ico">${ic('escudo')}</span><h4>Suplicantes</h4></div><blockquote>“Por favor, que isso não aconteça.”</blockquote><p>Receber proteção, amparo ou intervenção.</p><p class="ex">Ex.: Mãos Ausentes: mãos espectrais respondem à necessidade.</p><p class="diag"><b>Diagnóstico:</b> o desejo nasce de necessidade de amparo?</p></div>
-    <div class="nat imp"><div class="topo-nat"><span class="ico">${ic('infinito')}</span><h4>Impossíveis</h4></div><blockquote>“Mesmo que não possa acontecer.”</blockquote><p>Superar algo incompatível com uma condição da existência.</p><p class="ex">Ex.: Casa que Não Existe: materializa lugar perdido pela memória.</p><p class="diag"><b>Diagnóstico:</b> que impossibilidade o desejo tenta transpor?</p></div>
-    <div class="nat sac"><div class="topo-nat"><span class="ico">${ic('balanca')}</span><h4>Sacrificadores</h4></div><blockquote>“Que aconteça, ainda que me custe algo.”</blockquote><p>Realizar algo por uma oferta ou troca.</p><p class="ex">Ex.: Mutualismo: troca de alimento e restauração.</p><p class="diag"><b>Diagnóstico:</b> a oferta ou troca é parte da lógica, não só preço externo?</p></div>
+  <div class="naturezas2">
+    <div class="nat2" style="--c:var(--obj)"><span class="simb">${simb('obj')}</span><div><h4>Objetivos</h4><q>“Eu quero alcançar.”</q><p>Alcançar, conquistar, realizar.</p><p class="ex"><b>Exemplo:</b> O Caminho: linhas conduzem a um objetivo profundo.</p><p class="diag"><b>Pergunte:</b> quer chegar a algum lugar ou atingir uma meta?</p></div></div>
+    <div class="nat2" style="--c:var(--cat)"><span class="simb">${simb('cat')}</span><div><h4>Catalisadores</h4><q>“Eu quero que algo mude.”</q><p>Mudar um estado ou potencial existente.</p><p class="ex"><b>Exemplo:</b> Germinação: estimula possibilidades latentes.</p><p class="diag"><b>Pergunte:</b> o alvo do desejo é uma transformação?</p></div></div>
+    <div class="nat2" style="--c:var(--sup)"><span class="simb">${simb('sup')}</span><div><h4>Suplicantes</h4><q>“Por favor, que isso não aconteça.”</q><p>Receber proteção, amparo ou intervenção.</p><p class="ex"><b>Exemplo:</b> Mãos Ausentes: mãos espectrais respondem à necessidade.</p><p class="diag"><b>Pergunte:</b> o desejo nasce de necessidade de amparo?</p></div></div>
+    <div class="nat2" style="--c:var(--imp)"><span class="simb">${simb('imp')}</span><div><h4>Impossíveis</h4><q>“Mesmo que não possa acontecer.”</q><p>Superar algo incompatível com uma condição da existência.</p><p class="ex"><b>Exemplo:</b> Casa que Não Existe: materializa lugar perdido pela memória.</p><p class="diag"><b>Pergunte:</b> que impossibilidade o desejo tenta transpor?</p></div></div>
+    <div class="nat2" style="--c:var(--sac)"><span class="simb">${simb('sac')}</span><div><h4>Sacrificadores</h4><q>“Que aconteça, ainda que me custe algo.”</q><p>Realizar algo por uma oferta ou troca.</p><p class="ex"><b>Exemplo:</b> Mutualismo: troca de alimento e restauração.</p><p class="diag"><b>Pergunte:</b> a oferta ou troca é parte da lógica, não só preço externo?</p></div></div>
   </div>
   <div class="nota"><h4>Critério</h4><p>Os exemplos são estudos, exceto o núcleo de Mutualismo definido para Nico. Símbolos e diferenças mecânicas entre naturezas continuam em desenvolvimento. Transformar o corpo não torna uma Centelha necessariamente Catalisadora.</p></div>
   ${proxSecao('g-natureza')}
@@ -1350,13 +1498,13 @@ const GUIA_HTML = `
   <p class="formula-ex">Ex. (Nico): Nico obtém alimento por mordida e restaura simultaneamente o organismo mordido.</p>
   <p>A frase deve explicar o que a manifestação faz e distinguir capacidade central de aparência. Uma nova aplicação deve ser consequência inteligível da mesma lógica, não a adição de um poder independente.</p>
   <h3>Modelos de manifestação · taxonomia em estudo</h3>
-  <div class="modelos">
-    <div><span class="mi">${ic('corpo')}</span><span><b>Somática</b><span>Corpo ou fisiologia. Ex.: desenvolver órgãos especializados.</span></span></div>
-    <div><span class="mi">${ic('caixa')}</span><span><b>Material</b><span>Objetos, substâncias ou instrumentos. Ex.: objeto que materializa um desejo.</span></span></div>
-    <div><span class="mi">${ic('brilho')}</span><span><b>Exteriorizada</b><span>Presença ou fenômeno aparentemente separado. Ex.: mãos espectrais.</span></span></div>
-    <div><span class="mi">${ic('montanha')}</span><span><b>Ambiental</b><span>Espaço, matéria ou condições externas. Ex.: lugar que se reconfigura.</span></span></div>
-    <div><span class="mi">${ic('troca')}</span><span><b>Relacional</b><span>Interação entre indivíduos ou entidades. Ex.: troca recíproca.</span></span></div>
-    <div><span class="mi">${ic('olho')}</span><span><b>Perceptiva</b><span>Percepção ou acesso a fenômenos. Ex.: perceber uma conexão invisível.</span></span></div>
+  <div class="modelos modelos2">
+    <div><span class="mi">${modIc('somatica')}</span><span><b>Somática</b><span>Corpo ou fisiologia. Ex.: desenvolver órgãos especializados.</span></span></div>
+    <div><span class="mi">${modIc('material')}</span><span><b>Material</b><span>Objetos, substâncias ou instrumentos. Ex.: objeto que materializa um desejo.</span></span></div>
+    <div><span class="mi">${modIc('exteriorizada')}</span><span><b>Exteriorizada</b><span>Presença ou fenômeno aparentemente separado. Ex.: mãos espectrais.</span></span></div>
+    <div><span class="mi">${modIc('ambiental')}</span><span><b>Ambiental</b><span>Espaço, matéria ou condições externas. Ex.: lugar que se reconfigura.</span></span></div>
+    <div><span class="mi">${modIc('relacional')}</span><span><b>Relacional</b><span>Interação entre indivíduos ou entidades. Ex.: troca recíproca.</span></span></div>
+    <div><span class="mi">${modIc('perceptiva')}</span><span><b>Perceptiva</b><span>Percepção ou acesso a fenômenos. Ex.: perceber uma conexão invisível.</span></span></div>
   </div>
   <p class="fontes" style="margin-top:8px">O resultado pode utilizar múltiplos modelos.</p>
   <h3>Teste de identidade</h3>
@@ -1420,6 +1568,15 @@ const GUIA_HTML = `
 
 <section id="g-identidade">
   ${cabSecao('g-identidade','4','Etapa 4 / Complementares · 17–20','Duas almas e uma história','O sistema ganha força quando o leitor descobre a magia na experiência do personagem, não num manual entregue a ele.')}
+  <div class="ressonancia" aria-hidden="true">
+    <svg viewBox="0 0 640 150"><circle cx="110" cy="66" r="48" fill="none" stroke="#86afc9" stroke-width="2"/><circle cx="110" cy="66" r="13" fill="#86afc9"/>
+    <circle cx="530" cy="66" r="48" fill="none" stroke="var(--estrela)" stroke-width="2"/><circle cx="530" cy="66" r="13" fill="var(--estrela)"/>
+    <path d="M180 56h278M448 50l10 6-10 6M460 78H182M192 72l-10 6 10 6" stroke="#b8b0dc" stroke-width="2" fill="none"/>
+    <text x="320" y="42" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Inter,sans-serif">Ressonância</text>
+    <text x="110" y="138" text-anchor="middle" fill="#dfe6ee" font-size="15" font-weight="700" font-family="Inter,sans-serif">Alma humana</text>
+    <text x="530" y="138" text-anchor="middle" fill="var(--estrela)" font-size="15" font-weight="700" font-family="Inter,sans-serif">Alma da Centelha</text></svg>
+  </div>
+  <p class="fontes" style="text-align:center;margin-top:-6px">O relacionamento é mutável; a progressão é orgânica e não existe uma escada universal de poder.</p>
   <h3><span class="cod-b">17</span> Relação com a identidade</h3>
   <div class="espectro">
     <div style="--c:var(--cat)"><b>Cooperação</b>Vontades e impulsos se alinham sem perda necessária de individualidade.</div>
@@ -1515,7 +1672,7 @@ function fecharAjuda(){
   document.getElementById('veu').classList.remove('aberto');
 }
 document.getElementById('veu').addEventListener('click', fecharAjuda);
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') { fecharAjuda(); document.querySelectorAll('.menu.aberto').forEach(m=>m.classList.remove('aberto')); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') { fecharAjuda(); const sm=document.getElementById('sumario'); if(sm && !sm.hidden){ sm.hidden=true; document.getElementById('sumario-btn')?.setAttribute('aria-expanded','false'); } document.querySelectorAll('.menu.aberto').forEach(m=>m.classList.remove('aberto')); } });
 
 /* ---------- Imagem ---------- */
 function reduzirImagem(arquivo){
